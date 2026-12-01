@@ -1,4 +1,4 @@
-//! Conversación con la IA local (Ollama), con la identidad elegida en el instalador y la memoria como contexto.
+//! Conversación: IA local (Ollama) y, por el CORO, también las de la nube; con la identidad del instalador y la memoria como contexto.
 
 use serde_json::{json, Value};
 use std::time::Duration;
@@ -34,38 +34,27 @@ pub fn quitar_pensamiento(t: &str) -> String {
     regex::Regex::new(r"(?s)<think>.*?</think>").unwrap().replace_all(t, "").trim().to_string()
 }
 
+/// Chat del HUD y de la voz: pasa por el CORO (IA local y las de la nube como una sola; ver coro.rs).
+/// La memoria personal va como contexto privado: solo la ve la IA local, salvo que la persona lo permita.
 pub fn charlar(texto: &str, historial: &[Value]) -> Value {
-    let disp = modelos_locales();
     let inst = instalacion();
-    let pref: Vec<String> = inst["ia"]["locales"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)).collect();
-    let Some(modelo) = elegir(&pref, &disp) else {
-        return json!({"sin_ia": true, "texto": "Aún no tengo una IA local descargada. Conéctame a internet y la bajo sola, o di «abre el instalador de IA»."});
-    };
     let nombre = inst["identidad"]["nombre"].as_str().unwrap_or("Neo Orión");
-    let mut sistema = format!(
+    let sistema = format!(
         "Eres {nombre}, el asistente de voz de Neo Orión OS, un Linux que se maneja hablando. Responde en español de Chile, corto y claro (2–4 frases), \
          porque se lee en un HUD y se dice en voz alta. Si te piden una acción física o irreversible, explica que necesita la confirmación de la persona."
     );
+    let mut privado = String::new();
     if let Ok(m) = crate::memoria::Memoria::abrir(None) {
         let ctx = m.contexto(texto, 1500);
         let _ = m.diario(texto, "chat");
         if !ctx.is_empty() {
-            sistema += "\n\nNotas de la memoria que pueden servir:\n";
-            sistema += &ctx;
+            privado = format!("Notas de la memoria que pueden servir:\n{ctx}");
         }
     }
     let mut msgs = vec![json!({"role": "system", "content": sistema})];
     msgs.extend(historial.iter().rev().take(8).rev().cloned());
     msgs.push(json!({"role": "user", "content": texto}));
-    let r = agente(120).post(&format!("{}/api/chat", ollama())).send_json(json!({"model": modelo, "messages": msgs, "stream": false, "think": false, "options": {"num_ctx": 4096}}));
-    let v = match r {
-        Ok(r) => r.into_json::<Value>().map_err(|e| e.to_string()),
-        Err(e) => Err(e.kind().to_string()),
-    };
-    match v {
-        Ok(v) => json!({"texto": quitar_pensamiento(v["message"]["content"].as_str().unwrap_or("")), "modelo": modelo}),
-        Err(e) => json!({"error": true, "texto": format!("La IA local no respondió ({e}).")}),
-    }
+    crate::coro::responder(&msgs, &privado, None, None)
 }
 
 #[cfg(test)]

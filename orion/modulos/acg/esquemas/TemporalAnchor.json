@@ -1,0 +1,54 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "TemporalAnchor",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "frame": {
+   "type": "string"
+  },
+  "timestamp_s": {
+   "type": "number"
+  },
+  "schema_version": {
+   "type": "integer"
+  },
+  "procedencia": {
+   "type": "string"
+  },
+  "region_id": {
+   "type": "string"
+  },
+  "object_id": {
+   "type": "string"
+  },
+  "model": {
+   "type": "string"
+  },
+  "t0_s": {
+   "type": "number"
+  },
+  "due_s": {
+   "type": "number"
+  },
+  "ttl_s": {
+   "type": "number"
+  },
+  "mode": {
+   "type": "string"
+  },
+  "status": {
+   "type": "string"
+  },
+  "verification_required": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "id",
+  "schema_version"
+ ],
+ "additionalProperties": false
+}

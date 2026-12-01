@@ -8,7 +8,7 @@
 
 use crate::politica::{Politica, Riesgo};
 use crate::util::{casa, correr, expandir};
-use crate::{actualizar, cad, controladores, electrica, iconos, memoria, rendimiento, remoto, respaldo, telefono, voz};
+use crate::{actualizar, cad, controladores, electrica, iconos, memoria, programas, rendimiento, remoto, respaldo, telefono, voz};
 use serde_json::{json, Map, Value};
 use std::io::{BufRead, Write};
 use std::path::{Path, PathBuf};
@@ -23,7 +23,7 @@ pub const NATIVAS: &[&str] = &[
     "memoria_buscar", "memoria_contexto", "modulos", "voz_decir", "identidad", "traductor", "repos_buscar", "repos_verificar", "dictado", "cnc", "proyecto_crear",
     "proyecto_actualizar", "proyecto_exportar", "perfil_equipo", "colaborar", "cuaderno",
     "robot_orden", "plc_escribir", "camaras", "jugar", "navegador",
-    "cad_construir", "cad_modificar", "forma_alternativas", "forma_foto_a_3d", "forma_integrar_servos",
+    "cad_construir", "cad_modificar", "forma_alternativas", "forma_foto_a_3d", "forma_integrar_servos", "ia_coro", "secciones",
 ];
 
 pub struct Servidor {
@@ -164,6 +164,12 @@ impl Servidor {
                 }
                 r
             }
+            "secciones" => crate::secciones::accion(a),
+            "ia_coro" => {
+                let mut d = a.clone();
+                d["que"] = json!(txt(a, "accion", "estado"));
+                crate::coro::accion(&d)
+            }
             "cad_modificar" => cad::modificar(&self.trabajo, txt(a, "nombre", ""), &a["cambios"]),
             "forma_alternativas" => (self.cad_externo)("alternativas", a, &self.trabajo),
             "forma_foto_a_3d" => (self.cad_externo)("foto_a_3d", a, &self.trabajo),
@@ -279,6 +285,8 @@ impl Servidor {
                 "quitar" => iconos::quitar(txt(a, "id", "")),
                 "abrir" => iconos::abrir(txt(a, "id", "")),
                 "regla" => json!({"regla": iconos::regla(), "categorias": iconos::categorias()}),
+                "programas" => programas::listar(false),
+                "que_es" => programas::buscar(txt(a, "q", "")),
                 _ => json!({"apps": iconos::listar(false)}),
             },
             "telefono_microfono" => telefono::ordenar(txt(a, "accion", "iniciar")),
@@ -531,7 +539,7 @@ mod pruebas {
     fn catalogo_igual_al_de_python() {
         let (_d, s) = servidor();
         let h = s.herramientas();
-        assert_eq!(h.len(), 43);
+        assert_eq!(h.len(), 45);
         for n in NATIVAS {
             assert!(h.iter().any(|x| x["name"] == *n), "{n} no está en el catálogo");
         }
@@ -551,7 +559,8 @@ mod pruebas {
         assert_eq!(i["result"]["serverInfo"]["name"], "orion-linux");
         assert!(i["result"]["instructions"].as_str().unwrap().contains("REGLA DE CÓDIGO"));
         assert!(s.atender(&json!({"jsonrpc": "2.0", "method": "notifications/initialized"})).is_none());
-        assert_eq!(rpc(&s, 2, "tools/list", json!({}))["result"]["tools"].as_array().unwrap().len(), 43);
+        let n = rpc(&s, 2, "tools/list", json!({}))["result"]["tools"].as_array().unwrap().len();
+        assert_eq!(n, 45);
         assert_eq!(rpc(&s, 3, "nada", json!({}))["error"]["code"], -32601);
         let r = rpc(&s, 4, "tools/call", json!({"name": "no_existe"}));
         assert_eq!(r["error"]["code"], -32602);

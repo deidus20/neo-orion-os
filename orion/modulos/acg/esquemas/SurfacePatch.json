@@ -1,0 +1,45 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "SurfacePatch",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "frame": {
+   "type": "string"
+  },
+  "timestamp_s": {
+   "type": "number"
+  },
+  "schema_version": {
+   "type": "integer"
+  },
+  "procedencia": {
+   "type": "string"
+  },
+  "objeto_id": {
+   "type": "string"
+  },
+  "forma": {
+   "type": "string"
+  },
+  "parametros": {
+   "type": "object"
+  },
+  "dominio": {
+   "type": "array"
+  },
+  "error_ajuste_m": {
+   "type": "number"
+  },
+  "confirmado": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "id",
+  "schema_version"
+ ],
+ "additionalProperties": false
+}

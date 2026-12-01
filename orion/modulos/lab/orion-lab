@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""orion-lab: laboratorio de simulación desde la consola. Al simular SIEMPRE pregunta con qué motor."""
+import json, os, subprocess, sys
+from pathlib import Path
+AQUI = Path(os.environ.get("ORION_LAB_MOD", Path.home() / ".orion/modulos/lab"))
+if not AQUI.exists():
+    AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+import motores, plantas
+
+AYUDA = """orion-lab motores                      qué motores hay (MATLAB, Simulink, Octave, Scilab, Python, bdsim)
+orion-lab simular <modelo> [--motor M]  simula; sin --motor pregunta con cuál (siempre)
+orion-lab comparar <nombre>             mismo modelo en varios motores
+orion-lab planta <cinta|estanque|brazo> [puerto]   planta virtual Modbus para PLC
+orion-lab estado <planta>               cómo va la planta
+orion-lab plc <openplc|siemens> [planta] guía para conectar el PLC
+orion-lab instalar [matlab|openplc|openmodelica|chrono|pycharm]  laboratorio libre, MATLAB (tu licencia), OpenPLC, OpenModelica, Chrono o PyCharm
+orion-lab control camino [--ga K,tau] [--gp K,tau] [--h K,tau] [--pmax P] [--salto S]   Kcr, ZN, tabla y anti-windup (método Bajo Control)
+orion-lab control identificar <escalon.csv> <du>     K, τ y θ con la regla del 63,2 %
+orion-lab proyecto <nombre> [--abrir] [--ga K,tau ...]  proyecto de control listo para PyCharm (MATLAB + Python + IoT)
+orion-lab modelos [lista|bajar [ids]|abrir <id|carpeta>|ficha <id>|revisar <carpeta>]  robots de referencia Unitree y el estándar
+orion-lab mujoco <id|scene.xml|carpeta>             abre el visor de MuJoCo (go1, g1… se bajan solos)
+orion-lab pycharm [carpeta]                          abre PyCharm en la carpeta"""
+
+
+def elegir(modelo):
+    q = motores.pregunta(modelo)
+    print(q["pregunta"])
+    ops = q["opciones"]
+    for i, o in enumerate(ops, 1):
+        print(f"  {i}) {o['nombre']}" + ("" if o["listo"] else f"   [no listo: {o.get('falta', '')}]"))
+    while True:
+        r = input("Número: ").strip()
+        if r.isdigit() and 1 <= int(r) <= len(ops):
+            return ops[int(r) - 1]["motor"]
+
+
+def main(a):
+    if not a or a[0] in ("-h", "--help", "ayuda"):
+        print(AYUDA); return
+    c = a[0]
+    if c == "motores":
+        for d in motores.disponibles():
+            print(("✔ " if d["listo"] else "✘ ") + d["nombre"] + ("" if d["listo"] else f"  ← {d['detalle']}"))
+    elif c == "simular":
+        modelo = a[1]
+        motor = a[a.index("--motor") + 1] if "--motor" in a else elegir(modelo)
+        print(json.dumps(motores.simular(modelo, motor), ensure_ascii=False, indent=1))
+    elif c == "comparar":
+        for f in motores.comparar(a[1])["motores"]:
+            print(f"{f['motor']:<9} sobrepaso {f['sobrepaso_pct']:>6} %  establecimiento {f['tiempo_establecimiento_s']} s  final {f['valor_final']}")
+    elif c == "planta":
+        import asyncio
+        n, puerto = a[1], int(a[2]) if len(a) > 2 else 5020
+        print(plantas.mapa_texto(n)); print(f"\nEscuchando Modbus TCP en el puerto {puerto}. Ctrl-C para parar.")
+        asyncio.run(plantas.servir(n, puerto))
+    elif c == "estado":
+        print((plantas.ESTADO / f"{a[1]}.json").read_text())
+    elif c == "plc":
+        print((AQUI / "plc" / ("openplc.md" if a[1] == "openplc" else "siemens.md")).read_text())
+        print(plantas.mapa_texto(a[2] if len(a) > 2 else "cinta"))
+    elif c == "instalar":
+        que = a[1] if len(a) > 1 else "lab"
+        if que == "matlab":
+            print("""MATLAB y Simulink necesitan tu cuenta de MathWorks (la licencia de estudiante o de DUOC sirve; si es temporal,
+el laboratorio sigue funcionando con los motores libres cuando venza).
+1. Baja el instalador para Linux desde mathworks.com (Descargas) y descomprímelo.
+2. Crea antes la carpeta de destino (en Ubuntu 24.04 el instalador falla si no existe):
+      sudo mkdir -p /usr/local/MATLAB/R2025b
+3. Ejecuta: sudo ./install   → entra con tu cuenta, elige MATLAB + Simulink + Control System Toolbox.
+4. Puente con Python (opcional): ~/.orion/venvs/lab/bin/pip install matlabengine
+Neo Orión lo detecta solo en /usr/local/MATLAB/*/bin/matlab o en el PATH.""")
+        elif que == "openmodelica":
+            # Repositorio oficial de OpenModelica (libre: OSMC-PL/GPL). Trae OMEdit, el editor gráfico.
+            print("Agregando el repositorio de OpenModelica (pide tu clave)…")
+            subprocess.run(["bash", "-c", "set -e; curl -fsSL https://build.openmodelica.org/apt/openmodelica.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/openmodelica-keyring.gpg; "
+                            "echo \"deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt $(lsb_release -cs) stable\" | sudo tee /etc/apt/sources.list.d/openmodelica.list >/dev/null; "
+                            "sudo apt-get update && sudo apt-get install -y --no-install-recommends openmodelica"], check=False)
+        elif que == "chrono":
+            # Project Chrono (BSD-3) se publica para Python en conda: se arma un entorno propio con micromamba.
+            env = Path.home() / ".orion/venvs/chrono"
+            mm = Path.home() / ".local/bin/micromamba"
+            if not mm.exists():
+                subprocess.run(["bash", "-c", "mkdir -p ~/.local/bin && curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj -C ~/.local bin/micromamba"], check=True)
+            subprocess.run([str(mm), "create", "-y", "-p", str(env), "-c", "projectchrono", "-c", "conda-forge", "pychrono", "python=3.11"], check=False)
+            print(f"Chrono listo en {env}. Demo: {env}/bin/python {AQUI}/demos/chrono_demo.py")
+        elif que == "pycharm":
+            # PyCharm (núcleo libre, Apache-2.0): Flathub si hay flatpak (como Discover en la Steam Deck), si no snap.
+            if subprocess.run(["which", "flatpak"], capture_output=True).returncode == 0:
+                subprocess.run(["flatpak", "install", "-y", "--user", "flathub", "com.jetbrains.PyCharm-Community"], check=False)
+            else:
+                subprocess.run(["sudo", "snap", "install", "pycharm-community", "--classic"], check=False)
+            print("Listo. Crea un proyecto con: orion-lab proyecto mi_lazo --abrir")
+        elif que == "openplc":
+            dest = Path.home() / ".orion/openplc-runtime"
+            if not dest.exists():
+                subprocess.run(["git", "clone", "--depth", "1", "-b", "development", "https://github.com/Autonomy-Logic/openplc-runtime.git", str(dest)], check=True)
+            subprocess.run(["sudo", "./install.sh"], cwd=dest)
+            print("OpenPLC Runtime instalado. Arráncalo con: cd ~/.orion/openplc-runtime && sudo ./start_openplc.sh")
+            print("El programa se carga con OpenPLC Editor v4 (autonomylogic.com). Guía: orion-lab plc openplc")
+        else:
+            subprocess.run(["bash", str(AQUI / "instalar.sh")])
+    elif c == "control":
+        import bajo_control as b
+        if a[1] == "identificar":
+            print(json.dumps(b.identificar(a[2], float(a[3])), ensure_ascii=False, indent=1))
+        else:
+            bl = {k: _par(a, "--" + k, d) for k, d in (("ga", (1, 0.5)), ("gp", (1.6, 7)), ("h", (1, 1.5)))}
+            Ga, Gp, H = (b.tf([bl[k][0]], [bl[k][1], 1]) for k in ("ga", "gp", "h"))
+            r = b.camino(Ga, Gp, H, float(_op(a, "--salto", 10)), float(_op(a, "--pmax", 0)) or None)
+            print(json.dumps(r, ensure_ascii=False, indent=1))
+    elif c == "proyecto":
+        import proyecto
+        bl = {k + s: v for k in ("ga", "gp", "h") if "--" + k in a for s, v in zip(("_k", "_tau"), _par(a, "--" + k, None))}
+        r = proyecto.crear(a[1], "--abrir" in a, pmax=_op(a, "--pmax", None), salto=_op(a, "--salto", None), **bl)
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+    elif c == "pycharm":
+        import proyecto
+        print(proyecto.abrir_pycharm(Path(a[1]).expanduser() if len(a) > 1 else Path.home() / "Orion/lab/proyectos"))
+    elif c in ("modelos", "mujoco"):
+        import modelos
+        sub = "abrir" if c == "mujoco" else (a[1] if len(a) > 1 else "lista")
+        arg = a[1] if c == "mujoco" else (a[2] if len(a) > 2 else None)
+        if sub == "lista":
+            for m in modelos.lista():
+                print(("✔ " if m["bajado"] else "· ") + f"{m['id']:<6} {m['que_es']}  ({m['licencia']})")
+        elif sub == "bajar":
+            modelos.bajar(a[2:] or ("go1", "go2", "g1", "h1", "z1")); main(["modelos", "lista"])
+        else:
+            print(json.dumps(getattr(modelos, sub)(arg), ensure_ascii=False, indent=1))
+    else:
+        print(AYUDA)
+
+
+def _op(a, k, d):
+    return a[a.index(k) + 1] if k in a else d
+
+
+def _par(a, k, d):
+    v = _op(a, k, None)
+    return tuple(float(x) for x in v.split(",")) if v else d
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

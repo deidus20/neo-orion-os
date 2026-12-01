@@ -1,0 +1,37 @@
+{
+ "fecha": "2026-12-01 12:37",
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "cpu": "x86_64",
+ "escenario": {
+  "salas": 3,
+  "objetos": 120,
+  "puntos_por_objeto": 2000,
+  "pasos": 1500,
+  "dt_s": 0.01,
+  "semilla": 7
+ },
+ "siempre_activo": {
+  "cpu_s": 34.201,
+  "ram_pico_mb": 12.4,
+  "latencia_ms_p50": 23.406,
+  "latencia_ms_p95": 32.37,
+  "latencia_ms_p99": 35.536,
+  "puntos_promedio_por_paso": 240000.0,
+  "reconstrucciones": 121,
+  "evento_remoto": "due",
+  "cambio_detectado": true
+ },
+ "swe_selectivo": {
+  "cpu_s": 9.59,
+  "ram_pico_mb": 3.5,
+  "latencia_ms_p50": 6.256,
+  "latencia_ms_p95": 9.56,
+  "latencia_ms_p99": 10.858,
+  "puntos_promedio_por_paso": 51913.3,
+  "reconstrucciones": 190,
+  "evento_remoto": "due",
+  "cambio_detectado": true
+ },
+ "nota": "Medido en el entorno de desarrollo (nube), no en la Steam Deck ni en un robot. Física de ejemplo (gravedad + piso + distancia), no MuJoCo."
+}

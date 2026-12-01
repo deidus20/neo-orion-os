@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LABORATORIO · Neo Orión</title>
+<!-- Laboratorio de simulación: plantas virtuales para PLC (en vivo) y resultados de simulaciones por motor.
+     Los datos los escribe orion-lab en ~/Orion/lab y el núcleo los entrega en /api/accion/laboratorio. -->
+<style>
+@font-face{font-family:'Silkscreen';font-weight:400;src:url(fuentes/silkscreen-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;src:url(fuentes/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+:root{--bg:#101113;--panel:#17181b;--panel2:#1d1f22;--line:#2a2c30;--rojo:#ff2438;--ama:#ffd400;--grey:#8b8e94;--txt:#e6e8ea;--px:'Silkscreen',monospace;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg);color:var(--txt);font:13px var(--mono)}
+body{background-image:linear-gradient(var(--panel2) 1px,transparent 1px),linear-gradient(90deg,var(--panel2) 1px,transparent 1px);background-size:24px 24px}
+header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:#101113ee;position:sticky;top:0}
+header b{font-family:var(--px);background:var(--rojo);color:#111;padding:3px 8px;font-size:12px}
+header span{font:10px var(--px);color:var(--grey)}
+main{padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:14px;position:relative}
+.panel::before{content:"";position:absolute;left:-1px;top:-1px;width:14px;height:14px;border-left:2px solid var(--rojo);border-top:2px solid var(--rojo)}
+h2{font:12px var(--px);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+canvas{width:100%;height:auto;background:#0b0c0d;border:1px solid var(--line);display:block}
+.io{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.io span{font:9px var(--px);padding:4px 6px;border:1px solid var(--line);color:var(--grey)}
+.io span.on{border-color:var(--ama);color:var(--ama)}.io span.sal.on{border-color:var(--rojo);color:var(--rojo)}
+.gris{color:var(--grey);font-size:12px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}th{font:9px var(--px);color:var(--grey)}
+code{color:var(--ama)}
+</style>
+</head>
+<body>
+<header><a href="index.html" style="font:10px var(--px);color:var(--grey);text-decoration:none;border:1px solid var(--line);padding:4px 8px">← HUD</a><b>LABORATORIO</b><span>PLANTAS VIRTUALES PARA PLC · SIMULACIÓN DE CONTROL</span></header>
+<main id="m"><div class="panel"><h2>Sin plantas encendidas</h2><p class="gris">Enciende una con <code>orion-lab planta cinta</code> (o estanque, brazo) o pídeselo a la IA. Para simular: <code>orion-lab simular &lt;modelo&gt;</code>; siempre te pregunta con qué motor.</p></div></main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const demo = new URLSearchParams(location.search).has('demo');
+async function datos() {
+  if (demo) return demoDatos();
+  try {
+    const r = await fetch('/api/accion/laboratorio', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Orion': '1'}, body: '{}'});
+    return await r.json();
+  } catch (e) { return {plantas: [], simulaciones: []}; }
+}
+function chips(p) {
+  const e = Object.entries(p.entradas).map(([k, v]) => `<span class="${v ? 'on' : ''}">${esc(k)}</span>`).join('');
+  const s = Object.entries(p.bobinas).map(([k, v]) => `<span class="sal ${v ? 'on' : ''}">${esc(k)}</span>`).join('');
+  const m = Object.entries(Object.assign({}, p.medidas, p.consignas)).map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join('');
+  return `<div class="io">${e}</div><div class="io">${s}</div><div class="io">${m}</div>`;
+}
+function dibujar(cv, p) {
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H); g.lineWidth = 2; g.font = '11px JetBrains Mono';
+  if (p.planta === 'cinta') {
+    const x0 = 30, x1 = W - 30, y = H * .6, k = (x1 - x0) / 2000;
+    g.fillStyle = '#26282c'; g.fillRect(x0, y, x1 - x0, 14);
+    const off = (p.t * (p.medidas.velocidad_mm_s || 0) * k) % 20;
+    g.strokeStyle = '#3a3d42'; for (let x = x0 - off; x < x1; x += 20) { g.beginPath(); g.moveTo(Math.max(x, x0), y + 2); g.lineTo(Math.max(x, x0), y + 12); g.stroke(); }
+    for (const c of p.cajas_mm || []) { g.fillStyle = '#c8a46a'; g.fillRect(x0 + c * k - 14, y - 26, 28, 26); }
+    const se = x0 + 150 * k, sp = x0 + 1400 * k;
+    for (const [x, on] of [[se, p.entradas.sensor_entrada], [sp, p.entradas.sensor_empujador]]) { g.strokeStyle = on ? '#ffd400' : '#444'; g.beginPath(); g.moveTo(x, y - 60); g.lineTo(x, y - 30); g.stroke(); }
+    const ex = (p.empujador || 0) * 40; g.fillStyle = p.bobinas.empujador ? '#ff2438' : '#555'; g.fillRect(sp - 10, y - 110 + ex, 20, 40);
+    g.fillStyle = '#8b8e94'; g.fillText(`rampa ${p.medidas.cajas_rampa} · perdidas ${p.medidas.cajas_perdidas}`, x0, 20);
+  } else if (p.planta === 'estanque') {
+    const x = W / 2 - 70, y = 30, w = 140, h = H - 60, n = p.medidas.nivel_mm / 1000;
+    g.strokeStyle = '#666'; g.strokeRect(x, y, w, h);
+    g.fillStyle = '#1f6fb2'; g.fillRect(x + 2, y + h * (1 - Math.min(n, 1)), w - 4, h * Math.min(n, 1));
+    for (const [f, t] of [[.2, 'bajo'], [.85, 'alto']]) { g.strokeStyle = '#ffd400'; g.beginPath(); g.moveTo(x - 12, y + h * (1 - f)); g.lineTo(x, y + h * (1 - f)); g.stroke(); g.fillStyle = '#8b8e94'; g.fillText(t, x - 48, y + h * (1 - f) + 4); }
+    g.fillStyle = p.bobinas.bomba ? '#ff2438' : '#555'; g.beginPath(); g.arc(x - 110, y + h - 14, 14, 0, 7); g.fill(); g.fillStyle = '#8b8e94'; g.fillText('bomba', x - 130, y + h + 14); g.fillText('válvula', x + w + 6, y + h + 14);
+    g.fillStyle = p.bobinas.valvula_vaciado ? '#ff2438' : '#555'; g.fillRect(x + w + 10, y + h - 20, 26, 16);
+    g.fillStyle = '#e6e8ea'; g.fillText(`${p.medidas.nivel_mm} mm`, x + w / 2 - 24, y + h / 2);
+  } else if (p.planta === 'brazo') {
+    const q = ['q1_decigrados', 'q2_decigrados', 'q3_decigrados'].map(k => { let v = p.medidas[k]; if (v > 32767) v -= 65536; return v / 10 * Math.PI / 180; });
+    const bx = W / 2, by = H - 30, L1 = 90, L2 = 80;
+    g.fillStyle = '#26282c'; g.fillRect(bx - 160, by, 320, 8);
+    const ca = Math.cos(q[0]); // vista lateral; la base gira en profundidad
+    const a1 = Math.PI / 2 + q[1], a2 = a1 - q[2];
+    const x1 = bx + L1 * Math.cos(a1) * ca, y1 = by - L1 * Math.sin(a1), x2 = x1 + L2 * Math.cos(a2) * ca, y2 = y1 - L2 * Math.sin(a2);
+    g.strokeStyle = p.bobinas.habilitar ? '#ff2438' : '#666'; g.lineWidth = 8; g.beginPath(); g.moveTo(bx, by); g.lineTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    g.lineWidth = 2; g.fillStyle = p.entradas.pieza_en_pinza ? '#ffd400' : '#888'; g.fillRect(x2 - 6, y2 - 6, 12, 12);
+    g.fillStyle = '#8b8e94'; g.fillText(`base ${(q[0] * 180 / Math.PI).toFixed(0)}° · entregadas ${p.medidas.piezas_entregadas ?? 0}`, 20, 20);
+  }
+}
+let vistos = '';
+async function ciclo() {
+  const d = await datos();
+  const vivas = (d.plantas || []).filter(p => p.hace_s === undefined || p.hace_s < 5);
+  const firma = vivas.map(p => p.planta).join() + '|' + (d.simulaciones || []).length;
+  if (firma !== vistos) {
+    vistos = firma;
+    $('m').innerHTML = (vivas.length ? '' : `<div class="panel"><h2>Sin plantas encendidas</h2><p class="gris">Enciende una con <code>orion-lab planta cinta</code> (o estanque, brazo) o pídeselo a la IA.</p></div>`) +
+      vivas.map(p => `<div class="panel"><h2>Planta · ${esc(p.planta)} <span class="gris">· Modbus TCP :${esc(p.puerto)}</span></h2><canvas id="cv-${esc(p.planta)}" width="640" height="260"></canvas><div id="io-${esc(p.planta)}"></div></div>`).join('') +
+      ((d.simulaciones || []).length ? `<div class="panel"><h2>Simulaciones por motor</h2><table><tr><th>MODELO</th><th>MOTOR</th><th>SOBREPASO</th><th>ESTABLECE</th><th>FINAL</th></tr>` +
+        d.simulaciones.map(s => `<tr><td>${esc(s.modelo)}</td><td>${esc(s.motor)}</td><td>${esc(s.sobrepaso_pct)} %</td><td>${esc(s.tiempo_establecimiento_s)} s</td><td>${esc(s.valor_final)}</td></tr>`).join('') + `</table><p class="gris" style="margin-top:8px">El mismo modelo en varios motores debe dar lo mismo: si no, revisa el modelo o la licencia.</p></div>` : '');
+  }
+  for (const p of vivas) { const cv = $('cv-' + p.planta); if (cv) { dibujar(cv, p); $('io-' + p.planta).innerHTML = chips(p); } }
+}
+let T0 = performance.now();
+function demoDatos() {
+  const t = (performance.now() - T0) / 1000;
+  return {plantas: [
+    {planta: 'cinta', puerto: 5020, t, cajas_mm: [((t * 300) % 1400), ((t * 300 + 700) % 1400)], empujador: 0, entradas: {sensor_entrada: false, sensor_empujador: false, empujador_afuera: false, parada_emergencia_ok: true}, bobinas: {motor_cinta: true, empujador: false, luz_verde: true, luz_roja: false}, medidas: {cajas_rampa: 12, cajas_perdidas: 0, velocidad_mm_s: 300}, consignas: {velocidad_pct: 100}},
+    {planta: 'estanque', puerto: 5021, t, entradas: {nivel_bajo: true, nivel_alto: false, rebalse: false, bomba_termico_ok: true}, bobinas: {bomba: true, valvula_vaciado: true, alarma: false}, medidas: {nivel_mm: Math.round(500 + 250 * Math.sin(t / 3)), caudal_entrada_lmin: 120, caudal_salida_lmin: 64}, consignas: {apertura_valvula_pct: 40}},
+    {planta: 'brazo', puerto: 5022, t, entradas: {en_posicion: false, pieza_en_pinza: true, pieza_en_mesa: false, falla: false}, bobinas: {habilitar: true, cerrar_pinza: true}, medidas: {q1_decigrados: 450, q2_decigrados: Math.round(-450 + 200 * Math.sin(t)) & 0xFFFF, q3_decigrados: 900, piezas_entregadas: 7}, consignas: {}}],
+    simulaciones: ['octave', 'scilab', 'python', 'bdsim'].map(m => ({modelo: 'lazo_pid', motor: m, sobrepaso_pct: 17.74, tiempo_establecimiento_s: 2.44, valor_final: 0.9998}))};
+}
+ciclo(); setInterval(ciclo, 100);
+</script>
+</body>
+</html>

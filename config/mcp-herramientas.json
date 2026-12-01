@@ -397,7 +397,7 @@
   },
   {
    "name": "apps",
-   "description": "Programas que la persona ve en el HUD, cada uno con su ícono de bloques.\naccion: listar | registrar (después de instalar un programa) | quitar | abrir | regla.\nregistrar: id (minúsculas), nombre, categoria (nube, video, juego, musica, navegador, terminal, oficina, ia,\nchat, foto, cad, robot, red, correo, calendario, seguridad, taller, cuaderno, app), comando o web, e icono\nopcional: 9 filas de 9 caracteres «#»/«.» separadas por «|». Ningún ícono se repite. Si no cumple la regla o\nya lo usa otro programa, se rechaza con el motivo: corrígelo, o déjalo vacío (categoría libre o monograma).",
+   "description": "Programas que la persona ve en el HUD, cada uno con su ícono de bloques.\naccion: listar | registrar (después de instalar un programa) | quitar | abrir | regla | programas | que_es.\nprogramas: todos los paquetes que trae el sistema, con su nombre y qué hace. que_es: q = nombre o paquete («¿qué es nvtop?»).\nregistrar: id (minúsculas), nombre, categoria (nube, video, juego, musica, navegador, terminal, oficina, ia,\nchat, foto, cad, robot, red, correo, calendario, seguridad, taller, cuaderno, app), comando o web, e icono\nopcional: 9 filas de 9 caracteres «#»/«.» separadas por «|». Ningún ícono se repite. Si no cumple la regla o\nya lo usa otro programa, se rechaza con el motivo: corrígelo, o déjalo vacío (categoría libre o monograma).",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -426,6 +426,10 @@
       "default": ""
      },
      "icono": {
+      "type": "string",
+      "default": ""
+     },
+     "q": {
       "type": "string",
       "default": ""
      }
@@ -948,6 +952,71 @@
     "required": [
      "cambios"
     ]
+   }
+  },
+  {
+   "name": "ia_coro",
+   "description": "Varias IAs como una sola (el CORO): la local (Ollama) y las de la nube con clave. accion: estado (qué IAs hay, modo, rutas) | preguntar (texto; modo: una | enrutar | consenso; via: una IA fija como 'claude' o 'local/qwen3:8b') | configurar (cambios: modo, orden, rutas por tarea codigo/razonar/rapido/general, consenso {miembros, juez, maximo}, modelos {proveedor: modelo}, memoria_a_la_nube, solo_local). Las claves NUNCA van por aquí: la persona las guarda en ~/.orion/claves/<proveedor>.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "accion": {
+      "type": "string",
+      "enum": [
+       "estado",
+       "preguntar",
+       "configurar"
+      ],
+      "default": "estado"
+     },
+     "texto": {
+      "type": "string"
+     },
+     "modo": {
+      "type": "string",
+      "enum": [
+       "una",
+       "enrutar",
+       "consenso"
+      ]
+     },
+     "via": {
+      "type": "string"
+     },
+     "cambios": {
+      "type": "object"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "name": "secciones",
+   "description": "Las secciones ordenadas del HUD (Juegos, Robótica, Automatización, Ingeniería, Programación, IA, Multimedia), cada una con sub-secciones (p. ej. Robótica → Simulaciones, ROS 2, IoT) y sus programas. accion: listar | buscar (q) | mostrar (q = sección, sub-sección o programa; apretar = true para abrirlo): el HUD navega a la vista como una persona, abre el bloque, elige la pestaña y aprieta | abrir (id): abre el programa directo. Si un programa no está instalado devuelve cómo instalarlo; pregúntale a la persona antes de instalar.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "accion": {
+      "type": "string",
+      "enum": [
+       "listar",
+       "buscar",
+       "mostrar",
+       "abrir"
+      ],
+      "default": "listar"
+     },
+     "q": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     },
+     "apretar": {
+      "type": "boolean"
+     }
+    },
+    "required": []
    }
   }
  ]

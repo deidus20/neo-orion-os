@@ -1,0 +1,48 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ControlSample",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "frame": {
+   "type": "string"
+  },
+  "timestamp_s": {
+   "type": "number"
+  },
+  "schema_version": {
+   "type": "integer"
+  },
+  "procedencia": {
+   "type": "string"
+  },
+  "r": {
+   "type": "number"
+  },
+  "p": {
+   "type": "number"
+  },
+  "y": {
+   "type": "number"
+  },
+  "u": {
+   "type": "number"
+  },
+  "unidad": {
+   "type": "string"
+  },
+  "saturado": {
+   "type": "boolean"
+  },
+  "supervisor": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "id",
+  "schema_version"
+ ],
+ "additionalProperties": false
+}

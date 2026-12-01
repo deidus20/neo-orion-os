@@ -23,16 +23,16 @@ source "$ROOT_DIR/config/distro.conf"
 case "$EDITION" in
   full) ;;
   lite)
-    WITH_ROBOTICS=no; WITH_AI=no; WITH_MAKER=no; WITH_GAMING=no ;;   # se instalan después con `orion install`
+    WITH_ROBOTICS=no; WITH_AI=no; WITH_MAKER=no; WITH_GAMING=no; WITH_SIM=no ;;   # se instalan después con `orion install` / `orion-lab instalar`
   patata)   # PC viejo: 2–4 GB, sin escritorio, HUD en quiosco liviano, IA mínima + nube
-    WITH_DESKTOP=no; WITH_DEV=no; WITH_ROBOTICS=no; WITH_MAKER=no; WITH_GAMING=no; WITH_AI=no; WITH_KIOSK=yes ;;   # Ollama y modelos: primer arranque
+    WITH_DESKTOP=no; WITH_DEV=no; WITH_ROBOTICS=no; WITH_MAKER=no; WITH_GAMING=no; WITH_AI=no; WITH_SIM=no; WITH_KIOSK=yes ;;   # Ollama y modelos: primer arranque
   test)
-    WITH_DESKTOP=no; WITH_DEV=no; WITH_ROBOTICS=no; WITH_MAKER=no
+    WITH_DESKTOP=no; WITH_DEV=no; WITH_ROBOTICS=no; WITH_MAKER=no; WITH_SIM=no
     WITH_AI=no; WITH_GAMING=no; WITH_INSTALLER=no; WITH_KIOSK=yes; SQUASHFS_COMP=zstd ;;
   *) echo "EDITION desconocida: $EDITION (full|lite|patata|test)"; exit 1 ;;
 esac
 WITH_KIOSK="${WITH_KIOSK:-no}"
-export WITH_KIOSK WITH_DESKTOP WITH_DEV WITH_ROBOTICS WITH_MAKER WITH_AI WITH_GAMING WITH_INSTALLER \
+export WITH_KIOSK WITH_DESKTOP WITH_DEV WITH_ROBOTICS WITH_MAKER WITH_SIM WITH_AI WITH_GAMING WITH_INSTALLER \
        SECURE_BOOT SQUASHFS_COMP EDITION
 
 # shellcheck source=lib/common.sh
@@ -69,7 +69,7 @@ ${C_CYAN}
    ██║ ╚████║███████╗╚██████╔╝    ╚██████╔╝██║  ██║██║╚██████╔╝██║ ╚████║
    ╚═╝  ╚═══╝╚══════╝ ╚═════╝      ╚═════╝ ╚═╝  ╚═╝╚═╝ ╚═════╝ ╚═╝  ╚═══╝${C_OFF}
    ${DISTRO_NAME} ${DISTRO_VERSION} "${DISTRO_CODENAME}"  ·  edición: ${EDITION}
-   desktop=${WITH_DESKTOP} dev=${WITH_DEV} robotics=${WITH_ROBOTICS} maker=${WITH_MAKER} ai=${WITH_AI} gaming=${WITH_GAMING} installer=${WITH_INSTALLER}
+   desktop=${WITH_DESKTOP} dev=${WITH_DEV} robotics=${WITH_ROBOTICS} maker=${WITH_MAKER} sim=${WITH_SIM} ai=${WITH_AI} gaming=${WITH_GAMING} installer=${WITH_INSTALLER}
 EOF
 
 START=$(date +%s)

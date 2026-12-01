@@ -1,0 +1,45 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Region",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "frame": {
+   "type": "string"
+  },
+  "timestamp_s": {
+   "type": "number"
+  },
+  "schema_version": {
+   "type": "integer"
+  },
+  "procedencia": {
+   "type": "string"
+  },
+  "caja_m": {
+   "type": "array"
+  },
+  "conexiones": {
+   "type": "array"
+  },
+  "version": {
+   "type": "integer"
+  },
+  "ultima_observacion_s": {
+   "type": "number"
+  },
+  "estado_memoria": {
+   "type": "string"
+  },
+  "anclas": {
+   "type": "array"
+  }
+ },
+ "required": [
+  "id",
+  "schema_version"
+ ],
+ "additionalProperties": false
+}

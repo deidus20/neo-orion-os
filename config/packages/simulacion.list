@@ -1,0 +1,9 @@
+# Laboratorio de simulación y automatización (tipo MATLAB/Simulink, libre)
+# Octave: compatible con MATLAB · Scilab: trae Xcos, diagramas de bloques tipo Simulink
+octave octave-control octave-signal octave-symbolic
+scilab
+# Resistencia de piezas (FEM con FreeCAD), fluidos y su visor
+calculix-ccx openfoam paraview
+# IoT: mensajes MQTT para sensores y placas
+mosquitto-clients
+# El entorno de Python (python-control, bdsim, robótica, MuJoCo) y las plantas para PLC: orion-lab instalar

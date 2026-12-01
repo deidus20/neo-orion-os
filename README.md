@@ -70,6 +70,7 @@ La ISO queda en `out/`. Ver `config/distro.conf` para cambiar nombre, región y 
 | `overlay/` | archivos que se copian tal cual al sistema (servicios, comandos) |
 | `nodos/` | programas para Raspberry/ESP32 (por ejemplo, el nodo que despierta el PC) |
 | `docs/` | la guía de uso en PDF y las notas de cada versión |
+| `docs/acg/`, `orion/modulos/acg/` | ACG, el mundo matemático selectivo: la Biblia ACG (PDF y Markdown), ADR, evidencia medida y el módulo (`orion-acg`) |
 | `instalar.sh` | instalación directa sobre Ubuntu |
 
 ## Pruebas

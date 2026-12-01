@@ -9,5 +9,69 @@
     "nombre_visible": "sistema",
     "mostrar_marca": true,
     "siempre": true
+  },
+  "laboratorio": {
+    "tipo": "mcp",
+    "comando": [
+      "python3",
+      "/opt/orion/modulos/lab/servidor.py"
+    ],
+    "instalar": "orion/modulos/lab/instalar.sh",
+    "origen": "Neo Orión (libre)",
+    "nombre_visible": "laboratorio",
+    "mostrar_marca": true,
+    "descripcion_ia": "Laboratorio de simulación y automatización: lazos de control en MATLAB, Simulink (con la licencia de la persona), Octave, Scilab/Xcos, Python o bdsim, con el mismo modelo para comparar; y plantas virtuales (cinta, estanque, brazo) por Modbus TCP para programar PLC (OpenPLC o Siemens en VM) sin máquina real.",
+    "usar_cuando": [
+      "simular",
+      "simulación",
+      "matlab",
+      "simulink",
+      "octave",
+      "scilab",
+      "xcos",
+      "función de transferencia",
+      "PID",
+      "lazo de control",
+      "planta virtual",
+      "PLC",
+      "OpenPLC",
+      "TIA Portal",
+      "PLCSIM",
+      "Modbus",
+      "escalera",
+      "ladder",
+      "cinta transportadora",
+      "estanque",
+      "brazo"
+    ],
+    "regla_ia": "Antes de simular, pregunta SIEMPRE con qué motor (MATLAB, Simulink, Octave, Scilab, Python o bdsim): nunca lo elijas solo ni repitas el de la vez anterior."
+  },
+  "acg": {
+    "tipo": "mcp",
+    "comando": [
+      "/opt/orion/lab-venv/bin/python",
+      "/opt/orion/modulos/acg/servidor.py"
+    ],
+    "instalar": "orion/modulos/lab/instalar.sh",
+    "origen": "Neo Orión (libre) · Biblia ACG 0.3",
+    "nombre_visible": "acg",
+    "mostrar_marca": true,
+    "descripcion_ia": "ACG, mundo matemático selectivo (Biblia ACG): MUT (sector corporal A–L + distancia + elevación → x, y, z), parches de superficie (plano, cilindro, esfera: punto, normal, curvatura), contratos de datos validados, laboratorio didáctico (distancias, SWE mínimo, eventos, MUT, PI, ondas, MuJoCo) y el experimento de tres salas (SWE selectivo contra todo activo). Todo en simulation_only: nunca activa motores.",
+    "usar_cuando": [
+      "ACG",
+      "SWE",
+      "mundo selectivo",
+      "MUT",
+      "sector corporal",
+      "parche",
+      "superficie",
+      "curvatura",
+      "burbuja",
+      "ancla",
+      "evento temporal",
+      "tres salas",
+      "tres ondas",
+      "Biblia ACG"
+    ]
   }
 }

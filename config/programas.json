@@ -1,0 +1,833 @@
+{
+ "_nota": "Nombre y qué hace cada paquete que instala la ISO. Fuente: herramientas/programas_datos.py. Una prueba del núcleo exige que todo paquete de config/packages/*.list esté aquí.",
+ "paquetes": {
+  "alsa-utils": {
+   "nombre": "ALSA",
+   "que_hace": "Controles de sonido de bajo nivel."
+  },
+  "amd64-microcode": {
+   "nombre": "Microcódigo AMD",
+   "que_hace": "Correcciones de seguridad y estabilidad para procesadores AMD."
+  },
+  "antimicrox": {
+   "nombre": "AntiMicroX",
+   "que_hace": "Usa el mando como teclado y mouse."
+  },
+  "apt-transport-https": {
+   "nombre": "Descargas seguras de paquetes",
+   "que_hace": "Instala programas por conexiones cifradas."
+  },
+  "ark": {
+   "nombre": "Ark",
+   "que_hace": "Abre y crea archivos comprimidos con ventanas."
+  },
+  "avrdude": {
+   "nombre": "AVRDUDE",
+   "que_hace": "Graba Arduino y microcontroladores AVR."
+  },
+  "bash-completion": {
+   "nombre": "Autocompletar",
+   "que_hace": "Completa comandos con la tecla Tab en la terminal."
+  },
+  "bat": {
+   "nombre": "bat",
+   "que_hace": "Muestra archivos con colores y números de línea."
+  },
+  "binutils-arm-none-eabi": {
+   "nombre": "Herramientas ARM",
+   "que_hace": "Enlazador y utilidades para firmware ARM."
+  },
+  "blender": {
+   "nombre": "Blender",
+   "que_hace": "Modelado 3D, animación y render."
+  },
+  "bluedevil": {
+   "nombre": "Bluetooth",
+   "que_hace": "Conecta audífonos, mandos y otros equipos Bluetooth."
+  },
+  "brightnessctl": {
+   "nombre": "Brillo",
+   "que_hace": "Controla el brillo de la pantalla."
+  },
+  "btop": {
+   "nombre": "btop",
+   "que_hace": "Monitor del sistema más visual: CPU, memoria, disco y red."
+  },
+  "build-essential": {
+   "nombre": "Compiladores básicos",
+   "que_hace": "gcc, make y lo necesario para compilar programas."
+  },
+  "ca-certificates": {
+   "nombre": "Certificados de seguridad",
+   "que_hace": "Para conectarse de forma segura a sitios web (https)."
+  },
+  "cage": {
+   "nombre": "Cage",
+   "que_hace": "Muestra una sola app a pantalla completa (modo kiosko)."
+  },
+  "calculix-ccx": {
+   "nombre": "CalculiX",
+   "que_hace": "Calcula esfuerzos y deformaciones de piezas (FEM de FreeCAD)."
+  },
+  "can-utils": {
+   "nombre": "Herramientas CAN",
+   "que_hace": "Lee y envía mensajes del bus CAN (autos, robots)."
+  },
+  "casper": {
+   "nombre": "Modo en vivo",
+   "que_hace": "Permite probar Neo Orión desde el pendrive sin instalar nada."
+  },
+  "clang": {
+   "nombre": "Clang",
+   "que_hace": "Compilador moderno de C y C++."
+  },
+  "clangd": {
+   "nombre": "clangd",
+   "que_hace": "Ayuda al editor a entender código C/C++ (autocompletar, errores)."
+  },
+  "cmake": {
+   "nombre": "CMake",
+   "que_hace": "Prepara la compilación de proyectos C/C++."
+  },
+  "console-setup": {
+   "nombre": "Configuración de consola",
+   "que_hace": "Fuente y teclado de la terminal de texto."
+  },
+  "curl": {
+   "nombre": "curl",
+   "que_hace": "Descarga y prueba direcciones web desde la terminal."
+  },
+  "cutecom": {
+   "nombre": "CuteCom",
+   "que_hace": "Monitor serie con ventanas."
+  },
+  "dbus": {
+   "nombre": "Mensajería del sistema",
+   "que_hace": "Permite que los programas se hablen entre sí."
+  },
+  "default-jdk-headless": {
+   "nombre": "Java",
+   "que_hace": "Kit de desarrollo de Java (sin ventanas)."
+  },
+  "dfu-util": {
+   "nombre": "dfu-util",
+   "que_hace": "Graba firmware por USB (modo DFU)."
+  },
+  "direnv": {
+   "nombre": "direnv",
+   "que_hace": "Carga variables según la carpeta del proyecto."
+  },
+  "discover": {
+   "nombre": "Detector de hardware",
+   "que_hace": "Reconoce el hardware al arrancar desde el pendrive."
+  },
+  "distrobox": {
+   "nombre": "Distrobox",
+   "que_hace": "Usa otras distribuciones Linux dentro de Neo Orión."
+  },
+  "dnsutils": {
+   "nombre": "Herramientas DNS",
+   "que_hace": "Revisa direcciones de internet (dig, nslookup)."
+  },
+  "dolphin": {
+   "nombre": "Dolphin",
+   "que_hace": "Explorador de archivos y carpetas."
+  },
+  "efibootmgr": {
+   "nombre": "Administrador de arranque UEFI",
+   "que_hace": "Registra Neo Orión en el menú de arranque de la placa madre."
+  },
+  "espeak-ng": {
+   "nombre": "eSpeak NG",
+   "que_hace": "Voz sintética básica en español."
+  },
+  "esptool": {
+   "nombre": "esptool",
+   "que_hace": "Graba programas en placas ESP32 y ESP8266."
+  },
+  "ethtool": {
+   "nombre": "ethtool",
+   "que_hace": "Revisa y configura la tarjeta de red por cable."
+  },
+  "fd-find": {
+   "nombre": "fd",
+   "que_hace": "Busca archivos por nombre, rápido."
+  },
+  "ffmpeg": {
+   "nombre": "FFmpeg",
+   "que_hace": "Convierte y graba audio y video."
+  },
+  "firefox": {
+   "nombre": "Firefox",
+   "que_hace": "Navegador web de Mozilla."
+  },
+  "flatpak": {
+   "nombre": "Flatpak",
+   "que_hace": "Instala apps empaquetadas y aisladas (Flathub)."
+  },
+  "fonts-firacode": {
+   "nombre": "Fira Code",
+   "que_hace": "Letra para programar con símbolos unidos."
+  },
+  "fonts-jetbrains-mono": {
+   "nombre": "JetBrains Mono",
+   "que_hace": "Letra para código y datos (la del HUD)."
+  },
+  "fonts-noto": {
+   "nombre": "Fuentes Noto",
+   "que_hace": "Letras para todos los idiomas."
+  },
+  "fonts-noto-color-emoji": {
+   "nombre": "Emojis a color",
+   "que_hace": "Los emojis en color."
+  },
+  "freecad": {
+   "nombre": "FreeCAD",
+   "que_hace": "Diseño 3D paramétrico para piezas y máquinas."
+  },
+  "fwupd": {
+   "nombre": "Firmware y BIOS",
+   "que_hace": "Actualiza firmware y BIOS (solo con tu permiso)."
+  },
+  "fzf": {
+   "nombre": "fzf",
+   "que_hace": "Buscador rápido de archivos y comandos."
+  },
+  "gamemode": {
+   "nombre": "GameMode",
+   "que_hace": "Sube el rendimiento mientras juegas."
+  },
+  "gcc-arm-none-eabi": {
+   "nombre": "Compilador ARM",
+   "que_hace": "Compila firmware para microcontroladores ARM (STM32)."
+  },
+  "gdb": {
+   "nombre": "GDB",
+   "que_hace": "Depurador: encuentra dónde falla un programa."
+  },
+  "gh": {
+   "nombre": "GitHub CLI",
+   "que_hace": "Maneja GitHub desde la terminal (repos, PR, versiones)."
+  },
+  "git": {
+   "nombre": "Git",
+   "que_hace": "Guarda versiones de tu código y proyectos."
+  },
+  "git-lfs": {
+   "nombre": "Git LFS",
+   "que_hace": "Git para archivos grandes (modelos 3D, videos)."
+  },
+  "gnupg": {
+   "nombre": "GnuPG",
+   "que_hace": "Firma y verifica archivos para saber que no fueron alterados."
+  },
+  "golang-go": {
+   "nombre": "Go",
+   "que_hace": "Lenguaje Go."
+  },
+  "google-chrome-stable": {
+   "nombre": "Google Chrome",
+   "que_hace": "Navegador web de Google."
+  },
+  "grub-efi-amd64-signed": {
+   "nombre": "Arranque UEFI firmado",
+   "que_hace": "El menú de arranque para equipos modernos con arranque seguro."
+  },
+  "grub-pc-bin": {
+   "nombre": "Arranque BIOS",
+   "que_hace": "El menú de arranque para equipos antiguos (BIOS)."
+  },
+  "grub2-common": {
+   "nombre": "Menú de arranque (común)",
+   "que_hace": "Archivos compartidos del menú de arranque GRUB."
+  },
+  "gstreamer1.0-pipewire": {
+   "nombre": "GStreamer + PipeWire",
+   "que_hace": "Micrófono y cámara dentro de la interfaz."
+  },
+  "gstreamer1.0-plugins-good": {
+   "nombre": "GStreamer (complementos)",
+   "que_hace": "Audio y video dentro de la interfaz."
+  },
+  "guvcview": {
+   "nombre": "guvcview",
+   "que_hace": "Prueba la webcam y graba."
+  },
+  "gwenview": {
+   "nombre": "Gwenview",
+   "que_hace": "Visor de fotos e imágenes."
+  },
+  "htop": {
+   "nombre": "htop",
+   "que_hace": "Muestra qué programas usan el procesador y la memoria."
+  },
+  "httpie": {
+   "nombre": "HTTPie",
+   "que_hace": "Prueba APIs web con comandos simples."
+  },
+  "i2c-tools": {
+   "nombre": "Herramientas I2C",
+   "que_hace": "Detecta sensores conectados por I2C."
+  },
+  "intel-microcode": {
+   "nombre": "Microcódigo Intel",
+   "que_hace": "Correcciones de seguridad y estabilidad para procesadores Intel."
+  },
+  "iputils-ping": {
+   "nombre": "ping",
+   "que_hace": "Prueba si un equipo o internet responde."
+  },
+  "ipython3": {
+   "nombre": "IPython",
+   "que_hace": "Consola interactiva de Python."
+  },
+  "joystick": {
+   "nombre": "Pruebas de joystick",
+   "que_hace": "Revisa que el mando funcione."
+  },
+  "jq": {
+   "nombre": "jq",
+   "que_hace": "Lee y filtra datos JSON."
+  },
+  "kate": {
+   "nombre": "Kate",
+   "que_hace": "Editor de texto y código con colores."
+  },
+  "kbd": {
+   "nombre": "Teclado de consola",
+   "que_hace": "Distribución de teclado y letras en la terminal."
+  },
+  "kcalc": {
+   "nombre": "Calculadora",
+   "que_hace": "Calculadora científica."
+  },
+  "kde-plasma-desktop": {
+   "nombre": "Escritorio KDE Plasma",
+   "que_hace": "El escritorio: ventanas, barra de tareas, menú e íconos."
+  },
+  "kde-spectacle": {
+   "nombre": "Spectacle",
+   "que_hace": "Capturas de pantalla y grabación."
+  },
+  "kicad": {
+   "nombre": "KiCad",
+   "que_hace": "Diseño de circuitos y placas PCB."
+  },
+  "kinfocenter": {
+   "nombre": "Información del sistema",
+   "que_hace": "Datos del equipo: procesador, memoria, gráfica."
+  },
+  "kodi": {
+   "nombre": "Kodi",
+   "que_hace": "Centro multimedia para la tele: películas, series y música."
+  },
+  "konsole": {
+   "nombre": "Konsole",
+   "que_hace": "La terminal del escritorio."
+  },
+  "kscreen": {
+   "nombre": "Pantallas",
+   "que_hace": "Resolución y monitores múltiples."
+  },
+  "laptop-detect": {
+   "nombre": "Detector de notebook",
+   "que_hace": "Sabe si el equipo es un notebook para ajustar batería y pantalla."
+  },
+  "less": {
+   "nombre": "less",
+   "que_hace": "Lee archivos largos página por página en la terminal."
+  },
+  "libgtk-3-0t64": {
+   "nombre": "GTK 3",
+   "que_hace": "Librería de ventanas que usa la pantalla del HUD."
+  },
+  "libnewlib-arm-none-eabi": {
+   "nombre": "Librería C para ARM",
+   "que_hace": "Librería estándar para firmware ARM."
+  },
+  "libserialport-dev": {
+   "nombre": "libserialport (desarrollo)",
+   "que_hace": "Para programas que usan puertos serie."
+  },
+  "libssl-dev": {
+   "nombre": "OpenSSL (desarrollo)",
+   "que_hace": "Para compilar programas con cifrado."
+  },
+  "libudev-dev": {
+   "nombre": "udev (desarrollo)",
+   "que_hace": "Para programas que detectan dispositivos."
+  },
+  "libusb-1.0-0-dev": {
+   "nombre": "libusb (desarrollo)",
+   "que_hace": "Para programas que hablan con equipos USB."
+  },
+  "libwebkit2gtk-4.1-0": {
+   "nombre": "WebKitGTK",
+   "que_hace": "Motor web con el que se ve el HUD sin navegador."
+  },
+  "linux-firmware": {
+   "nombre": "Firmware de dispositivos",
+   "que_hace": "Pequeños programas que necesitan el Wi-Fi, Bluetooth y la gráfica para funcionar."
+  },
+  "linux-generic": {
+   "nombre": "Núcleo Linux",
+   "que_hace": "El corazón del sistema: maneja el procesador, la memoria y los dispositivos."
+  },
+  "lldb": {
+   "nombre": "LLDB",
+   "que_hace": "Depurador de Clang."
+  },
+  "locales": {
+   "nombre": "Idiomas",
+   "que_hace": "Español, formatos de fecha, moneda y números de Chile."
+  },
+  "lshw": {
+   "nombre": "lshw",
+   "que_hace": "Informe completo del hardware del equipo."
+  },
+  "lutris": {
+   "nombre": "Lutris",
+   "que_hace": "Instala y ordena juegos de otras tiendas y de Windows."
+  },
+  "man-db": {
+   "nombre": "Manuales",
+   "que_hace": "Manuales de cada comando (man)."
+  },
+  "mangohud": {
+   "nombre": "MangoHud",
+   "que_hace": "Muestra FPS, temperatura y uso de GPU en los juegos."
+  },
+  "meson": {
+   "nombre": "Meson",
+   "que_hace": "Sistema de compilación moderno."
+  },
+  "minicom": {
+   "nombre": "Minicom",
+   "que_hace": "Terminal serie clásica."
+  },
+  "mosquitto-clients": {
+   "nombre": "Mosquitto (clientes)",
+   "que_hace": "Envía y escucha mensajes MQTT de sensores y placas."
+  },
+  "nano": {
+   "nombre": "Nano",
+   "que_hace": "Editor de texto simple en la terminal."
+  },
+  "network-manager": {
+   "nombre": "Administrador de red",
+   "que_hace": "Conecta a Wi-Fi, cable y redes móviles."
+  },
+  "ninja-build": {
+   "nombre": "Ninja",
+   "que_hace": "Compila proyectos muy rápido."
+  },
+  "nodejs": {
+   "nombre": "Node.js",
+   "que_hace": "Ejecuta JavaScript fuera del navegador."
+  },
+  "npm": {
+   "nombre": "npm",
+   "que_hace": "Instala paquetes de JavaScript."
+  },
+  "nvtop": {
+   "nombre": "nvtop",
+   "que_hace": "Muestra el uso de la tarjeta gráfica (NVIDIA/AMD/Intel)."
+  },
+  "octave": {
+   "nombre": "GNU Octave",
+   "que_hace": "Cálculo y simulación compatible con los scripts de MATLAB."
+  },
+  "octave-control": {
+   "nombre": "Octave · control",
+   "que_hace": "Funciones de transferencia, PID, respuesta al escalón y Bode en Octave."
+  },
+  "octave-signal": {
+   "nombre": "Octave · señales",
+   "que_hace": "Filtros y análisis de señales en Octave."
+  },
+  "octave-symbolic": {
+   "nombre": "Octave · simbólico",
+   "que_hace": "Álgebra y derivadas simbólicas en Octave."
+  },
+  "okular": {
+   "nombre": "Okular",
+   "que_hace": "Lector de PDF y documentos."
+  },
+  "openfoam": {
+   "nombre": "OpenFOAM",
+   "que_hace": "Simula fluidos: aire, agua y calor."
+  },
+  "openocd": {
+   "nombre": "OpenOCD",
+   "que_hace": "Depura microcontroladores por JTAG/SWD."
+  },
+  "openscad": {
+   "nombre": "OpenSCAD",
+   "que_hace": "Piezas 3D escritas como código."
+  },
+  "openssh-client": {
+   "nombre": "SSH (cliente)",
+   "que_hace": "Entra a otros equipos de forma segura por la red."
+  },
+  "openssl": {
+   "nombre": "OpenSSL",
+   "que_hace": "Cifrado y certificados (protege el escritorio remoto)."
+  },
+  "os-prober": {
+   "nombre": "Buscador de otros sistemas",
+   "que_hace": "Encuentra Windows u otros sistemas para ofrecerlos al encender."
+  },
+  "p7zip-full": {
+   "nombre": "7-Zip",
+   "que_hace": "Abre y crea .7z, .rar y otros comprimidos."
+  },
+  "paraview": {
+   "nombre": "ParaView",
+   "que_hace": "Muestra en 3D los resultados de fluidos y esfuerzos."
+  },
+  "partitionmanager": {
+   "nombre": "Gestor de particiones",
+   "que_hace": "Formatea y divide discos y pendrives."
+  },
+  "pci.ids": {
+   "nombre": "Nombres PCI",
+   "que_hace": "Nombres reales de gráficas y tarjetas en el escaneo del equipo."
+  },
+  "pciutils": {
+   "nombre": "Herramientas PCI",
+   "que_hace": "Lista tarjetas internas: gráfica, red, etc. (lspci)."
+  },
+  "picocom": {
+   "nombre": "picocom",
+   "que_hace": "Terminal serie simple para placas."
+  },
+  "pipewire-audio": {
+   "nombre": "PipeWire",
+   "que_hace": "El sistema de sonido y video: parlantes, micrófono y pantalla compartida."
+  },
+  "pipx": {
+   "nombre": "pipx",
+   "que_hace": "Instala programas de Python sin mezclar librerías."
+  },
+  "pkg-config": {
+   "nombre": "pkg-config",
+   "que_hace": "Encuentra librerías al compilar."
+  },
+  "plasma-discover": {
+   "nombre": "Discover",
+   "que_hace": "Tienda de programas con ventanas."
+  },
+  "plasma-discover-backend-flatpak": {
+   "nombre": "Discover + Flatpak",
+   "que_hace": "Permite instalar apps Flatpak desde Discover."
+  },
+  "plasma-nm": {
+   "nombre": "Red en el escritorio",
+   "que_hace": "El ícono para elegir Wi-Fi y redes."
+  },
+  "plasma-pa": {
+   "nombre": "Sonido en el escritorio",
+   "que_hace": "El ícono para el volumen, parlantes y micrófono."
+  },
+  "podman": {
+   "nombre": "Podman",
+   "que_hace": "Contenedores sin necesidad de Docker."
+  },
+  "portaudio19-dev": {
+   "nombre": "PortAudio",
+   "que_hace": "Para que los programas usen el micrófono."
+  },
+  "powerdevil": {
+   "nombre": "Energía",
+   "que_hace": "Batería, brillo y suspensión."
+  },
+  "prusa-slicer": {
+   "nombre": "PrusaSlicer",
+   "que_hace": "Prepara modelos 3D para imprimir."
+  },
+  "pulseaudio-utils": {
+   "nombre": "Utilidades de audio",
+   "que_hace": "Usa el micrófono del teléfono en el equipo."
+  },
+  "pulseview": {
+   "nombre": "PulseView",
+   "que_hace": "Ve señales digitales con un analizador lógico."
+  },
+  "python3-dev": {
+   "nombre": "Python (desarrollo)",
+   "que_hace": "Para compilar módulos de Python."
+  },
+  "python3-docx": {
+   "nombre": "python-docx",
+   "que_hace": "Crea documentos Word desde lo que dictas."
+  },
+  "python3-full": {
+   "nombre": "Python 3",
+   "que_hace": "Lenguaje Python completo."
+  },
+  "python3-matplotlib": {
+   "nombre": "Matplotlib",
+   "que_hace": "Dibuja gráficos y recorridos de la CNC."
+  },
+  "python3-opencv": {
+   "nombre": "OpenCV",
+   "que_hace": "Visión por computador: cámara, rostros, objetos."
+  },
+  "python3-paho-mqtt": {
+   "nombre": "MQTT",
+   "que_hace": "Recibe avisos de cámaras y equipos de la casa."
+  },
+  "python3-pip": {
+   "nombre": "pip",
+   "que_hace": "Instala librerías de Python."
+  },
+  "python3-selenium": {
+   "nombre": "Selenium",
+   "que_hace": "Permite que la IA maneje el navegador."
+  },
+  "python3-serial": {
+   "nombre": "PySerial",
+   "que_hace": "Habla con la CNC (GRBL) y placas por USB."
+  },
+  "python3-venv": {
+   "nombre": "Entornos de Python",
+   "que_hace": "Crea entornos aislados para cada proyecto."
+  },
+  "python3-yaml": {
+   "nombre": "YAML",
+   "que_hace": "Lee archivos de configuración."
+  },
+  "rclone": {
+   "nombre": "rclone",
+   "que_hace": "Respaldos en tu nube (Google Drive, OneDrive, etc.)."
+  },
+  "retroarch": {
+   "nombre": "RetroArch",
+   "que_hace": "Emulador de consolas clásicas."
+  },
+  "ripgrep": {
+   "nombre": "ripgrep",
+   "que_hace": "Busca texto dentro de miles de archivos en segundos."
+  },
+  "ros-dev-tools": {
+   "nombre": "Herramientas ROS 2",
+   "que_hace": "Para crear y compilar paquetes de robots."
+  },
+  "ros-jazzy-desktop": {
+   "nombre": "ROS 2 Jazzy",
+   "que_hace": "El sistema operativo para robots, con RViz para ver sensores."
+  },
+  "ros-jazzy-foxglove-bridge": {
+   "nombre": "Foxglove",
+   "que_hace": "Ve los datos del robot en Foxglove por la red."
+  },
+  "ros-jazzy-joint-state-publisher-gui": {
+   "nombre": "Articulaciones (ventana)",
+   "que_hace": "Mueve las articulaciones del modelo con deslizadores."
+  },
+  "ros-jazzy-moveit": {
+   "nombre": "MoveIt",
+   "que_hace": "Planifica movimientos de brazos robóticos."
+  },
+  "ros-jazzy-nav2-bringup": {
+   "nombre": "Nav2 (arranque)",
+   "que_hace": "Configuraciones listas para encender Nav2."
+  },
+  "ros-jazzy-navigation2": {
+   "nombre": "Nav2",
+   "que_hace": "Navegación: el robot va solo de un punto a otro."
+  },
+  "ros-jazzy-rmw-cyclonedds-cpp": {
+   "nombre": "Cyclone DDS",
+   "que_hace": "La red con la que se hablan las partes de un robot."
+  },
+  "ros-jazzy-ros-gz": {
+   "nombre": "ROS + Gazebo",
+   "que_hace": "Simulador 3D de robots conectado a ROS."
+  },
+  "ros-jazzy-ros2-control": {
+   "nombre": "ros2_control",
+   "que_hace": "Controla motores y servos de forma estándar."
+  },
+  "ros-jazzy-ros2-controllers": {
+   "nombre": "Controladores ROS 2",
+   "que_hace": "Controladores listos: ruedas, brazos, articulaciones."
+  },
+  "ros-jazzy-slam-toolbox": {
+   "nombre": "SLAM Toolbox",
+   "que_hace": "El robot dibuja un mapa mientras se mueve."
+  },
+  "ros-jazzy-teleop-twist-keyboard": {
+   "nombre": "Control por teclado",
+   "que_hace": "Maneja el robot con el teclado."
+  },
+  "ros-jazzy-xacro": {
+   "nombre": "Xacro",
+   "que_hace": "Describe robots en archivos reutilizables."
+  },
+  "rsync": {
+   "nombre": "rsync",
+   "que_hace": "Copia y respalda carpetas copiando solo lo que cambió."
+  },
+  "scilab": {
+   "nombre": "Scilab + Xcos",
+   "que_hace": "Cálculo científico con Xcos, diagramas de bloques tipo Simulink."
+  },
+  "screen": {
+   "nombre": "screen",
+   "que_hace": "Terminal serie y sesiones que siguen vivas."
+  },
+  "sddm": {
+   "nombre": "Pantalla de inicio",
+   "que_hace": "Donde eliges usuario y pones tu clave al encender."
+  },
+  "sddm-theme-breeze": {
+   "nombre": "Tema de la pantalla de inicio",
+   "que_hace": "Aspecto de la pantalla de inicio de sesión."
+  },
+  "shellcheck": {
+   "nombre": "ShellCheck",
+   "que_hace": "Revisa errores en scripts de terminal."
+  },
+  "shim-signed": {
+   "nombre": "Arranque seguro",
+   "que_hace": "Permite arrancar con «Secure Boot» activado."
+  },
+  "sigrok-cli": {
+   "nombre": "sigrok",
+   "que_hace": "Analizador lógico y osciloscopio por terminal."
+  },
+  "software-properties-common": {
+   "nombre": "Fuentes de software",
+   "que_hace": "Administra los repositorios desde donde se instalan programas."
+  },
+  "sqlite3": {
+   "nombre": "SQLite",
+   "que_hace": "Base de datos en un solo archivo."
+  },
+  "steam-devices": {
+   "nombre": "Mandos para Steam",
+   "que_hace": "Permite usar mandos y lentes VR con Steam."
+  },
+  "steam-installer": {
+   "nombre": "Steam",
+   "que_hace": "Tienda y biblioteca de juegos de PC."
+  },
+  "stlink-tools": {
+   "nombre": "ST-Link",
+   "que_hace": "Graba y depura placas STM32."
+  },
+  "sudo": {
+   "nombre": "Permisos de administrador",
+   "que_hace": "Permite hacer cambios importantes pidiendo tu clave."
+  },
+  "systemd-sysv": {
+   "nombre": "Arranque de servicios",
+   "que_hace": "Inicia y vigila los servicios del sistema."
+  },
+  "systemd-timesyncd": {
+   "nombre": "Reloj automático",
+   "que_hace": "Mantiene la hora exacta por internet."
+  },
+  "tmux": {
+   "nombre": "tmux",
+   "que_hace": "Varias terminales en una y sesiones que siguen vivas."
+  },
+  "tzdata": {
+   "nombre": "Zonas horarias",
+   "que_hace": "Horario de Chile y del mundo, con cambios de hora."
+  },
+  "ubuntu-drivers-common": {
+   "nombre": "Controladores recomendados",
+   "que_hace": "Elige el driver correcto, por ejemplo NVIDIA."
+  },
+  "unattended-upgrades": {
+   "nombre": "Actualizaciones automáticas",
+   "que_hace": "Instala solo los parches de seguridad."
+  },
+  "unzip": {
+   "nombre": "unzip",
+   "que_hace": "Abre archivos .zip."
+  },
+  "usb.ids": {
+   "nombre": "Nombres USB",
+   "que_hace": "Nombres reales de dispositivos USB."
+  },
+  "usbutils": {
+   "nombre": "Herramientas USB",
+   "que_hace": "Lista los dispositivos USB conectados (lsusb)."
+  },
+  "v4l-utils": {
+   "nombre": "Herramientas de cámara",
+   "que_hace": "Configura webcams y cámaras de captura."
+  },
+  "valgrind": {
+   "nombre": "Valgrind",
+   "que_hace": "Detecta fugas y errores de memoria."
+  },
+  "vim-tiny": {
+   "nombre": "Vim (mínimo)",
+   "que_hace": "Editor de texto avanzado en la terminal."
+  },
+  "wakeonlan": {
+   "nombre": "Encendido por red",
+   "que_hace": "Enciende otro equipo de tu red a distancia."
+  },
+  "wayvnc": {
+   "nombre": "Escritorio remoto (VNC)",
+   "que_hace": "Ver y manejar el equipo desde otro en tu red."
+  },
+  "wget": {
+   "nombre": "wget",
+   "que_hace": "Descarga archivos desde internet por la terminal."
+  },
+  "whiptail": {
+   "nombre": "Menús de texto",
+   "que_hace": "Ventanas simples en la terminal para el instalador."
+  },
+  "wireplumber": {
+   "nombre": "WirePlumber",
+   "que_hace": "Decide a qué parlante o micrófono va cada sonido."
+  },
+  "wl-clipboard": {
+   "nombre": "Portapapeles (Wayland)",
+   "que_hace": "Copiar y pegar desde la terminal."
+  },
+  "wlopm": {
+   "nombre": "Reposo de pantalla",
+   "que_hace": "Apaga y enciende la pantalla en modo kiosko."
+  },
+  "wpasupplicant": {
+   "nombre": "Seguridad Wi-Fi",
+   "que_hace": "Conecta a redes Wi-Fi con clave (WPA)."
+  },
+  "xclip": {
+   "nombre": "xclip",
+   "que_hace": "Copiar y pegar en programas antiguos (X11)."
+  },
+  "xdg-desktop-portal-kde": {
+   "nombre": "Portal de escritorio",
+   "que_hace": "Permite a las apps Flatpak abrir archivos y compartir pantalla."
+  },
+  "xz-utils": {
+   "nombre": "xz",
+   "que_hace": "Comprime y descomprime archivos .xz."
+  },
+  "zip": {
+   "nombre": "zip",
+   "que_hace": "Crea archivos .zip."
+  },
+  "zram-tools": {
+   "nombre": "ZRAM",
+   "que_hace": "Comprime la memoria: 2 GB rinden como ~3."
+  },
+  "zsh": {
+   "nombre": "Zsh",
+   "que_hace": "Terminal alternativa más cómoda."
+  },
+  "zstd": {
+   "nombre": "zstd",
+   "que_hace": "Compresión muy rápida (.zst)."
+  }
+ }
+}

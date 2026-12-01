@@ -3,7 +3,7 @@
 //!   orion-nucleo [servir] [--puerto 7700] [--modo auto|instalador|hud] [--raiz /usr/share/orion]
 //!   orion-nucleo equipo | controladores | apps | electrica "20 A a 35 m" | memoria buscar "texto"
 
-use orion_nucleo::{controladores, electrica, equipo, iconos, memoria, servidor};
+use orion_nucleo::{controladores, electrica, equipo, iconos, memoria, programas, servidor};
 use std::path::PathBuf;
 
 fn opcion(args: &[String], nombre: &str) -> Option<String> {
@@ -44,9 +44,22 @@ fn main() {
             println!("{r}");
             std::process::exit(if r["ok"] == true { 0 } else { 1 });
         }
+        "ia" => match args.get(1).map(String::as_str) {
+            Some("clave") => {
+                println!("{}", orion_nucleo::coro::clave_local());
+                eprintln!("Úsala en cualquier programa compatible con OpenAI: base http://127.0.0.1:7700/v1, modelo «orion» (o orion-consenso).");
+            }
+            Some("modo") => imprimir(orion_nucleo::coro::accion(&serde_json::json!({"que": "configurar", "cambios": {"modo": args.get(2).cloned().unwrap_or_default()}}))),
+            Some("pregunta") => {
+                let r = orion_nucleo::coro::accion(&serde_json::json!({"que": "preguntar", "texto": args[2..].iter().take_while(|a| *a != "--via").cloned().collect::<Vec<_>>().join(" "), "via": opcion(&args, "--via")}));
+                println!("{}\n\n[{}]", r["texto"].as_str().unwrap_or(""), r["modelo"].as_str().unwrap_or("-"));
+            }
+            _ => imprimir(orion_nucleo::coro::estado()),
+        },
         "equipo" => imprimir(equipo::equipo()),
         "controladores" => imprimir(controladores::detectar()),
         "apps" => imprimir(serde_json::json!(iconos::listar(args.iter().any(|a| a == "--todas")))),
+        "programas" => imprimir(match args.get(1) { Some(q) => programas::buscar(q), None => programas::listar(false) }),
         "electrica" => match electrica::desde_frase(&args[1..].join(" ")) {
             Some(r) => println!("{}", r.texto()),
             None => println!("Di la corriente o la potencia y el largo: «20 A a 35 m», «4500 W a 40 m trifásico»."),

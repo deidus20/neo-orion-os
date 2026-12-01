@@ -1,0 +1,17 @@
+<!-- Modelo de prueba ACG, no robot definitivo. -->
+<mujoco model="acg_prueba">
+  <!-- Gravedad terrestre y paso de simulacion de 0.01 s. -->
+  <option timestep="0.01" gravity="0 0 -9.81"/>
+  <!-- Inicio de los elementos del mundo. -->
+  <worldbody>
+    <!-- Suelo horizontal, dimensiones en metros. -->
+    <geom type="plane" size="2 2 0.1"/>
+    <!-- Cuerpo libre, centro inicial a 0.5 m del suelo. -->
+    <body name="pelota" pos="0 0 0.5">
+      <!-- Permite traslacion y rotacion libres. -->
+      <freejoint/>
+      <!-- Esfera de radio 0.05 m y masa 0.1 kg. -->
+      <geom type="sphere" size="0.05" mass="0.1"/>
+    </body><!-- Termina cuerpo de la pelota. -->
+  </worldbody><!-- Termina la escena. -->
+</mujoco><!-- Termina el modelo. -->

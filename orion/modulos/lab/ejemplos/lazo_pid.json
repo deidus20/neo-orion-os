@@ -1,0 +1,8 @@
+{
+ "nombre": "lazo_pid",
+ "_nota": "Modelo neutro: el mismo sistema se simula en MATLAB, Simulink, Octave, Scilab o Python para comparar. Planta de primer orden con retardo de motor (velocidad de una cinta) y un PID.",
+ "planta": {"num": [2], "den": [0.5, 1.5, 1]},
+ "control": {"tipo": "PID", "kp": 3, "ki": 2, "kd": 0.2},
+ "entrada": {"tipo": "escalon", "valor": 1},
+ "tiempo": 8
+}

@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""orion-acg — consola de ACG (Biblia ACG 0.3). Todo en modo simulation_only."""   # qué es
+import os                                                      # variables de entorno
+import shutil                                                  # copiar carpetas
+import subprocess                                              # correr scripts y PyCharm
+import sys                                                     # argumentos
+from pathlib import Path                                       # rutas
+
+AQUI = Path(os.path.realpath(__file__)).parent                 # carpeta real del módulo (aunque se llame por enlace)
+PY = next((p for p in (Path.home() / ".orion/venvs/lab/bin/python", Path("/opt/orion/lab-venv/bin/python")) if p.exists()), Path(sys.executable))   # Python con numpy y MuJoCo
+AYUDA = """orion-acg pruebas                 corre las pruebas SWE-01/02/03, GEO-01/02 y contratos
+orion-acg laboratorio [etapa]     etapas 1–7 de la Biblia (sin etapa: todas)
+orion-acg tres-salas              experimento F2: SWE selectivo contra todo activo (mide CPU, RAM, latencia)
+orion-acg proyecto [carpeta]      copia el laboratorio a ~/Orion/acg y lo abre en PyCharm
+orion-acg biblia                  abre la Biblia ACG (PDF)"""   # ayuda
+
+ETAPAS = ["distancia.py", "swe_min.py", "eventos.py", "mut.py", "parche.py", "control_pi.py", "ondas.py", "simulacion_mujoco.py"]   # orden
+
+
+def main(a):                                                   # despacha el comando
+    c = a[0] if a else "ayuda"                                 # comando pedido
+    if c == "pruebas":                                         # pruebas automáticas
+        sys.exit(subprocess.call([str(PY), "-m", "pytest", "-q", str(AQUI / "pruebas")]))   # pytest
+    elif c == "laboratorio":                                   # etapas didácticas
+        lista = [f for f in ETAPAS if len(a) < 2 or a[1] in f] # todas o la pedida
+        for f in lista:                                        # recorre
+            print(f"== {f}")                                   # título
+            subprocess.call([str(PY), f], cwd=AQUI / "laboratorio", env={**os.environ, "MPLBACKEND": os.environ.get("MPLBACKEND", "Agg")})   # corre en su carpeta
+    elif c == "tres-salas":                                    # experimento F2
+        subprocess.call([str(PY), str(AQUI / "ejemplos/tres_salas.py"), str(Path.home() / "Orion/acg/evidencia")])   # evidencia en la carpeta de la persona
+    elif c == "proyecto":                                      # carpeta para PyCharm
+        dest = Path(a[1]).expanduser() if len(a) > 1 else Path.home() / "Orion" / "acg"   # destino
+        for sub in ("laboratorio", "acg", "ejemplos", "pruebas", "esquemas"):   # partes que se copian
+            shutil.copytree(AQUI / sub, dest / sub, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.png"))   # copia sin basura
+        for f in ("LEEME.md", "CLAUDE.md", "CONTINUAR.md", "BITACORA.md"):   # memoria del proyecto
+            if not (dest / f).exists():                        # no pisa lo que la persona ya cambió
+                shutil.copy(AQUI / f, dest / f)                # copia
+        sys.path.insert(0, "/opt/orion/modulos/lab"); sys.path.insert(0, str(Path.home() / ".orion/modulos/lab"))   # para reutilizar el abridor de PyCharm del laboratorio
+        try:                                                   # PyCharm puede no estar
+            import proyecto; print(proyecto.abrir_pycharm(dest))   # abre la carpeta
+        except ImportError:                                    # sin el laboratorio
+            print("Ábrela en PyCharm: File → Open →", dest)    # instrucción manual
+        print("Proyecto ACG en", dest)                         # dónde quedó
+    elif c == "biblia":                                        # el PDF
+        for p in (Path("/usr/share/doc/neo-orion/acg/Biblia_ACG.pdf"), AQUI.parents[2] / "docs/acg/Biblia_ACG.pdf"):   # ISO o repo
+            if p.exists():                                     # lo encontró
+                subprocess.Popen(["xdg-open", str(p)]); break  # lo abre con el visor del sistema
+        else:                                                  # no está
+            print("No encontré Biblia_ACG.pdf")                # aviso
+    else:                                                      # otra cosa
+        print(AYUDA)                                           # ayuda
+
+
+if __name__ == "__main__":                                     # al correrlo directo
+    main(sys.argv[1:])                                         # arranca

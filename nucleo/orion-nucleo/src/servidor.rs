@@ -3,7 +3,7 @@
 //! Escucha solo en 127.0.0.1. Todas las llamadas /api/* exigen la cabecera `X-Orion: 1` (un sitio web no puede
 //! ponerla sin permiso CORS, que aquí no se da). Misma API que la versión Python, para que el HUD no cambie.
 
-use crate::{archivo, controladores, electrica, equipo, ia, iconos, util};
+use crate::{archivo, controladores, electrica, equipo, ia, iconos, programas, util};
 use serde_json::{json, Value};
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -70,6 +70,65 @@ fn archivo_estatico(est: &Estado, req: Request, ruta: &str) {
         tipo += "; charset=utf-8";
     }
     let _ = req.respond(Response::from_data(datos).with_header(cabecera("Content-Type", &tipo)));
+}
+
+/// API compatible con OpenAI para que cualquier programa use el CORO como si fuera una sola IA:
+/// base `http://127.0.0.1:7700/v1`, clave la de `orion-nucleo ia clave`, modelo `orion` (o `orion-consenso`, `orion-una`,
+/// o uno fijo: `claude`, `openai/gpt-…`, `local/qwen3:8b`). Pide la clave en la cabecera: así una página web cualquiera
+/// no puede gastar las IA de la persona desde el navegador.
+fn api_openai(mut req: Request, ruta: &str) {
+    let clave = crate::coro::clave_local();
+    let ok = req.headers().iter().any(|h| h.field.equiv("Authorization") && h.value.as_str().trim() == format!("Bearer {clave}"));
+    if !ok {
+        return responder_json(req, &json!({"error": {"message": "falta la clave: orion-nucleo ia clave", "type": "invalid_api_key"}}), 401);
+    }
+    if ruta == "/v1/models" {
+        let mut datos: Vec<Value> = ["orion", "orion-consenso", "orion-una"].iter().map(|m| json!({"id": m, "object": "model", "owned_by": "neo-orion"})).collect();
+        for v in crate::coro::disponibles(&crate::coro::config()) {
+            datos.push(json!({"id": v, "object": "model", "owned_by": "neo-orion"}));
+        }
+        return responder_json(req, &json!({"object": "list", "data": datos}), 200);
+    }
+    if ruta != "/v1/chat/completions" || *req.method() != Method::Post {
+        return responder_json(req, &json!({"error": {"message": "solo /v1/models y /v1/chat/completions"}}), 404);
+    }
+    let mut cuerpo = String::new();
+    let _ = req.as_reader().take(4_000_000).read_to_string(&mut cuerpo);
+    let Ok(d) = serde_json::from_str::<Value>(&cuerpo) else {
+        return responder_json(req, &json!({"error": {"message": "JSON inválido"}}), 400);
+    };
+    let msgs: Vec<Value> = d["messages"].as_array().cloned().unwrap_or_default().into_iter().map(|mut m| {
+        // contenido en partes (texto) → texto simple
+        if let Some(partes) = m["content"].as_array() {
+            m["content"] = json!(partes.iter().filter_map(|p| p["text"].as_str()).collect::<Vec<_>>().join("\n"));
+        }
+        json!({"role": m["role"], "content": m["content"]})
+    }).collect();
+    let modelo = d["model"].as_str().unwrap_or("orion");
+    let (modo, via) = match modelo {
+        "orion" | "auto" | "" => (None, None),
+        "orion-consenso" => (Some("consenso"), None),
+        "orion-una" => (Some("una"), None),
+        "orion-enrutar" => (Some("enrutar"), None),
+        otro => (None, Some(otro)),
+    };
+    let r = crate::coro::responder(&msgs, "", modo, via);
+    if r["ok"] != true {
+        return responder_json(req, &json!({"error": {"message": r["texto"], "detalle": r["fallaron"]}}), 502);
+    }
+    let texto = r["texto"].as_str().unwrap_or("");
+    let creado = chrono::Utc::now().timestamp();
+    let id = format!("orion-{creado}");
+    if d["stream"] == true {
+        // Se entrega en un solo trozo (sirve para los clientes que exigen streaming).
+        let trozo = json!({"id": id, "object": "chat.completion.chunk", "created": creado, "model": r["modelo"], "choices": [{"index": 0, "delta": {"role": "assistant", "content": texto}, "finish_reason": "stop"}]});
+        let sse = format!("data: {trozo}\n\ndata: [DONE]\n\n");
+        let _ = req.respond(Response::from_string(sse).with_header(cabecera("Content-Type", "text/event-stream")).with_header(cabecera("Cache-Control", "no-store")));
+        return;
+    }
+    responder_json(req, &json!({"id": id, "object": "chat.completion", "created": creado, "model": r["modelo"],
+        "choices": [{"index": 0, "message": {"role": "assistant", "content": texto}, "finish_reason": "stop"}],
+        "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}, "orion": {"modo": r["modo"], "miembros": r["miembros"]}}), 200);
 }
 
 fn consulta(url: &str, clave: &str) -> Option<String> {
@@ -160,6 +219,34 @@ pub fn accion(modulo: &str, datos: &Value) -> Value {
     let a = datos["accion"].as_str().unwrap_or("");
     let txt = |k: &str| datos[k].as_str().unwrap_or("").to_string();
     match modulo {
+        "ia-coro" => crate::coro::accion(datos),
+        "secciones" => crate::secciones::accion(datos),
+        "laboratorio" => {
+            // Estado de las plantas virtuales y de las últimas simulaciones (los escribe orion-lab en ~/Orion/lab).
+            let base = std::env::var_os("ORION_LAB_DIR").map(PathBuf::from).unwrap_or_else(|| util::casa().join("Orion/lab"));
+            let leer = |dir: PathBuf, nombre: &str| -> Vec<Value> {
+                let mut v: Vec<Value> = std::fs::read_dir(dir).into_iter().flatten().flatten()
+                    .filter_map(|e| {
+                        let f = if nombre.is_empty() { e.path() } else { e.path().join(nombre) };
+                        let mut j: Value = serde_json::from_str(&std::fs::read_to_string(&f).ok()?).ok()?;
+                        let edad = f.metadata().ok()?.modified().ok()?.elapsed().ok()?.as_secs();
+                        j["hace_s"] = json!(edad);
+                        if !nombre.is_empty() { j["modelo"] = json!(e.file_name().to_string_lossy()); }
+                        Some(j)
+                    }).collect();
+                v.sort_by(|a, b| a["hace_s"].as_u64().cmp(&b["hace_s"].as_u64()));
+                v
+            };
+            let plantas: Vec<Value> = leer(base.join("plantas"), "").into_iter().filter(|p| p["planta"].is_string()).collect();
+            let mut sims = Vec::new();
+            for m in std::fs::read_dir(&base).into_iter().flatten().flatten().filter(|e| e.path().is_dir() && e.file_name() != "plantas" && e.file_name() != "modelos") {
+                for mut r in leer(m.path(), "resumen.json") {
+                    r["modelo"] = json!(m.file_name().to_string_lossy());
+                    sims.push(r);
+                }
+            }
+            json!({"ok": true, "plantas": plantas, "simulaciones": sims})
+        }
         "electrica" => match electrica::desde_frase(&txt("texto")) {
             Some(r) => {
                 let mut v = serde_json::to_value(&r).unwrap();
@@ -181,6 +268,8 @@ pub fn accion(modulo: &str, datos: &Value) -> Value {
             "abrir" => iconos::abrir(&txt("id")),
             "registrar" => iconos::registrar(&txt("id"), &txt("nombre"), &txt("categoria"), &txt("comando"), &txt("web"), &txt("icono")),
             "quitar" => iconos::quitar(&txt("id")),
+            "programas" => programas::listar(false),
+            "que_es" => programas::buscar(&txt("q")),
             _ => json!({"ok": true, "apps": iconos::listar(false), "regla": iconos::regla()}),
         },
         "archivo" => match a {
@@ -212,6 +301,9 @@ pub fn accion(modulo: &str, datos: &Value) -> Value {
 fn atender(est: &Estado, mut req: Request) {
     let url = req.url().to_string();
     let ruta = url.split('?').next().unwrap_or("").to_string();
+    if ruta.starts_with("/v1/") {
+        return api_openai(req, &ruta);
+    }
     if !ruta.starts_with("/api/") {
         return archivo_estatico(est, req, &ruta);
     }
@@ -228,6 +320,7 @@ fn atender(est: &Estado, mut req: Request) {
             }
             "/api/equipo" => equipo::equipo(),
             "/api/progreso" => progreso(est, consulta(&url, "desde").and_then(|d| d.parse().ok()).unwrap_or(0)),
+            "/api/bandeja" => crate::secciones::bandeja(),
             "/api/eventos" => eventos(consulta(&url, "desde").and_then(|d| d.parse().ok()).unwrap_or(-1)),
             "/api/rendimiento" => std::fs::read_to_string(util::casa().join(".orion/rendimiento.json")).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_else(|| json!({"nivel": "completo"})),
             _ => return responder_json(req, &json!({"error": "no existe"}), 404),

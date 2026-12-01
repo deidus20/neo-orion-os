@@ -112,119 +112,138 @@
    "nombre": "Mi nube",
    "categoria": "nube",
    "comando": "xdg-open {casa}/Nube",
-   "cuando": "rclone"
+   "cuando": "rclone",
+   "descripcion": "Tus archivos respaldados en tu nube (rclone)."
   },
   {
    "id": "jellyfin",
    "nombre": "Series",
    "categoria": "video",
    "web": "http://127.0.0.1:8096",
-   "cuando": "jellyfin"
+   "cuando": "jellyfin",
+   "descripcion": "Tus series y películas guardadas, como un Netflix en casa."
   },
   {
    "id": "kodi",
    "nombre": "Kodi",
    "categoria": "video",
-   "comando": "kodi"
+   "comando": "kodi",
+   "descripcion": "Centro multimedia para la tele: películas, series y música."
   },
   {
    "id": "steam",
    "nombre": "Steam",
    "categoria": "juego",
-   "comando": "steam"
+   "comando": "steam",
+   "descripcion": "Tienda y biblioteca de juegos de PC."
   },
   {
    "id": "geforcenow",
    "nombre": "GeForce Now",
    "categoria": "juego",
    "comando": "flatpak run com.nvidia.geforcenow",
-   "flatpak": "com.nvidia.geforcenow"
+   "flatpak": "com.nvidia.geforcenow",
+   "descripcion": "Juegos en la nube de NVIDIA: juegas sin una gráfica potente."
   },
   {
    "id": "heroic",
    "nombre": "Heroic",
    "categoria": "juego",
    "comando": "flatpak run com.heroicgameslauncher.hgl",
-   "flatpak": "com.heroicgameslauncher.hgl"
+   "flatpak": "com.heroicgameslauncher.hgl",
+   "descripcion": "Juegos de Epic, GOG y Amazon en Linux."
   },
   {
    "id": "retroarch",
    "nombre": "RetroArch",
    "categoria": "juego",
-   "comando": "retroarch"
+   "comando": "retroarch",
+   "descripcion": "Emulador de consolas clásicas."
   },
   {
    "id": "chrome",
    "nombre": "Chrome",
    "categoria": "navegador",
-   "comando": "google-chrome-stable"
+   "comando": "google-chrome-stable",
+   "descripcion": "Navegador web de Google."
   },
   {
    "id": "firefox",
    "nombre": "Firefox",
    "categoria": "navegador",
-   "comando": "firefox"
+   "comando": "firefox",
+   "descripcion": "Navegador web de Mozilla."
   },
   {
    "id": "libreoffice",
    "nombre": "Oficina",
    "categoria": "oficina",
-   "comando": "libreoffice"
+   "comando": "libreoffice",
+   "descripcion": "Documentos, planillas y presentaciones (compatible con Office)."
   },
   {
    "id": "obsidian",
    "nombre": "Obsidian",
    "categoria": "cuaderno",
-   "comando": "obsidian"
+   "comando": "obsidian",
+   "descripcion": "Notas enlazadas en archivos Markdown."
   },
   {
    "id": "logseq",
    "nombre": "Logseq",
    "categoria": "cuaderno",
-   "comando": "logseq"
+   "comando": "logseq",
+   "descripcion": "Notas y tareas en bloques, enlazadas por día."
   },
   {
    "id": "gemini-notebook",
    "nombre": "Gemini Notebook",
    "categoria": "cuaderno",
-   "web": "https://notebooklm.google.com"
+   "web": "https://notebooklm.google.com",
+   "descripcion": "Cuaderno de Google que resume y responde sobre tus documentos."
   },
   {
    "id": "vscode",
    "nombre": "VS Code",
    "categoria": "terminal",
-   "comando": "code"
+   "comando": "code",
+   "descripcion": "Editor de código."
   },
   {
    "id": "freecad",
    "nombre": "FreeCAD",
    "categoria": "cad",
-   "comando": "freecad"
+   "comando": "freecad",
+   "descripcion": "Diseño 3D paramétrico para piezas y máquinas."
   },
   {
    "id": "kicad",
    "nombre": "KiCad",
    "categoria": "taller",
-   "comando": "kicad"
+   "comando": "kicad",
+   "descripcion": "Diseño de circuitos y placas PCB."
   },
   {
    "id": "prusaslicer",
    "nombre": "PrusaSlicer",
    "categoria": "taller",
-   "comando": "prusa-slicer"
+   "comando": "prusa-slicer",
+   "descripcion": "Prepara modelos 3D para imprimir."
   },
   {
    "id": "ollama",
    "nombre": "IA local",
    "categoria": "ia",
    "web": "http://127.0.0.1:11434",
-   "cuando": "ollama"
+   "cuando": "ollama",
+   "descripcion": "La IA que corre en tu propio equipo, sin internet."
   },
   {
    "id": "rustdesk",
    "nombre": "RustDesk",
    "categoria": "red",
-   "comando": "rustdesk"
+   "comando": "rustdesk",
+   "descripcion": "Escritorio remoto: ayuda o te ayudan a distancia."
   }
  ],
  "letras": {

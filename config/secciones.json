@@ -1,0 +1,886 @@
+{
+  "_nota": "Secciones del HUD: cada bloque abre una pantalla con sus sub-secciones arriba (pestañas) y abajo todo lo que se puede apretar. La IA navega igual que una persona (herramienta «secciones»). abrir: app (id de iconos.json) | comando ({labpy} = Python del laboratorio, {terminal} = abre en terminal, {casa}) | web | hud (página del HUD) | panel (panel del HUD). detectar: binario en el PATH, «py:modulo» en el Python del laboratorio, o «siempre». Todo es libre o gratis salvo lo marcado con licencia.",
+  "secciones": [
+    {
+      "id": "juegos",
+      "nombre": "Juegos",
+      "icono": "juego",
+      "que_hace": "Jugar en el equipo, en la nube o con emuladores.",
+      "subs": [
+        {
+          "id": "equipo",
+          "nombre": "En el equipo",
+          "items": [
+            {
+              "id": "steam",
+              "nombre": "Steam",
+              "que_hace": "Tienda y biblioteca de juegos (Proton para los de Windows).",
+              "abrir": {
+                "app": "steam"
+              },
+              "detectar": "steam",
+              "icono": "juego"
+            },
+            {
+              "id": "heroic",
+              "nombre": "Heroic",
+              "que_hace": "Juegos de Epic, GOG y Amazon.",
+              "abrir": {
+                "app": "heroic"
+              },
+              "detectar": "heroic",
+              "icono": "juego"
+            }
+          ]
+        },
+        {
+          "id": "nube",
+          "nombre": "Cloud gaming",
+          "items": [
+            {
+              "id": "geforcenow",
+              "nombre": "GeForce NOW",
+              "que_hace": "Juegos en la nube de NVIDIA (con tu cuenta).",
+              "abrir": {
+                "app": "geforcenow"
+              },
+              "detectar": "siempre",
+              "icono": "juego"
+            },
+            {
+              "id": "xcloud",
+              "nombre": "Xbox Cloud",
+              "que_hace": "Juegos de Game Pass en la nube, desde el navegador.",
+              "abrir": {
+                "web": "https://www.xbox.com/play"
+              },
+              "detectar": "siempre",
+              "icono": "navegador"
+            },
+            {
+              "id": "boosteroid",
+              "nombre": "Boosteroid",
+              "que_hace": "Cloud gaming con tus juegos de Steam o Epic.",
+              "abrir": {
+                "web": "https://cloud.boosteroid.com"
+              },
+              "detectar": "siempre",
+              "icono": "navegador"
+            }
+          ]
+        },
+        {
+          "id": "emuladores",
+          "nombre": "Emuladores",
+          "items": [
+            {
+              "id": "retroarch",
+              "nombre": "RetroArch",
+              "que_hace": "Consolas clásicas en un solo programa.",
+              "abrir": {
+                "app": "retroarch"
+              },
+              "detectar": "retroarch",
+              "icono": "juego"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotica",
+      "nombre": "Robótica",
+      "icono": "robot",
+      "que_hace": "Simular, programar y manejar robots.",
+      "subs": [
+        {
+          "id": "simulaciones",
+          "nombre": "Simulaciones",
+          "items": [
+            {
+              "id": "mujoco",
+              "nombre": "MuJoCo",
+              "que_hace": "Física de cuerpos y contactos muy precisa: robots completos con motores, tendones y músculos (Apache-2.0). Abre el Go1 de ejemplo.",
+              "abrir": {
+                "comando": "orion-lab mujoco go1"
+              },
+              "detectar": "py:mujoco",
+              "instalar": "orion-lab instalar",
+              "icono": "robot"
+            },
+            {
+              "id": "pybullet",
+              "nombre": "PyBullet",
+              "que_hace": "Física rápida para robots y aprendizaje por refuerzo (zlib).",
+              "abrir": {
+                "comando": "{labpy} {lab}/demos/pybullet_demo.py"
+              },
+              "detectar": "py:pybullet",
+              "instalar": "orion-lab instalar",
+              "icono": "robot"
+            },
+            {
+              "id": "drake",
+              "nombre": "Drake",
+              "que_hace": "Dinámica, control y planificación de robots del MIT/Toyota (BSD-3). Se ve en el navegador (MeshCat).",
+              "abrir": {
+                "comando": "{labpy} {lab}/demos/drake_demo.py"
+              },
+              "detectar": "py:pydrake",
+              "instalar": "orion-lab instalar",
+              "icono": "robot"
+            },
+            {
+              "id": "gazebo",
+              "nombre": "Gazebo",
+              "que_hace": "Mundos 3D con sensores (cámara, LiDAR) conectados a ROS 2 (Apache-2.0).",
+              "abrir": {
+                "comando": "gz sim shapes.sdf"
+              },
+              "detectar": "gz",
+              "instalar": "viene con Robótica (ROS 2)",
+              "icono": "robot"
+            },
+            {
+              "id": "chrono",
+              "nombre": "Project Chrono",
+              "que_hace": "Mecánica pesada, hidráulica, vehículos y terreno blando (BSD-3).",
+              "abrir": {
+                "comando": "{casa}/.orion/venvs/chrono/bin/python {lab}/demos/chrono_demo.py"
+              },
+              "detectar": "{casa}/.orion/venvs/chrono/bin/python",
+              "instalar": "orion-lab instalar chrono",
+              "icono": "taller"
+            }
+          ]
+        },
+        {
+          "id": "referencia",
+          "nombre": "Robots de referencia",
+          "items": [
+            {
+              "id": "ref-go1",
+              "nombre": "Unitree Go1",
+              "que_hace": "Cuadrúpedo de referencia: 12 motores, carcasa + choque por pieza (BSD-3). Viene en la ISO.",
+              "abrir": {
+                "comando": "orion-lab mujoco go1"
+              },
+              "detectar": "siempre",
+              "licencia": "BSD-3",
+              "icono": "robot"
+            },
+            {
+              "id": "ref-g1",
+              "nombre": "Unitree G1",
+              "que_hace": "Humanoide de referencia: 29 motores, IMU en torso y pelvis (BSD-3). Viene en la ISO.",
+              "abrir": {
+                "comando": "orion-lab mujoco g1"
+              },
+              "detectar": "siempre",
+              "licencia": "BSD-3",
+              "icono": "robot"
+            },
+            {
+              "id": "ref-go2",
+              "nombre": "Unitree Go2",
+              "que_hace": "Cuadrúpedo nuevo de Unitree (BSD-3). Se baja la primera vez.",
+              "abrir": {
+                "comando": "orion-lab mujoco go2"
+              },
+              "detectar": "siempre",
+              "licencia": "BSD-3",
+              "icono": "robot"
+            },
+            {
+              "id": "ref-h1",
+              "nombre": "Unitree H1",
+              "que_hace": "Humanoide grande, 19 motores (BSD-3). Se baja la primera vez.",
+              "abrir": {
+                "comando": "orion-lab mujoco h1"
+              },
+              "detectar": "siempre",
+              "licencia": "BSD-3",
+              "icono": "robot"
+            },
+            {
+              "id": "ref-z1",
+              "nombre": "Unitree Z1",
+              "que_hace": "Brazo de 6 ejes (BSD-3). Se baja la primera vez.",
+              "abrir": {
+                "comando": "orion-lab mujoco z1"
+              },
+              "detectar": "siempre",
+              "licencia": "BSD-3",
+              "icono": "robot"
+            },
+            {
+              "id": "ref-estandar",
+              "nombre": "Revisar mi robot",
+              "que_hace": "Compara tu robot (carpeta con scene.xml) contra el estándar Unitree: piezas, carcasa, masas, motores, sensores.",
+              "abrir": {
+                "comando": "{terminal} orion-lab modelos revisar ~/Orion/robots"
+              },
+              "detectar": "siempre",
+              "icono": "robot"
+            }
+          ]
+        },
+        {
+          "id": "acg",
+          "nombre": "ACG",
+          "items": [
+            {
+              "id": "acg-proyecto",
+              "nombre": "Proyecto ACG en PyCharm",
+              "que_hace": "Copia el laboratorio de la Biblia ACG (etapas 1–7, SWE, MUT, contratos, pruebas) a ~/Orion/acg y lo abre en PyCharm.",
+              "abrir": {
+                "comando": "orion-acg proyecto"
+              },
+              "detectar": "siempre",
+              "icono": "terminal"
+            },
+            {
+              "id": "acg-laboratorio",
+              "nombre": "Laboratorio ACG",
+              "que_hace": "Corre las etapas 1–7: distancia, SWE mínimo, eventos, MUT, parche de taza, control PI, tres ondas y MuJoCo.",
+              "abrir": {
+                "comando": "{terminal} orion-acg laboratorio"
+              },
+              "detectar": "siempre",
+              "icono": "cuaderno"
+            },
+            {
+              "id": "acg-tres-salas",
+              "nombre": "SWE: tres salas",
+              "que_hace": "Experimento F2: el robot recorre tres salas; mide CPU, RAM y latencia de SWE selectivo contra todo activo.",
+              "abrir": {
+                "comando": "{terminal} orion-acg tres-salas"
+              },
+              "detectar": "siempre",
+              "icono": "robot"
+            },
+            {
+              "id": "acg-pruebas",
+              "nombre": "Pruebas ACG",
+              "que_hace": "SWE-01/02/03, GEO-01/02, contratos y navegación que no cruza lo desconocido.",
+              "abrir": {
+                "comando": "{terminal} orion-acg pruebas"
+              },
+              "detectar": "siempre",
+              "icono": "terminal"
+            },
+            {
+              "id": "acg-biblia",
+              "nombre": "Biblia ACG",
+              "que_hace": "El documento maestro: arquitectura, SWE, MUT, control híbrido, laboratorio y prompts.",
+              "abrir": {
+                "comando": "orion-acg biblia"
+              },
+              "detectar": "siempre",
+              "icono": "cuaderno"
+            }
+          ]
+        },
+        {
+          "id": "ros2",
+          "nombre": "ROS 2",
+          "items": [
+            {
+              "id": "rviz",
+              "nombre": "RViz",
+              "que_hace": "Ve el robot, sus sensores y su mapa en 3D.",
+              "abrir": {
+                "comando": "rviz2"
+              },
+              "detectar": "rviz2",
+              "instalar": "viene con Robótica (ROS 2)",
+              "icono": "robot"
+            },
+            {
+              "id": "rqt",
+              "nombre": "rqt",
+              "que_hace": "Paneles para ver tópicos, gráficos y parámetros de ROS 2.",
+              "abrir": {
+                "comando": "rqt"
+              },
+              "detectar": "rqt",
+              "instalar": "viene con Robótica (ROS 2)",
+              "icono": "robot"
+            },
+            {
+              "id": "foxglove",
+              "nombre": "Foxglove",
+              "que_hace": "Panel web para los datos del robot (puente ya instalado).",
+              "abrir": {
+                "web": "https://app.foxglove.dev"
+              },
+              "detectar": "siempre",
+              "icono": "navegador"
+            }
+          ]
+        },
+        {
+          "id": "iot",
+          "nombre": "IoT",
+          "items": [
+            {
+              "id": "mosquitto",
+              "nombre": "Mosquitto (MQTT)",
+              "que_hace": "Servidor de mensajes para sensores y placas ESP32.",
+              "abrir": {
+                "comando": "{terminal} mosquitto_sub -v -t '#'"
+              },
+              "detectar": "mosquitto_sub",
+              "instalar": "sudo apt install mosquitto mosquitto-clients",
+              "icono": "red"
+            },
+            {
+              "id": "nodered",
+              "nombre": "Node-RED",
+              "que_hace": "Flujos de bloques para conectar sensores, PLC y servicios.",
+              "abrir": {
+                "web": "http://localhost:1880"
+              },
+              "detectar": "node-red",
+              "instalar": "sudo npm install -g --unsafe-perm node-red",
+              "icono": "red"
+            },
+            {
+              "id": "esp",
+              "nombre": "Placas ESP32",
+              "que_hace": "Grabar y ver el puerto serie de placas.",
+              "abrir": {
+                "comando": "{terminal} picocom -b 115200 /dev/ttyUSB0"
+              },
+              "detectar": "picocom",
+              "icono": "taller"
+            }
+          ]
+        },
+        {
+          "id": "gemelos",
+          "nombre": "Gemelos y plantas",
+          "items": [
+            {
+              "id": "lab-brazo",
+              "nombre": "Brazo virtual",
+              "que_hace": "Brazo de 3 ejes con pinza para programar por Modbus.",
+              "abrir": {
+                "comando": "{terminal} orion-lab planta brazo"
+              },
+              "detectar": "orion-lab",
+              "icono": "robot"
+            },
+            {
+              "id": "lab-ver",
+              "nombre": "Ver plantas",
+              "que_hace": "Las plantas virtuales en vivo.",
+              "abrir": {
+                "hud": "laboratorio.html"
+              },
+              "detectar": "siempre",
+              "icono": "robot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automatizacion",
+      "nombre": "Automatización",
+      "icono": "taller",
+      "que_hace": "MATLAB y fórmulas, sistemas físicos y PLC.",
+      "subs": [
+        {
+          "id": "matlab",
+          "nombre": "MATLAB y fórmulas",
+          "items": [
+            {
+              "id": "matlab",
+              "nombre": "MATLAB",
+              "que_hace": "Con tu licencia de MathWorks.",
+              "abrir": {
+                "comando": "matlab -desktop"
+              },
+              "detectar": "matlab",
+              "instalar": "orion-lab instalar matlab",
+              "licencia": "de pago (tu cuenta)",
+              "icono": "cuaderno"
+            },
+            {
+              "id": "simulink",
+              "nombre": "Simulink",
+              "que_hace": "Diagramas de bloques de MathWorks (con tu licencia).",
+              "abrir": {
+                "comando": "matlab -r simulink"
+              },
+              "detectar": "matlab",
+              "instalar": "orion-lab instalar matlab",
+              "licencia": "de pago (tu cuenta)",
+              "icono": "cuaderno"
+            },
+            {
+              "id": "octave",
+              "nombre": "GNU Octave",
+              "que_hace": "Compatible con los scripts de MATLAB, libre.",
+              "abrir": {
+                "comando": "octave --gui"
+              },
+              "detectar": "octave",
+              "instalar": "sudo apt install octave octave-control",
+              "icono": "cuaderno"
+            },
+            {
+              "id": "scilab",
+              "nombre": "Scilab",
+              "que_hace": "Cálculo científico libre.",
+              "abrir": {
+                "comando": "scilab"
+              },
+              "detectar": "scilab",
+              "instalar": "sudo apt install scilab",
+              "icono": "cuaderno"
+            },
+            {
+              "id": "xcos",
+              "nombre": "Xcos",
+              "que_hace": "Diagramas de bloques tipo Simulink, libre.",
+              "abrir": {
+                "comando": "xcos"
+              },
+              "detectar": "xcos",
+              "instalar": "viene con Scilab",
+              "icono": "cuaderno"
+            },
+            {
+              "id": "jupyter",
+              "nombre": "Jupyter",
+              "que_hace": "Cuadernos de Python para fórmulas, gráficos y control.",
+              "abrir": {
+                "comando": "{labpy} -m jupyterlab"
+              },
+              "detectar": "py:jupyterlab",
+              "instalar": "orion-lab instalar",
+              "icono": "cuaderno"
+            }
+          ]
+        },
+        {
+          "id": "control",
+          "nombre": "Control (Bajo Control)",
+          "items": [
+            {
+              "id": "control-proyecto",
+              "nombre": "Proyecto de control nuevo",
+              "que_hace": "Carpeta lista para PyCharm: config, mi_pid.py, experimentos A–E, IoT por MQTT y scripts .m. Un comentario por línea.",
+              "abrir": {
+                "comando": "orion-lab proyecto lazo_nuevo --abrir"
+              },
+              "detectar": "siempre",
+              "icono": "terminal"
+            },
+            {
+              "id": "control-camino",
+              "nombre": "Camino ZN + anti-windup",
+              "que_hace": "Kcr, Pcr, tabla Ziegler-Nichols P/PI/PID y saturación sin/con anti-windup del lazo de ejemplo.",
+              "abrir": {
+                "comando": "{terminal} orion-lab control camino --pmax 12.5"
+              },
+              "detectar": "siempre",
+              "icono": "cuaderno"
+            },
+            {
+              "id": "control-identificar",
+              "nombre": "Identificar planta",
+              "que_hace": "K, τ y θ de un CSV de escalón con la regla del 63,2 %.",
+              "abrir": {
+                "comando": "{terminal} orion-lab control identificar ~/Orion/lab/escalon.csv 1"
+              },
+              "detectar": "siempre",
+              "icono": "cuaderno"
+            },
+            {
+              "id": "pycharm-ctl",
+              "nombre": "PyCharm",
+              "que_hace": "El editor de Python de los proyectos de control (núcleo libre, Apache-2.0).",
+              "abrir": {
+                "comando": "orion-lab pycharm"
+              },
+              "detectar": "pycharm-community|/snap/bin/pycharm-community|/var/lib/flatpak/exports/bin/com.jetbrains.PyCharm-Community|{casa}/.local/share/flatpak/exports/bin/com.jetbrains.PyCharm-Community",
+              "instalar": "orion-lab instalar pycharm",
+              "licencia": "Apache-2.0",
+              "icono": "terminal"
+            }
+          ]
+        },
+        {
+          "id": "sistemas",
+          "nombre": "Sistemas físicos",
+          "items": [
+            {
+              "id": "openmodelica",
+              "nombre": "OpenModelica",
+              "que_hace": "Modela sistemas hidráulicos, eléctricos, térmicos y mecánicos juntos (OSMC/GPL).",
+              "abrir": {
+                "comando": "OMEdit"
+              },
+              "detectar": "OMEdit",
+              "instalar": "orion-lab instalar openmodelica",
+              "icono": "taller"
+            },
+            {
+              "id": "lab-sim",
+              "nombre": "Simular un lazo",
+              "que_hace": "Mismo modelo en MATLAB, Octave, Scilab o Python (siempre pregunta con cuál).",
+              "abrir": {
+                "comando": "{terminal} orion-lab simular {casa}/Orion/lab/modelos/lazo_pid.json"
+              },
+              "detectar": "orion-lab",
+              "icono": "cuaderno"
+            }
+          ]
+        },
+        {
+          "id": "plc",
+          "nombre": "PLC",
+          "items": [
+            {
+              "id": "plantas",
+              "nombre": "Plantas virtuales",
+              "que_hace": "Cinta, estanque y brazo por Modbus para tu PLC.",
+              "abrir": {
+                "hud": "laboratorio.html"
+              },
+              "detectar": "siempre",
+              "icono": "taller"
+            },
+            {
+              "id": "cinta",
+              "nombre": "Encender la cinta",
+              "que_hace": "Planta cinta transportadora en el puerto 5020.",
+              "abrir": {
+                "comando": "{terminal} orion-lab planta cinta"
+              },
+              "detectar": "orion-lab",
+              "icono": "taller"
+            },
+            {
+              "id": "openplc",
+              "nombre": "OpenPLC",
+              "que_hace": "PLC libre IEC 61131-3 (escalera, ST, bloques).",
+              "abrir": {
+                "comando": "{terminal} orion-lab plc openplc"
+              },
+              "detectar": "orion-lab",
+              "instalar": "orion-lab instalar openplc",
+              "icono": "taller"
+            },
+            {
+              "id": "siemens",
+              "nombre": "Siemens en VM",
+              "que_hace": "TIA Portal + PLCSIM Advanced en una máquina virtual Windows.",
+              "abrir": {
+                "comando": "virt-manager"
+              },
+              "detectar": "virt-manager",
+              "licencia": "Siemens (tu licencia)",
+              "icono": "taller"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ingenieria",
+      "nombre": "Ingeniería",
+      "icono": "cad",
+      "que_hace": "Diseño, resistencia, fluidos y fabricación.",
+      "subs": [
+        {
+          "id": "cad",
+          "nombre": "CAD",
+          "items": [
+            {
+              "id": "freecad",
+              "nombre": "FreeCAD",
+              "que_hace": "Diseño 3D paramétrico de piezas y máquinas.",
+              "abrir": {
+                "app": "freecad"
+              },
+              "detectar": "freecad",
+              "icono": "cad"
+            },
+            {
+              "id": "kicad",
+              "nombre": "KiCad",
+              "que_hace": "Circuitos y placas PCB.",
+              "abrir": {
+                "app": "kicad"
+              },
+              "detectar": "kicad",
+              "icono": "taller"
+            }
+          ]
+        },
+        {
+          "id": "calculo",
+          "nombre": "Resistencia y fluidos",
+          "items": [
+            {
+              "id": "fem",
+              "nombre": "FreeCAD FEM",
+              "que_hace": "Esfuerzos y deformaciones de piezas con CalculiX (banco FEM de FreeCAD).",
+              "abrir": {
+                "comando": "freecad"
+              },
+              "detectar": "ccx",
+              "instalar": "sudo apt install calculix-ccx",
+              "icono": "cad"
+            },
+            {
+              "id": "openfoam",
+              "nombre": "OpenFOAM",
+              "que_hace": "Fluidos en detalle (aire, agua, calor) (GPL).",
+              "abrir": {
+                "comando": "{terminal} bash"
+              },
+              "detectar": "simpleFoam",
+              "instalar": "sudo apt install openfoam",
+              "icono": "terminal"
+            },
+            {
+              "id": "paraview",
+              "nombre": "ParaView",
+              "que_hace": "Ve los resultados de OpenFOAM y FEM en 3D.",
+              "abrir": {
+                "comando": "paraview"
+              },
+              "detectar": "paraview",
+              "instalar": "sudo apt install paraview",
+              "icono": "cad"
+            }
+          ]
+        },
+        {
+          "id": "fabricar",
+          "nombre": "Fabricación",
+          "items": [
+            {
+              "id": "prusaslicer",
+              "nombre": "PrusaSlicer",
+              "que_hace": "Prepara piezas para impresión 3D.",
+              "abrir": {
+                "app": "prusaslicer"
+              },
+              "detectar": "prusa-slicer",
+              "icono": "taller"
+            },
+            {
+              "id": "cnc",
+              "nombre": "CNC",
+              "que_hace": "Tu fresadora CNC desde el HUD.",
+              "abrir": {
+                "panel": "cnc"
+              },
+              "detectar": "siempre",
+              "icono": "taller"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "programacion",
+      "nombre": "Programación",
+      "icono": "terminal",
+      "que_hace": "Editores, scripts y cuadernos.",
+      "subs": [
+        {
+          "id": "editores",
+          "nombre": "Editores",
+          "items": [
+            {
+              "id": "pycharm",
+              "nombre": "PyCharm",
+              "que_hace": "Editor de Python parecido a MATLAB: proyecto, consola, gráficos y depurador (núcleo libre, Apache-2.0).",
+              "abrir": {
+                "comando": "orion-lab pycharm"
+              },
+              "detectar": "pycharm-community|/snap/bin/pycharm-community|/var/lib/flatpak/exports/bin/com.jetbrains.PyCharm-Community|{casa}/.local/share/flatpak/exports/bin/com.jetbrains.PyCharm-Community",
+              "instalar": "orion-lab instalar pycharm",
+              "licencia": "Apache-2.0",
+              "icono": "terminal"
+            },
+            {
+              "id": "vscode",
+              "nombre": "VS Code",
+              "que_hace": "Editor de código.",
+              "abrir": {
+                "app": "vscode"
+              },
+              "detectar": "code",
+              "icono": "terminal"
+            },
+            {
+              "id": "terminal",
+              "nombre": "Terminal",
+              "que_hace": "Consola del sistema.",
+              "abrir": {
+                "comando": "{terminal} bash"
+              },
+              "detectar": "siempre",
+              "icono": "terminal"
+            }
+          ]
+        },
+        {
+          "id": "scripts",
+          "nombre": "Scripts",
+          "items": [
+            {
+              "id": "orion-lab",
+              "nombre": "orion-lab",
+              "que_hace": "Laboratorio desde la consola.",
+              "abrir": {
+                "comando": "{terminal} orion-lab"
+              },
+              "detectar": "orion-lab",
+              "icono": "terminal"
+            },
+            {
+              "id": "jupyter2",
+              "nombre": "Jupyter",
+              "que_hace": "Cuadernos de Python.",
+              "abrir": {
+                "comando": "{labpy} -m jupyterlab"
+              },
+              "detectar": "py:jupyterlab",
+              "instalar": "orion-lab instalar",
+              "icono": "cuaderno"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ia",
+      "nombre": "IA",
+      "icono": "ia",
+      "que_hace": "IA local, en la nube y cuadernos.",
+      "subs": [
+        {
+          "id": "modelos",
+          "nombre": "Modelos",
+          "items": [
+            {
+              "id": "ollama",
+              "nombre": "IA local",
+              "que_hace": "Modelos en tu equipo (Ollama).",
+              "abrir": {
+                "app": "ollama"
+              },
+              "detectar": "ollama",
+              "icono": "ia"
+            },
+            {
+              "id": "coro",
+              "nombre": "Varias IAs como una",
+              "que_hace": "Qué IAs hay y cómo se reparten el trabajo.",
+              "abrir": {
+                "panel": "coro"
+              },
+              "detectar": "siempre",
+              "icono": "ia"
+            }
+          ]
+        },
+        {
+          "id": "cuadernos",
+          "nombre": "Cuadernos",
+          "items": [
+            {
+              "id": "obsidian",
+              "nombre": "Obsidian",
+              "que_hace": "Notas enlazadas.",
+              "abrir": {
+                "app": "obsidian"
+              },
+              "detectar": "obsidian",
+              "icono": "cuaderno"
+            },
+            {
+              "id": "gemini-notebook",
+              "nombre": "Gemini Notebook",
+              "que_hace": "Cuaderno de IA de Google.",
+              "abrir": {
+                "app": "gemini-notebook"
+              },
+              "detectar": "siempre",
+              "icono": "cuaderno"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multimedia",
+      "nombre": "Multimedia",
+      "icono": "video",
+      "que_hace": "Series, música y archivos.",
+      "subs": [
+        {
+          "id": "ver",
+          "nombre": "Ver",
+          "items": [
+            {
+              "id": "jellyfin",
+              "nombre": "Jellyfin",
+              "que_hace": "Tus series y películas.",
+              "abrir": {
+                "app": "jellyfin"
+              },
+              "detectar": "siempre",
+              "icono": "video"
+            },
+            {
+              "id": "kodi",
+              "nombre": "Kodi",
+              "que_hace": "Centro multimedia para la tele.",
+              "abrir": {
+                "app": "kodi"
+              },
+              "detectar": "kodi",
+              "icono": "video"
+            }
+          ]
+        },
+        {
+          "id": "nube",
+          "nombre": "Nube y red",
+          "items": [
+            {
+              "id": "nube",
+              "nombre": "Mi nube",
+              "que_hace": "Tus archivos respaldados.",
+              "abrir": {
+                "app": "nube"
+              },
+              "detectar": "siempre",
+              "icono": "nube"
+            },
+            {
+              "id": "rustdesk",
+              "nombre": "RustDesk",
+              "que_hace": "Control remoto de este equipo.",
+              "abrir": {
+                "app": "rustdesk"
+              },
+              "detectar": "rustdesk",
+              "icono": "red"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

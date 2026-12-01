@@ -1,0 +1,63 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ActionRequest",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "frame": {
+   "type": "string"
+  },
+  "timestamp_s": {
+   "type": "number"
+  },
+  "schema_version": {
+   "type": "integer"
+  },
+  "procedencia": {
+   "type": "string"
+  },
+  "request_id": {
+   "type": "string"
+  },
+  "action": {
+   "type": "string"
+  },
+  "effector": {
+   "type": "string"
+  },
+  "body_region": {
+   "type": "string"
+  },
+  "object_id": {
+   "type": "string"
+  },
+  "surface_id": {
+   "type": "string"
+  },
+  "patch_id": {
+   "type": "string"
+  },
+  "rho": {
+   "type": "number"
+  },
+  "angle_deg": {
+   "type": "number"
+  },
+  "map_revision": {
+   "type": "integer"
+  },
+  "simulate_first": {
+   "type": "boolean"
+  },
+  "mode": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "id",
+  "schema_version"
+ ],
+ "additionalProperties": false
+}

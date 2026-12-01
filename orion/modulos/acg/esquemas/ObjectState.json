@@ -1,0 +1,45 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ObjectState",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "frame": {
+   "type": "string"
+  },
+  "timestamp_s": {
+   "type": "number"
+  },
+  "schema_version": {
+   "type": "integer"
+  },
+  "procedencia": {
+   "type": "string"
+  },
+  "region_id": {
+   "type": "string"
+  },
+  "pos_m": {
+   "type": "array"
+  },
+  "covarianza_m2": {
+   "type": "array"
+  },
+  "ultima_observacion_s": {
+   "type": "number"
+  },
+  "estado_memoria": {
+   "type": "string"
+  },
+  "riesgo": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "id",
+  "schema_version"
+ ],
+ "additionalProperties": false
+}

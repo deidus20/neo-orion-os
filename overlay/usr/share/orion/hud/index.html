@@ -16,6 +16,18 @@ select{-webkit-appearance:none;appearance:none;background:#0b0c0d url("data:imag
 input,textarea{-webkit-appearance:none;appearance:none;border-radius:0;color:var(--txt);background:#0b0c0d}
 option{background:#0b0c0d;color:#e6e8ea}
 [hidden]{display:none!important}
+
+.secs-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:8px 0}
+.secs-b,.secs-i{background:#0b0c0d;border:1px solid #2c2f33;padding:14px 10px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;color:inherit;text-align:center;transition:border-color .2s,transform .2s}
+.secs-b:hover,.secs-i:hover{border-color:var(--lime);transform:translateY(-2px)}
+.secs-b{padding:18px 10px 14px}.secs-i.no{opacity:.55}
+.secs-n{font-size:10px;letter-spacing:.1em;color:#fff;line-height:1.3}.secs-d{font-size:11px;line-height:1.35}.secs-k{font-size:7px;letter-spacing:.08em;line-height:1.5;color:var(--grey)}
+.secs-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px;position:sticky;top:0;background:var(--panel);z-index:2}
+.secs-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.secs-t{font-size:9px;letter-spacing:.08em;background:#0b0c0d;color:var(--txt);border:1px solid #2c2f33;padding:7px 10px;cursor:pointer}
+.secs-t.on{background:var(--lime);color:#111;border-color:var(--lime)}
+.secs-marca{border-color:var(--lime)!important;box-shadow:0 0 0 2px var(--lime),0 0 24px var(--lime);animation:secsLatido .6s ease-in-out 3}
+@keyframes secsLatido{50%{transform:scale(1.04)}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="lib/qrcode.min.js"></script><script>window.QRCode || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>')</script>
@@ -1518,7 +1530,7 @@ function cargarThree() {   // three.js solo se descarga cuando se abre el CAD (a
 }
 const PEL = () => window.PEL || '#ff4a2a';
 const RGB = a => { const n = parseInt(ACC.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
-const SUGG = ['abre chrome', 'abre firefox', 'maneja tú', 'busca en google normativa RIC 18', 'usa claude para crear el informe del robot', 'cambia el color a magenta', 'efecto tele antigua', 'abre el instalador', 'investiga lidar para robots', 'archivo de lidar', 'mis documentos', 'quiero jugar', 'abre geforce now', 'pon mis series', 'muéstrame el lidar del robot', 'muéstrame la carta gantt de la oficina', 'muéstrame el proyecto del brazo', 'dame alternativas del robot', 'diseña una placa de control de bajo costo', 'vista de los lentes', 'radar del entorno', 'conéctate a mi-proyecto', 'muéstrame el soporte del servo', 'reduce el grosor a 3', 'vincular teléfono', 'usa el teléfono como micrófono', 'mis apps', 'escanea el hardware', 'muéstrame el robot', 'mueve el hombro a 45 grados', 'onda en el codo amplitud 25 frecuencia 0.5', 'quiero calibrar con una foto', 'muestra los nodos', 'abre la memoria', 'detente'];
+const SUGG = ['secciones', 'abre robótica', 'simulaciones', 'abre chrome', 'abre firefox', 'maneja tú', 'busca en google normativa RIC 18', 'usa claude para crear el informe del robot', 'cambia el color a magenta', 'efecto tele antigua', 'abre el instalador', 'investiga lidar para robots', 'archivo de lidar', 'mis documentos', 'quiero jugar', 'abre geforce now', 'pon mis series', 'muéstrame el lidar del robot', 'muéstrame la carta gantt de la oficina', 'muéstrame el proyecto del brazo', 'dame alternativas del robot', 'diseña una placa de control de bajo costo', 'vista de los lentes', 'radar del entorno', 'conéctate a mi-proyecto', 'muéstrame el soporte del servo', 'reduce el grosor a 3', 'vincular teléfono', 'usa el teléfono como micrófono', 'mis apps', 'escanea el hardware', 'muéstrame el robot', 'mueve el hombro a 45 grados', 'onda en el codo amplitud 25 frecuencia 0.5', 'quiero calibrar con una foto', 'muestra los nodos', 'abre la memoria', 'detente'];
 $('#sugg').innerHTML = SUGG.map(s => `<span class="chip">${s}</span>`).join('');
 $('#sugg').querySelectorAll('.chip').forEach(c => c.onclick = () => handle(c.textContent));
 function say(t) { $('#heard').innerHTML = `<span class="lime">ORION ›</span> ${t}`; if (typeof logChat === 'function') logChat('ia', t); }
@@ -1745,6 +1757,8 @@ const ICO_CAT = {
   'libreoffice': '#########|#...#...#|#########|#...#...#|#########|#...#...#|#########|.........|.........',
   'freecad': '..######.|.#....##.|########.|#.....#.#|#.....#.#|#.....#.#|#.....##.|#######..|.........',
   'gemini-notebook': '....#....|...###...|....#....|.........|#########|#.......#|#.#####.#|#.......#|#########' };
+const PROGRAMAS_DEMO = [{ id: 'maker', titulo: 'Electrónica, CAD e impresión 3D', programas: [{ paquete: 'esptool', nombre: 'esptool', que_hace: 'Graba programas en placas ESP32 y ESP8266.' }, { paquete: 'kicad', nombre: 'KiCad', que_hace: 'Diseño de circuitos y placas PCB.' }, { paquete: 'freecad', nombre: 'FreeCAD', que_hace: 'Diseño 3D paramétrico para piezas y máquinas.' }] },
+  { id: 'ai', titulo: 'Inteligencia artificial', programas: [{ paquete: 'nvtop', nombre: 'nvtop', que_hace: 'Muestra el uso de la tarjeta gráfica (NVIDIA/AMD/Intel).' }, { paquete: 'ffmpeg', nombre: 'FFmpeg', que_hace: 'Convierte y graba audio y video.' }] }];
 async function appsPanel() {
   const p = panel('apps', 'APPS', 'Aplicaciones', true); if (!p) return;
   const sig = n => { const w = n.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/); return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase(); };
@@ -1755,15 +1769,147 @@ async function appsPanel() {
     const c = el('button', 'appc'); c.title = a.nombre;
     c.style.cssText = 'background:#0b0c0d;border:1px solid #2c2f33;padding:14px 8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;color:inherit';
     c.appendChild(MX.pixel(a.icono.split('|'), { px: 5, anim: true }));
-    c.insertAdjacentHTML('beforeend', `<span class="px" style="font-size:9px;letter-spacing:.08em;color:#fff;text-align:center;line-height:1.3">${a.nombre.toUpperCase()}</span><span class="px dim" style="font-size:7px">${a.categoria.toUpperCase()} · ${a.sigla}</span>`);
+    if (a.descripcion) c.title = `${a.nombre}: ${a.descripcion}`;
+    c.insertAdjacentHTML('beforeend', `<span class="px" style="font-size:9px;letter-spacing:.08em;color:#fff;text-align:center;line-height:1.3">${a.nombre.toUpperCase()}</span><span class="px dim" style="font-size:7px">${a.categoria.toUpperCase()} · ${a.sigla}</span>${a.descripcion ? `<span class="dim" style="font-size:10px;text-align:center;line-height:1.3">${a.descripcion}</span>` : ''}`);
     c.onmouseenter = () => c.style.borderColor = 'var(--lime)'; c.onmouseleave = () => c.style.borderColor = '#2c2f33';
     c.onclick = async () => { MX.glitch(c); const x = await accion('apps', { accion: 'abrir', id: a.id }, { ok: true, abierta: a.nombre }); say(x.ok ? `Abriendo ${x.abierta}.` : x.error); };
     g.appendChild(c);
   });
   p.appendChild(g);
   p.insertAdjacentHTML('beforeend', `<div class="dim" style="font-size:11px">Cada programa que Neo Orión instala aparece aquí con un ícono de bloques de 9×9, en tu color. Ninguno se repite: cada uno muestra lo que hace el programa. Di «abre steam» o toca el ícono.</div>`);
+  // todos los programas del sistema, con su nombre y qué hacen (config/programas.json)
+  const pr = await accion('apps', { accion: 'programas' }, () => ({ ok: true, grupos: PROGRAMAS_DEMO }));
+  if (!pr || !pr.grupos) return;
+  const total = pr.grupos.reduce((n, g) => n + g.programas.length, 0);
+  p.insertAdjacentHTML('beforeend', `<div class="px" style="font-size:9px;letter-spacing:.1em;margin:16px 0 6px">PROGRAMAS DEL SISTEMA · ${total}</div>
+    <input id="prBuscar" placeholder="Busca un programa o lo que hace (ej: pdf, wifi, esp32)" style="width:100%;margin-bottom:8px">
+    <div id="prLista"></div>`);
+  const pintar = (q) => {
+    q = (q || '').toLowerCase();
+    document.getElementById('prLista').innerHTML = pr.grupos.map(g => {
+      const xs = g.programas.filter(x => !q || (x.nombre + ' ' + x.paquete + ' ' + x.que_hace).toLowerCase().includes(q));
+      if (!xs.length) return '';
+      return `<details ${q ? 'open' : ''} style="margin:4px 0"><summary class="px" style="font-size:8px;cursor:pointer;letter-spacing:.08em">${g.titulo.toUpperCase()} · ${xs.length}</summary>` +
+        xs.map(x => `<div style="display:grid;grid-template-columns:170px 1fr;gap:10px;padding:5px 0;border-bottom:1px solid #1d1f23;font-size:12px"><span style="color:${x.instalado === false ? '#8b8e94' : '#fff'}">${x.nombre}<br><span class="dim" style="font-size:10px">${x.paquete}${x.instalado === false ? ' · no está en este equipo' : ''}</span></span><span class="dim">${x.que_hace}</span></div>`).join('') + '</details>';
+    }).join('') || '<div class="dim" style="font-size:11px">Nada coincide.</div>';
+  };
+  pintar(); document.getElementById('prBuscar').oninput = (e) => pintar(e.target.value);
 }
 
+
+/* ---- SECCIONES: bloques ordenados (Juegos, Robótica, Automatización…). Arriba las sub-secciones, abajo lo que se
+   aprieta. La IA navega igual (herramienta «secciones» → bandeja del HUD) y se ve cada paso. config/secciones.json ---- */
+let SECS = null;
+async function cargarSecs() {
+  if (SECS) return SECS;
+  const r = await accion('secciones', { accion: 'listar' }, async () => { try { const d = await (await fetch('../config/secciones.json')).json(); return { ok: true, secciones: d.secciones }; } catch (e) { return { ok: true, secciones: [] }; } });
+  SECS = (r && r.secciones) || [];
+  return SECS;
+}
+const secNorm = s => norm(String(s || ''));
+function buscarSec(q) {
+  q = secNorm(q).replace(/^(la |el |las |los |seccion |el bloque |bloque )+/, '').trim();
+  if (!q || !SECS) return null;
+  const c = v => secNorm(v.id) === q || secNorm(v.nombre) === q;
+  for (const s of SECS) for (const b of s.subs) for (const i of b.items) if (c(i)) return { s, b, i };
+  for (const s of SECS) for (const b of s.subs) if (c(b)) return { s, b };
+  for (const s of SECS) if (c(s)) return { s };
+  return null;
+}
+const espera = ms => new Promise(r => setTimeout(r, ms));
+function iconoBloques(nombreCat, ico, px = 5) {
+  const lineas = (ico || '').split('|');
+  try { return MX.pixel(lineas.length === 9 ? lineas : nombreCat, { px, anim: true }); } catch (e) { return el('span', '', '■'); }
+}
+async function secPanel(ir) {
+  await cargarSecs();
+  let p = OPEN.secs;
+  if (!p) { p = panel('secs', 'SECCIONES', 'Todo ordenado por bloques', true); if (!p) return; }
+  let cuerpo = p.querySelector('.secs-c'); if (!cuerpo) { cuerpo = el('div', 'secs-c'); p.appendChild(cuerpo); }
+  const inicio = () => {
+    cuerpo.innerHTML = '';
+    const g = el('div', 'secs-g');
+    SECS.forEach(s => {
+      const c = el('button', 'secs-b'); c.dataset.sec = s.id;
+      c.appendChild(iconoBloques(s.icono, s.icono_bloques, 6));
+      c.insertAdjacentHTML('beforeend', `<span class="px secs-n">${s.nombre.toUpperCase()}</span><span class="dim secs-d">${s.que_hace}</span><span class="px dim secs-k">${s.subs.map(b => b.nombre.toUpperCase()).join(' · ')}</span>`);
+      c.onclick = () => abrirSec(s.id);
+      g.appendChild(c);
+    });
+    cuerpo.appendChild(g);
+    cuerpo.insertAdjacentHTML('beforeend', `<div class="dim" style="font-size:11px;margin-top:8px">Toca un bloque o dile a la IA «abre robótica», «simulaciones», «abre MuJoCo».</div>`);
+  };
+  const abrirSec = (sid, bid) => {
+    const s = SECS.find(x => x.id === sid); if (!s) return null;
+    cuerpo.innerHTML = '';
+    const top = el('div', 'secs-top');
+    const vol = el('button', 'chip', '← SECCIONES'); vol.onclick = inicio; top.appendChild(vol);
+    top.insertAdjacentHTML('beforeend', `<span class="px" style="font-size:11px;letter-spacing:.12em;margin:0 8px">${s.nombre.toUpperCase()}</span>`);
+    const tabs = el('div', 'secs-tabs');
+    s.subs.forEach(b => { const t = el('button', 'secs-t px', b.nombre.toUpperCase()); t.dataset.sub = b.id; t.onclick = () => pintarSub(b.id); tabs.appendChild(t); });
+    top.appendChild(tabs); cuerpo.appendChild(top);
+    const zona = el('div', 'secs-z'); cuerpo.appendChild(zona);
+    const pintarSub = (id) => {
+      const b = s.subs.find(x => x.id === id) || s.subs[0];
+      tabs.querySelectorAll('.secs-t').forEach(t => t.classList.toggle('on', t.dataset.sub === b.id));
+      zona.innerHTML = '';
+      const g = el('div', 'secs-g');
+      b.items.forEach(i => {
+        const c = el('button', 'secs-i' + (i.instalado === false ? ' no' : '')); c.dataset.item = i.id;
+        c.appendChild(iconoBloques(i.icono, i.icono_bloques, 5));
+        c.insertAdjacentHTML('beforeend', `<span class="px secs-n">${i.nombre.toUpperCase()}</span><span class="dim secs-d">${i.que_hace}</span>` +
+          (i.licencia ? `<span class="px secs-k" style="color:var(--red)">${i.licencia.toUpperCase()}</span>` : '') +
+          (i.instalado === false ? `<span class="px secs-k">NO INSTALADO · ${i.instalar || ''}</span>` : ''));
+        c.onclick = () => apretarItem(i);
+        g.appendChild(c);
+      });
+      zona.appendChild(g);
+      if (window.MX) { const t = tabs.querySelector('.on'); if (t) MX.glitch(t); }
+    };
+    pintarSub(bid || s.subs[0].id);
+    return { s, tabs, zona, pintarSub };
+  };
+  const apretarItem = async (i) => {
+    const c = cuerpo.querySelector(`[data-item="${i.id}"]`); if (c && window.MX) MX.glitch(c);
+    const r = await accion('secciones', { accion: 'abrir', id: i.id }, { ok: true, abierta: i.nombre });
+    if (r.hud) { location.href = r.hud; return; }
+    if (r.panel) { ({ cnc: cncPanel, coro: coroPanel })[r.panel]?.(); say(`Abriendo ${r.abierta}.`); return; }
+    say(r.ok ? `Abriendo ${r.abierta}.` : `${r.error}${r.instalar ? '. Se instala con: ' + r.instalar : ''}`);
+  };
+  secPanel.abrirSec = abrirSec; secPanel.apretar = apretarItem; secPanel.inicio = inicio;
+  if (!ir) inicio();
+  return p;
+}
+// La IA (o la voz) navega paso a paso, como una persona: bloque → pestaña → ítem (y lo aprieta si se pidió).
+async function irSeccion(d) {
+  await secPanel(true);
+  const v = secPanel.abrirSec(d.seccion, d.sub); if (!v) return;
+  if (d.sub) { await espera(350); v.pintarSub(d.sub); }
+  if (d.item) {
+    await espera(450);
+    const c = OPEN.secs.querySelector(`[data-item="${d.item}"]`);
+    if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.add('secs-marca'); setTimeout(() => c.classList.remove('secs-marca'), 2400);
+      if (d.apretar) { await espera(700); const it = v.s.subs.flatMap(b => b.items).find(x => x.id === d.item); if (it) secPanel.apretar(it); } }
+  }
+}
+async function coroPanel() {
+  const r = await accion('ia-coro', { que: 'estado' }, { ok: true, modo: 'enrutar', disponibles: ['local'], nube: [] });
+  const p = panel('coro', 'IA', 'Varias IAs como una'); if (!p) return;
+  p.insertAdjacentHTML('beforeend', fila('MODO', r.modo) + fila('LISTAS', (r.disponibles || []).join(' · ') || 'ninguna') +
+    `<div class="dim" style="font-size:11px;margin-top:8px">Para sumar una IA de la nube guarda su clave en tu PC: <code>install -m 600 /dev/stdin ~/.orion/claves/claude</code> (o openai, gemini…). Nunca por el chat.</div>`);
+}
+// Bandeja: lo que la IA manda al HUD (navegar secciones y paneles).
+setInterval(async () => { if (!SERV.si) return; try {
+  const r = await (await fetch('/api/bandeja', { headers: { 'X-Orion': '1' } })).json();
+  for (const m of r.mensajes || []) {
+    ultimoUso = Date.now();
+    if (m.tipo === 'seccion') irSeccion(m.datos);
+    else { const p = panel('ia-' + m.id, 'IA', m.titulo || 'De la IA'); if (p) p.insertAdjacentHTML('beforeend', m.tipo === 'codigo' ? `<pre style="white-space:pre-wrap;font-size:12px">${String(m.datos.codigo || m.datos.texto || JSON.stringify(m.datos, null, 1)).replace(/</g, '&lt;')}</pre>` :
+      m.tipo === 'tabla' && Array.isArray(m.datos.filas) ? `<table style="width:100%;font-size:12px">${m.datos.filas.map(f => `<tr>${f.map(x => `<td style="padding:4px;border-bottom:1px solid #222">${String(x).replace(/</g, '&lt;')}</td>`).join('')}</tr>`).join('')}</table>` :
+      `<div style="font-size:13px;white-space:pre-wrap">${String(m.datos.texto ?? JSON.stringify(m.datos, null, 1)).replace(/</g, '&lt;')}</div>`); }
+  }
+} catch (e) {} }, 1200);
+setTimeout(() => cargarSecs(), 1500);   // después de que el HUD sepa si hay núcleo (SERV)
 async function drvPanel() {
   const r = await accion('controladores', {}, { ok: true, cpu: { fabricante: 'AMD', modelo: 'AMD Ryzen 5 5600X 6-Core Processor', avx2: true, microcodigo: 'amd64-microcode' },
     gpus: [{ fabricante: 'NVIDIA', modelo: 'GeForce RTX 3060 Lite Hash Rate', id: '10de:2504', driver: 'nvidia' }],
@@ -2035,6 +2181,9 @@ function handle(raw) {
     if (/(soporte|pieza|modelo 3d|\bcad\b|3d)/.test(t) && !/(grosor|pared|largo|ancho|alto|tornillo)\D*\d/.test(t)) { cadPanel(); say('Pieza generada por código. Pídeme cambios: «reduce el grosor a 3».'); return; }
     if (/(grosor|espesor|pared|largo|ancho|alto|tornillo|perforacion|agujero)\D*?\d/.test(t) && cadEdit(t)) return;
     if (/(telefono|celular|movil|iphone|android).*(microfono|mic\b)|(microfono|mic) (del|con el) (telefono|celular)/.test(t)) { micTelPanel(); say('Escanea el código con el teléfono: será el micrófono del PC mientras la página esté abierta.'); return; }
+    if (/^(secciones|menu|bloques|ordenado|todo ordenado|que hay)$/.test(t) || /(abre|muestra|ve a|anda a) (las )?secciones/.test(t)) { secPanel(); say('Todo ordenado por bloques.'); return; }
+    { const m = t.match(/^(?:abre|abrir|ve a|anda a|muestra|muestrame|entra a|entra en)\s+(.+)$/); const x = buscarSec(m ? m[1] : t);
+      if (x) { irSeccion({ seccion: x.s.id, sub: x.b && x.b.id, item: x.i && x.i.id, apretar: !!(m && x.i) }); say(x.i ? (m ? `Abriendo ${x.i.nombre}.` : `${x.i.nombre}: ${x.i.que_hace}`) : x.b ? `${x.s.nombre} · ${x.b.nombre}.` : `${x.s.nombre}.`); return; } }
     if (/(mis apps|aplicaciones|programas instalados|que (apps|programas) tengo|lanzador)/.test(t)) { appsPanel(); say('Tus aplicaciones.'); return; }
     if (/(vincul|qr|telefono|celular|empareja)/.test(t)) { pairPanel(); say('Escanea el código con el teléfono para vincularlo.'); return; }
     if (/(plc|siemens|s7|tia portal)/.test(t)) {

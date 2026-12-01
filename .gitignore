@@ -15,3 +15,5 @@ node_modules/
 *.pem
 secretos/
 img2/
+
+MUJOCO_LOG.TXT

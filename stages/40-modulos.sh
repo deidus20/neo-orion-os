@@ -11,6 +11,7 @@ enabled WITH_DESKTOP  && { log "Escritorio de respaldo (KDE)"; instalar_lista de
 enabled WITH_DEV      && { log "Desarrollo"; instalar_lista dev; }
 enabled WITH_ROBOTICS && { log "Robótica (ROS 2 Jazzy)"; instalar_lista robotics; }
 enabled WITH_MAKER    && { log "Taller (placas, CAD, impresión 3D)"; instalar_lista maker; }
+enabled WITH_SIM      && { log "Laboratorio de simulación (Octave, Scilab/Xcos)"; instalar_lista simulacion; }
 enabled WITH_AI       && { log "IA (visión, audio; Ollama y modelos se bajan en el primer arranque)"; instalar_lista ai; }
 if enabled WITH_GAMING; then
   log "Juegos y medios"
