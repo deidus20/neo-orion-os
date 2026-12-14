@@ -274,6 +274,8 @@ body.chat #chattab{display:none}
 .nvia{position:absolute;left:0;right:0;top:0;background:var(--lime);color:var(--ink);font-family:var(--px);font-size:9px;padding:4px 10px}
 .nvcur{position:absolute;width:14px;height:14px;background:var(--lime);left:50%;top:50%;transition:left .4s steps(6),top .4s steps(6);z-index:2;pointer-events:none}
 </style>
+<link rel="stylesheet" href="realismo.css">
+<script>try { if (localStorage.getItem('orion-estilo') === 'clasico') document.documentElement.classList.add('clasico'); } catch (e) {}   // estilo elegido</script>
 </head>
 <body>
 <div class="frame"><i></i><i></i><i></i><i></i></div>
@@ -375,7 +377,8 @@ const OPEN = {};
 function panel(id, tag, title, wide) {
   if (OPEN[id]) { OPEN[id].scrollIntoView({ behavior: 'smooth', block: 'center' }); return null; }
   const p = el('div', 'panel' + (wide ? ' wide' : ''));
-  const h = el('div', 'ph', `<span class="tag">${tag}</span><span class="title">${title}</span>`);
+  panel.n = (panel.n || 0) + 1;                                  // número correlativo de ventana
+  const h = el('div', 'ph', `<span class="tag">${tag}</span><span class="title">${title}</span><span class="gr-cod">N.º ${String(panel.n).padStart(2, '0')} · ${String(id).toUpperCase().slice(0, 10)}</span>`);   // rótulo, título y código
   const x = el('button', 'x', '✕'); x.onclick = () => { p.remove(); delete OPEN[id]; };
   h.appendChild(x); p.appendChild(h);
   $('#panels').prepend(p); OPEN[id] = p; document.body.classList.add('busy');
@@ -2257,6 +2260,7 @@ function handle(raw) {
     if (/(grosor|espesor|pared|largo|ancho|alto|tornillo|perforacion|agujero)\D*?\d/.test(t) && cadEdit(t)) return;
     if (/(telefono|celular|movil|iphone|android).*(microfono|mic\b)|(microfono|mic) (del|con el) (telefono|celular)/.test(t)) { micTelPanel(); say('Escanea el código con el teléfono: será el micrófono del PC mientras la página esté abierta.'); return; }
     if (/\bacg\b|mundo selectivo|acg studio/.test(t)) { acgPanel(); return; }   // seguimiento de ACG
+    if (/estilo (clasico|realismo|graphic realism)|realismo grafico/.test(t)) { const cl = /clasico/.test(t); document.documentElement.classList.toggle('clasico', cl); try { localStorage.setItem('orion-estilo', cl ? 'clasico' : 'realismo'); } catch (e) {} say(cl ? 'Estilo clásico.' : 'Estilo Graphic Realism.'); return; }   // cambia de estilo y lo recuerda
     if (/dossier|tengo una idea|que tengo (guardado )?sobre|mis videos/.test(t)) { dossierPanel(t.replace(/^.*?(tengo una idea|sobre)\s*/, '')); return; }   // dossier y coincidencias
     if (/^(secciones|menu|bloques|ordenado|todo ordenado|que hay)$/.test(t) || /(abre|muestra|ve a|anda a) (las )?secciones/.test(t)) { secPanel(); say('Todo ordenado por bloques.'); return; }
     { const m = t.match(/^(?:abre|abrir|ve a|anda a|muestra|muestrame|entra a|entra en)\s+(.+)$/); const x = buscarSec(m ? m[1] : t);

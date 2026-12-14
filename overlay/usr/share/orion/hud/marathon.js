@@ -317,11 +317,51 @@
   }
   acento(guardado || W.ACC, false);
 
+
+  // ---------------- BRIEFING: flujo de objetivos estilo contrato (Graphic Realism 2026) ----------------
+  // Cada objetivo entra por pasos con su número, se decodifica el texto y lleva un bloque de estado.
+  // Devuelve marcar(i) para pasar un objetivo a LISTO con un destello.
+  function briefing(cont, objetivos, o = {}) {                                     // cont: elemento; objetivos: textos u {texto, detalle}
+    if (!cont) return { marcar() {} };                                             // sin contenedor no hace nada
+    const caja = document.createElement('div'); caja.className = 'mx-brief';       // lista de objetivos
+    if (o.titulo) caja.insertAdjacentHTML('beforeend', `<div class="mx-brief-t"><span>${o.etiqueta || 'CONTRATO'}</span><b></b></div>`);   // cabecera
+    cont.appendChild(caja);                                                        // se agrega al contenedor
+    if (o.titulo) scramble(caja.querySelector('.mx-brief-t b'), o.titulo, 420);    // título que se decodifica
+    const filas = objetivos.map((ob, i) => {                                       // una fila por objetivo
+      const t = typeof ob === 'string' ? { texto: ob } : ob;                       // acepta texto o ficha
+      const f = document.createElement('div'); f.className = 'mx-obj';            // fila
+      f.innerHTML = `<i>${String(i + 1).padStart(2, '0')}</i><span class="tx"></span><em>${t.estado || 'PENDIENTE'}</em>${t.detalle ? `<small>${t.detalle}</small>` : ''}`;   // número, texto, estado
+      f.style.animationDelay = reduce ? '0ms' : (i * 110) + 'ms';                  // entran uno tras otro
+      f.classList.add('mx-in'); caja.appendChild(f);                               // animación de entrada
+      setTimeout(() => scramble(f.querySelector('.tx'), t.texto, 380), reduce ? 0 : i * 110);   // texto decodificado
+      return f;                                                                    // fila lista
+    });
+    return { marcar(i) { const f = filas[i]; if (!f) return; f.classList.add('listo'); f.querySelector('em').textContent = 'LISTO'; glitch(f); } };   // pasa a LISTO
+  }
+
+  /* ---------------- BLOQUE DE COLOR: rótulo sobre color sólido («color statement») ---------------- */
+  function bloque(texto, color) {                                                  // devuelve el HTML de un bloque
+    return `<span class="mx-bloque" style="--c:${color || 'var(--lime)'}">${texto}</span>`;   // fondo de color, texto oscuro
+  }
+
   const PALETA = [['ESCARLATA', '#ff2438'], ['MORADO', '#b14bff'], ['MAGENTA', '#ff3d9a'], ['CIAN', '#3ef0ff'],
     ['ÁMBAR', '#ffb000'], ['NEÓN', '#c6ff00'], ['ÁCIDO', '#cdf564'], ['HIELO', '#e6e8ea']];
 
   // CSS compartido (se inyecta una vez)
   const css = `
+  .mx-tramado{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1' height='1' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E")}   /* tramado de puntos 1 px */
+  .mx-celosia{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 9px)}   /* celosía diagonal tenue */
+  .mx-cinta{height:8px;background:repeating-linear-gradient(-45deg,var(--lime) 0 8px,#0a0b0c 8px 16px)}   /* cinta diagonal de dos colores */
+  .mx-bloque{display:inline-block;background:var(--c);color:#0b0c0d;font:700 10px/1 var(--mono,monospace);letter-spacing:.12em;padding:4px 7px;margin:2px 4px 2px 0;text-transform:uppercase}   /* rótulo sobre color sólido */
+  .mx-brief{display:flex;flex-direction:column;gap:4px;margin:8px 0}   /* lista de objetivos */
+  .mx-brief-t{display:flex;gap:8px;align-items:center;font:700 11px/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase}   /* cabecera del contrato */
+  .mx-brief-t span{background:var(--lime);color:#0b0c0d;padding:4px 7px}   /* etiqueta de color */
+  .mx-obj{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:7px 9px;border:1px solid #2a2c30;border-left:4px solid #3a3c40;background:#141518}   /* fila de objetivo */
+  .mx-obj i{font:700 12px/1 var(--mono,monospace);color:#8b8e94;font-style:normal}   /* número del objetivo */
+  .mx-obj em{font:700 9px/1 var(--mono,monospace);letter-spacing:.12em;font-style:normal;color:#8b8e94;border:1px solid #3a3c40;padding:3px 5px}   /* bloque de estado */
+  .mx-obj small{grid-column:2/4;color:#8b8e94;font-size:11px}   /* detalle bajo el texto */
+  .mx-obj.listo{border-left-color:var(--lime)}   /* objetivo cumplido */
+  .mx-obj.listo em{background:var(--lime);color:#0b0c0d;border-color:var(--lime)}   /* estado LISTO en color */
   .mx-glitch{animation:mxg .26s steps(2) 1}
   @keyframes mxg{0%{text-shadow:2px 0 #ff2a6d,-2px 0 #2af5ff;transform:translateX(0);clip-path:inset(0 0 55% 0)}
     25%{text-shadow:-3px 0 #ff2a6d,3px 0 #2af5ff;transform:translateX(3px);clip-path:inset(40% 0 10% 0)}
@@ -377,5 +417,5 @@
 
   if (document.body) crt(); else document.addEventListener('DOMContentLoaded', () => crt());
   try { const q = new URLSearchParams(location.search); if (q.has('crt')) crt(q.get('crt')); } catch (e) {}
-  W.MX = { liviano, crt, cargando, banda, pixelar, scramble, glitch, glitchAzar, corte: disolver, franjas: corte, disolver, mantener, acento, PALETA, mezcla, pixel, alerta, columna, ICONOS };
+  W.MX = { briefing, bloque, liviano, crt, cargando, banda, pixelar, scramble, glitch, glitchAzar, corte: disolver, franjas: corte, disolver, mantener, acento, PALETA, mezcla, pixel, alerta, columna, ICONOS };   // funciones públicas de las animaciones
 })(window);

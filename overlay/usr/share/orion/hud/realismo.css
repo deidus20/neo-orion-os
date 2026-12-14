@@ -1,0 +1,71 @@
+/* ====================================================================================================
+   Neo Orión · capa «Graphic Realism» (inspirada en el lenguaje de Marathon 2026, sin copiar nada suyo)
+   Reglas: una afirmación fuerte de color por pantalla, tipografía de cartel para títulos, mono para datos,
+   pocos materiales (negro, papel, un acento), rótulos y códigos como en un producto real, tramado y celosía
+   de fondo. Los datos siempre legibles. Se apaga con <html class="clasico">.
+   Fuentes libres (OFL): Archivo variable (ancho 62–125, peso 100–900) e Instrument Serif.
+   ==================================================================================================== */
+
+/* Fuentes */
+
+@font-face{font-family:'Archivo GR';font-weight:100 900;font-stretch:62% 125%;src:url(fuentes/archivo-latin-var.woff2) format('woff2')}   /* títulos de cartel, anchos */
+@font-face{font-family:'Instrument Serif';font-weight:400;src:url(fuentes/instrument-serif-latin-400.woff2) format('woff2')}   /* acento serif recto */
+@font-face{font-family:'Instrument Serif';font-weight:400;font-style:italic;src:url(fuentes/instrument-serif-latin-400-italic.woff2) format('woff2')}   /* acento serif cursivo */
+
+/* Tokens */
+
+html:not(.clasico){                                                  /* solo con la capa activa */
+  --gr-cartel:'Archivo GR','Jost',sans-serif;                        /* letra de títulos */
+  --gr-serif:'Instrument Serif',Georgia,serif;                       /* letra de acento */
+  --gr-papel:#ecebe4;                                                /* blanco papel (segundo material) */
+  --gr-tinta:#0b0c0d;                                                /* negro tinta sobre papel o acento */
+  --gr-fino:#2a2c30;                                                 /* líneas finas */
+}
+
+/* Cabecera de panel: rótulo de color sólido + título de cartel + código a la derecha */
+
+html:not(.clasico) .panel{border-left:4px solid var(--lime)}         /* barra de acento a la izquierda */
+html:not(.clasico) .ph{border-bottom:1px solid var(--gr-fino);padding-bottom:10px;position:relative}   /* regla bajo la cabecera */
+html:not(.clasico) .ph::after{content:'';position:absolute;left:0;bottom:-1px;width:56px;height:3px;background:var(--lime)}   /* marca corta de acento */
+html:not(.clasico) .ph .tag{background:var(--lime);color:var(--gr-tinta);border:0;font-weight:700;padding:5px 8px}   /* rótulo: bloque de color */
+html:not(.clasico) .ph .title{font-family:var(--gr-cartel);font-stretch:105%;font-weight:800;font-size:14px;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}   /* título de cartel (paneles angostos) */
+html:not(.clasico) .panel.wide .ph .title{font-stretch:125%;font-size:18px}   /* en paneles anchos, más ancho y grande */
+html:not(.clasico) .ph .gr-cod{font:600 10px/1 var(--mono);color:var(--grey);letter-spacing:.14em;white-space:nowrap}   /* código N.º del panel */
+
+/* Filas de datos: etiqueta chica gris, dato grande */
+
+html:not(.clasico) .row{border-bottom:1px dotted var(--gr-fino);padding-bottom:6px}   /* separador punteado */
+html:not(.clasico) .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}   /* etiqueta técnica */
+
+/* Botones: bloque de color con flecha; el secundario, solo contorno */
+
+html:not(.clasico) .btn{font-family:var(--gr-cartel);font-stretch:118%;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:12px 14px;position:relative}   /* letra de cartel */
+html:not(.clasico) .btn::after{content:'→';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--mono)}   /* flecha de acción */
+html:not(.clasico) .btn:not(.sec):not(.ds-p){padding-right:34px}   /* espacio para la flecha */
+html:not(.clasico) .btn.sec::after,html:not(.clasico) .ds-p::after{content:none}   /* botones chicos sin flecha */
+html:not(.clasico) .btn:hover{background:var(--gr-papel);color:var(--gr-tinta)}   /* al pasar: papel */
+
+/* Piezas nuevas para usar en cualquier panel */
+
+html:not(.clasico) .gr-papel{background:var(--gr-papel);color:var(--gr-tinta);padding:12px 14px}   /* tarjeta de papel (dato destacado) */
+html:not(.clasico) .gr-serif{font-family:var(--gr-serif);font-style:italic;font-size:1.25em;letter-spacing:0;text-transform:none}   /* frase de acento */
+html:not(.clasico) .gr-cifra{font-family:var(--gr-cartel);font-stretch:125%;font-weight:900;font-size:44px;line-height:.9}   /* número grande */
+html:not(.clasico) .gr-mini{font:600 9px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}   /* micro rótulo técnico */
+
+/* Contrato (marathon.js · briefing) con la letra de cartel */
+
+html:not(.clasico) .mx-brief-t b{font-family:var(--gr-cartel);font-stretch:125%;font-weight:800;font-size:15px}   /* título del contrato */
+html:not(.clasico) .mx-obj .tx{font-size:13px}                       /* texto del objetivo */
+html:not(.clasico) .mx-obj i{font-family:var(--gr-cartel);font-stretch:125%;font-weight:900;font-size:18px;color:var(--txt)}   /* número grande del objetivo */
+
+/* Encabezado general del HUD */
+
+html:not(.clasico) .brand b{font-family:var(--gr-cartel);font-stretch:125%;font-weight:900;letter-spacing:.04em}   /* marca ORION */
+
+/* Páginas con títulos h2 dentro de paneles */
+
+html:not(.clasico) .panel > h2{font-family:var(--gr-cartel);font-stretch:118%;font-weight:800;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid var(--gr-fino);padding-bottom:8px}   /* título de cartel */
+
+/* Menos movimiento si la persona lo pide */
+
+@media (prefers-reduced-motion: reduce){html:not(.clasico) .ph::after{transition:none}}   /* sin animación */

@@ -109,7 +109,7 @@ cp -a "$SRC/overlay/usr/." /usr/
 cp -a "$SRC/overlay/etc/systemd/." /etc/systemd/
 for f in "$SRC"/overlay/etc/orion/*; do [ -e "/etc/orion/$(basename "$f")" ] || cp -a "$f" /etc/orion/; done
 [ -f /etc/orion/identidad.yaml ] || cp "$SRC/config/identidad.yaml" /etc/orion/identidad.yaml
-cp "$SRC"/hud/index.html "$SRC"/hud/marathon.js /usr/share/orion/hud/
+cp "$SRC"/hud/index.html "$SRC"/hud/marathon.js "$SRC"/hud/realismo.css /usr/share/orion/hud/
 cp "$SRC"/hud/instalar.html "$SRC"/hud/marathon.js /usr/share/orion/instalador/
 [ -d "$SRC/hud/lib" ] && cp -a "$SRC/hud/lib" /usr/share/orion/hud/
 cp -a "$SRC/config/robots" /usr/share/orion/

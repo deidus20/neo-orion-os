@@ -49,3 +49,27 @@ tomamos el **ritmo y los flujos**, no el desorden. Nunca copiamos logos, letras 
 Reglas que siguen mandando sobre la estética: los datos críticos siempre legibles, una idea por fila, nada de
 texto decorativo que tape información, y `prefers-reduced-motion` apaga las animaciones.
 Primer uso: el panel **DOSSIER** del HUD (videos propios + «tengo una idea»).
+
+## Graphic Realism · Neo Orión (capa `hud/realismo.css`, activa por defecto)
+
+Definición que usamos (de lo que dijo Bungie y de quienes analizaron su arte): dos lados que conviven.
+1. **Gráfico**: lenguaje de diseño simplificado y «deconstruido», diseño gráfico fuerte, afirmaciones de color y pocos
+   materiales; formas geométricas limpias, composiciones fuertes, acentos intensos y espacio negativo a propósito;
+   rótulos, marcas, patrones y jerarquía para dar legibilidad y escala.
+2. **Realista**: proporciones y escala reales, función implícita, todo «creíble como un producto». Influencias citadas:
+   Wipeout / The Designers Republic, Mirror's Edge, Ghost in the Shell, Aeon Flux, diseño de producto, F1 y MotoGP.
+
+Cómo se traduce aquí (sin copiar letras, logos ni imágenes del juego; sus letras son comerciales):
+
+| Pieza | Regla |
+|---|---|
+| Materiales | Tres y nada más: negro (fondo y paneles), **papel** `#ecebe4` para un dato destacado (`.gr-papel`) y **un** acento (el color de IDENTIDAD). |
+| Títulos | Letra de cartel ancha y pesada en MAYÚSCULAS: Archivo variable (OFL) a 105–125 % de ancho, peso 800–900. |
+| Acento | Una frase en serif cursiva (Instrument Serif, OFL) cuando algo merece tono humano (`.gr-serif`). Máximo una por pantalla. |
+| Datos | Mono (JetBrains Mono). Etiquetas técnicas chicas, grises y espaciadas; el dato, grande y blanco. Cifras clave en `.gr-cifra`. |
+| Panel | Barra de acento de 4 px a la izquierda, rótulo como bloque de color sólido, regla fina bajo la cabecera con una marca corta de acento, y código de producto a la derecha (`N.º 03 · DOSSIER`). |
+| Botón | Bloque de color con letra de cartel alineada a la izquierda y flecha `→`; al pasar el mouse se vuelve papel. Los botones chicos no llevan flecha. |
+| Instrucciones | Siempre como contrato (`MX.briefing`): objetivos numerados en cifras grandes, uno tras otro, con su estado. |
+| Fondo | Tramado o celosía muy tenues; nunca imágenes detrás de datos. |
+
+Para volver al estilo anterior: decir «estilo clásico» (y «estilo realismo» para volver); queda guardado.
