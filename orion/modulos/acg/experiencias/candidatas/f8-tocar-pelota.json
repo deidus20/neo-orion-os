@@ -1,0 +1,173 @@
+{
+ "id": "f8-tocar-pelota",
+ "fecha": "2026-12-03 23:53",
+ "tarea": {
+  "tipo": "tocar",
+  "figura": "pelota_arriba",
+  "escala_m": 0.06
+ },
+ "novedad": 0.6,
+ "basada_en": [
+  "tocar_punto"
+ ],
+ "candidatos": [
+  {
+   "parametros": {
+    "inclinacion_grados": 0.0,
+    "horario": false,
+    "inicio_grados": 180.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.001
+   },
+   "viable": true,
+   "motivos": [],
+   "metricas": {
+    "puntos": 18,
+    "ik_max_mm": 0.082,
+    "trazo_rms_mm": 0.23,
+    "contacto_pct": 100.0,
+    "fuerza_max_N": 2.9,
+    "fuerza_media_N": 0.48,
+    "torque_max_Nm": 15.2,
+    "energia_J": 8.62,
+    "tiempo_s": 6.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 45.0,
+    "horario": true,
+    "inicio_grados": 180.0,
+    "duracion_s": 3.0,
+    "presion_m": 0.0
+   },
+   "viable": true,
+   "motivos": [],
+   "metricas": {
+    "puntos": 18,
+    "ik_max_mm": 0.049,
+    "trazo_rms_mm": 0.3,
+    "contacto_pct": 100.0,
+    "fuerza_max_N": 3.64,
+    "fuerza_media_N": 0.59,
+    "torque_max_Nm": 13.2,
+    "energia_J": 10.2,
+    "tiempo_s": 5.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 0.0,
+    "horario": false,
+    "inicio_grados": 0.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.002
+   },
+   "viable": true,
+   "motivos": [],
+   "metricas": {
+    "puntos": 18,
+    "ik_max_mm": 0.082,
+    "trazo_rms_mm": 0.41,
+    "contacto_pct": 100.0,
+    "fuerza_max_N": 3.7,
+    "fuerza_media_N": 0.9,
+    "torque_max_Nm": 15.5,
+    "energia_J": 8.62,
+    "tiempo_s": 6.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 30.0,
+    "horario": false,
+    "inicio_grados": 180.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.001
+   },
+   "viable": true,
+   "motivos": [],
+   "metricas": {
+    "puntos": 18,
+    "ik_max_mm": 0.05,
+    "trazo_rms_mm": 0.36,
+    "contacto_pct": 100.0,
+    "fuerza_max_N": 3.44,
+    "fuerza_media_N": 0.71,
+    "torque_max_Nm": 13.2,
+    "energia_J": 9.34,
+    "tiempo_s": 6.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 30.0,
+    "horario": false,
+    "inicio_grados": 270.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.0
+   },
+   "viable": true,
+   "motivos": [],
+   "metricas": {
+    "puntos": 18,
+    "ik_max_mm": 0.048,
+    "trazo_rms_mm": 0.17,
+    "contacto_pct": 100.0,
+    "fuerza_max_N": 2.53,
+    "fuerza_media_N": 0.32,
+    "torque_max_Nm": 13.2,
+    "energia_J": 9.33,
+    "tiempo_s": 6.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 15.0,
+    "horario": true,
+    "inicio_grados": 270.0,
+    "duracion_s": 6.0,
+    "presion_m": 0.002
+   },
+   "viable": true,
+   "motivos": [],
+   "metricas": {
+    "puntos": 18,
+    "ik_max_mm": 0.054,
+    "trazo_rms_mm": 0.51,
+    "contacto_pct": 100.0,
+    "fuerza_max_N": 3.65,
+    "fuerza_media_N": 1.04,
+    "torque_max_Nm": 14.5,
+    "energia_J": 8.48,
+    "tiempo_s": 8.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  }
+ ],
+ "elegido": 4,
+ "estado": "simulada-viable",
+ "procedencia": "imaginada → simulada (nunca probada en hardware)",
+ "maquina": [
+  2.0,
+  2.5
+ ],
+ "cpu_s": 2.79
+}

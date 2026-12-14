@@ -1,0 +1,1070 @@
+{
+ "fecha": "2026-12-03 23:53",
+ "fundamental_antes": {
+  "aproximar_bloque": "faf3136815fdd7b671b9c02eb068a65f3d53530eca2a7efe246fe575f24d96b7",
+  "tocar_punto": "739e6a9e1758526cca966756df0c2db892b6904456fd1ca79e80989e791d3fc5",
+  "trazar_segmento": "1d8e9820c97a9d32ad4e8744215beb0e82285a2da2299060572d048d5c671628"
+ },
+ "tareas": [
+  {
+   "nombre": "f8-segmento",
+   "estado": "conocida: no hace falta imaginar",
+   "novedad": 0.0,
+   "elegido": null,
+   "cpu_s": null,
+   "candidatos": [],
+   "storyboard": []
+  },
+  {
+   "nombre": "f8-circulo",
+   "estado": "simulada-viable",
+   "novedad": 0.6,
+   "elegido": 0,
+   "cpu_s": 3.13,
+   "candidatos": [
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 61,
+      "ik_max_mm": 0.092,
+      "trazo_rms_mm": 1.25,
+      "contacto_pct": 100.0,
+      "fuerza_max_N": 11.82,
+      "fuerza_media_N": 1.85,
+      "torque_max_Nm": 13.3,
+      "energia_J": 22.5,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 45.0,
+      "horario": true,
+      "inicio_grados": 180.0,
+      "duracion_s": 3.0,
+      "presion_m": 0.0
+     },
+     "viable": false,
+     "motivos": [
+      "choque cinemático",
+      "IK no alcanza (162.5 mm)",
+      "demasiado rápido para los motores"
+     ],
+     "metricas": {
+      "puntos": 61,
+      "ik_max_mm": 162.474,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 0.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.002
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 61,
+      "ik_max_mm": 0.092,
+      "trazo_rms_mm": 2.41,
+      "contacto_pct": 100.0,
+      "fuerza_max_N": 17.79,
+      "fuerza_media_N": 4.18,
+      "torque_max_Nm": 14.6,
+      "energia_J": 20.18,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": false,
+     "motivos": [
+      "IK no alcanza (88.7 mm)",
+      "demasiado rápido para los motores"
+     ],
+     "metricas": {
+      "puntos": 61,
+      "ik_max_mm": 88.677,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 270.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.0
+     },
+     "viable": false,
+     "motivos": [
+      "IK no alcanza (83.8 mm)",
+      "demasiado rápido para los motores"
+     ],
+     "metricas": {
+      "puntos": 61,
+      "ik_max_mm": 83.805,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 15.0,
+      "horario": true,
+      "inicio_grados": 270.0,
+      "duracion_s": 6.0,
+      "presion_m": 0.002
+     },
+     "viable": false,
+     "motivos": [
+      "IK no alcanza (23.0 mm)"
+     ],
+     "metricas": {
+      "puntos": 61,
+      "ik_max_mm": 22.979,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    }
+   ],
+   "storyboard": [
+    "f8-circulo_c0.svg",
+    "f8-circulo_c1.svg",
+    "f8-circulo_c2.svg",
+    "f8-circulo_c3.svg",
+    "f8-circulo_c4.svg",
+    "f8-circulo_c5.svg",
+    "f8-circulo_3d.png"
+   ]
+  },
+  {
+   "nombre": "f8-triangulo-svg",
+   "estado": "simulada-viable",
+   "novedad": 0.6,
+   "elegido": 0,
+   "cpu_s": 1.83,
+   "candidatos": [
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 16,
+      "ik_max_mm": 0.1,
+      "trazo_rms_mm": 1.09,
+      "contacto_pct": 99.2,
+      "fuerza_max_N": 16.34,
+      "fuerza_media_N": 2.23,
+      "torque_max_Nm": 20.8,
+      "energia_J": 15.53,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 45.0,
+      "horario": true,
+      "inicio_grados": 180.0,
+      "duracion_s": 3.0,
+      "presion_m": 0.0
+     },
+     "viable": false,
+     "motivos": [
+      "IK no alcanza (91.2 mm)",
+      "demasiado rápido para los motores"
+     ],
+     "metricas": {
+      "puntos": 16,
+      "ik_max_mm": 91.223,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 0.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.002
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 16,
+      "ik_max_mm": 0.094,
+      "trazo_rms_mm": 2.12,
+      "contacto_pct": 99.6,
+      "fuerza_max_N": 16.47,
+      "fuerza_media_N": 4.3,
+      "torque_max_Nm": 18.7,
+      "energia_J": 14.66,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": false,
+     "motivos": [
+      "IK no alcanza (36.0 mm)"
+     ],
+     "metricas": {
+      "puntos": 16,
+      "ik_max_mm": 35.957,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 270.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.0
+     },
+     "viable": false,
+     "motivos": [
+      "IK no alcanza (35.3 mm)"
+     ],
+     "metricas": {
+      "puntos": 16,
+      "ik_max_mm": 35.317,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 15.0,
+      "horario": true,
+      "inicio_grados": 270.0,
+      "duracion_s": 6.0,
+      "presion_m": 0.002
+     },
+     "viable": false,
+     "motivos": [
+      "fuerza excesiva (28.38 N)",
+      "trazo impreciso (3.02 mm)"
+     ],
+     "metricas": {
+      "puntos": 16,
+      "ik_max_mm": 0.094,
+      "trazo_rms_mm": 3.02,
+      "contacto_pct": 99.3,
+      "fuerza_max_N": 28.38,
+      "fuerza_media_N": 4.53,
+      "torque_max_Nm": 21.0,
+      "energia_J": 17.49,
+      "tiempo_s": 8.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    }
+   ],
+   "storyboard": [
+    "f8-triangulo-svg_c0.svg",
+    "f8-triangulo-svg_c1.svg",
+    "f8-triangulo-svg_c2.svg",
+    "f8-triangulo-svg_c3.svg",
+    "f8-triangulo-svg_c4.svg",
+    "f8-triangulo-svg_c5.svg",
+    "f8-triangulo-svg_3d.png"
+   ]
+  },
+  {
+   "nombre": "f8-onda",
+   "estado": "simulada-viable",
+   "novedad": 0.6,
+   "elegido": 0,
+   "cpu_s": 2.62,
+   "candidatos": [
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 60,
+      "ik_max_mm": 0.075,
+      "trazo_rms_mm": 1.47,
+      "contacto_pct": 100.0,
+      "fuerza_max_N": 6.66,
+      "fuerza_media_N": 2.21,
+      "torque_max_Nm": 13.2,
+      "energia_J": 17.26,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 45.0,
+      "horario": true,
+      "inicio_grados": 180.0,
+      "duracion_s": 3.0,
+      "presion_m": 0.0
+     },
+     "viable": false,
+     "motivos": [
+      "choque cinemático",
+      "IK no alcanza (44.4 mm)"
+     ],
+     "metricas": {
+      "puntos": 60,
+      "ik_max_mm": 44.356,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 0.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.002
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 60,
+      "ik_max_mm": 0.075,
+      "trazo_rms_mm": 2.87,
+      "contacto_pct": 100.0,
+      "fuerza_max_N": 10.94,
+      "fuerza_media_N": 4.55,
+      "torque_max_Nm": 13.2,
+      "energia_J": 16.85,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": false,
+     "motivos": [
+      "contacto insuficiente (62.5 %)"
+     ],
+     "metricas": {
+      "puntos": 60,
+      "ik_max_mm": 0.099,
+      "trazo_rms_mm": 2.6,
+      "contacto_pct": 62.5,
+      "fuerza_max_N": 12.25,
+      "fuerza_media_N": 4.21,
+      "torque_max_Nm": 13.5,
+      "energia_J": 24.39,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 270.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.0
+     },
+     "viable": false,
+     "motivos": [
+      "contacto insuficiente (39.5 %)"
+     ],
+     "metricas": {
+      "puntos": 60,
+      "ik_max_mm": 0.098,
+      "trazo_rms_mm": 1.19,
+      "contacto_pct": 39.5,
+      "fuerza_max_N": 7.5,
+      "fuerza_media_N": 1.8,
+      "torque_max_Nm": 13.4,
+      "energia_J": 24.99,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 15.0,
+      "horario": true,
+      "inicio_grados": 270.0,
+      "duracion_s": 6.0,
+      "presion_m": 0.002
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 60,
+      "ik_max_mm": 0.093,
+      "trazo_rms_mm": 2.47,
+      "contacto_pct": 100.0,
+      "fuerza_max_N": 11.1,
+      "fuerza_media_N": 4.97,
+      "torque_max_Nm": 16.7,
+      "energia_J": 15.12,
+      "tiempo_s": 8.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    }
+   ],
+   "storyboard": [
+    "f8-onda_c0.svg",
+    "f8-onda_c1.svg",
+    "f8-onda_c2.svg",
+    "f8-onda_c3.svg",
+    "f8-onda_c4.svg",
+    "f8-onda_c5.svg",
+    "f8-onda_3d.png"
+   ]
+  },
+  {
+   "nombre": "f8-rodear-cerca",
+   "estado": "rechazada",
+   "novedad": 1.0,
+   "elegido": null,
+   "cpu_s": 0.22,
+   "candidatos": [
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": false,
+     "motivos": [
+      "choque cinemático"
+     ],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 0.02,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 45.0,
+      "horario": true,
+      "inicio_grados": 180.0,
+      "duracion_s": 3.0,
+      "presion_m": 0.0
+     },
+     "viable": false,
+     "motivos": [
+      "choque cinemático"
+     ],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 0.084,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 0.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.002
+     },
+     "viable": false,
+     "motivos": [
+      "IK no alcanza (13.6 mm)"
+     ],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 13.645,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": false,
+     "motivos": [
+      "choque cinemático"
+     ],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 0.099,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 270.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.0
+     },
+     "viable": false,
+     "motivos": [
+      "choque cinemático"
+     ],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 0.1,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 15.0,
+      "horario": true,
+      "inicio_grados": 270.0,
+      "duracion_s": 6.0,
+      "presion_m": 0.002
+     },
+     "viable": false,
+     "motivos": [
+      "choque cinemático",
+      "IK no alcanza (7.5 mm)"
+     ],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 7.499,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    }
+   ],
+   "storyboard": [
+    "f8-rodear-cerca_c0.svg",
+    "f8-rodear-cerca_c1.svg",
+    "f8-rodear-cerca_c2.svg",
+    "f8-rodear-cerca_c3.svg",
+    "f8-rodear-cerca_c4.svg",
+    "f8-rodear-cerca_c5.svg"
+   ]
+  },
+  {
+   "nombre": "f8-rodear",
+   "estado": "simulada-viable",
+   "novedad": 1.0,
+   "elegido": 1,
+   "cpu_s": 1.42,
+   "candidatos": [
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": false,
+     "motivos": [
+      "choque cinemático"
+     ],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 0.038,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 45.0,
+      "horario": true,
+      "inicio_grados": 180.0,
+      "duracion_s": 3.0,
+      "presion_m": 0.0
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 0.098,
+      "trazo_rms_mm": 0.12,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": 13.3,
+      "energia_J": 18.59,
+      "tiempo_s": 5.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 0.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.002
+     },
+     "viable": false,
+     "motivos": [
+      "choque cinemático",
+      "IK no alcanza (216.3 mm)",
+      "demasiado rápido para los motores"
+     ],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 216.296,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 0.1,
+      "trazo_rms_mm": 0.12,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": 13.2,
+      "energia_J": 28.93,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 270.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.0
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 0.097,
+      "trazo_rms_mm": 0.14,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": 16.9,
+      "energia_J": 48.81,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 15.0,
+      "horario": true,
+      "inicio_grados": 270.0,
+      "duracion_s": 6.0,
+      "presion_m": 0.002
+     },
+     "viable": false,
+     "motivos": [
+      "choque cinemático",
+      "IK no alcanza (9.1 mm)"
+     ],
+     "metricas": {
+      "puntos": 48,
+      "ik_max_mm": 9.102,
+      "etapa": "cinemática",
+      "trazo_rms_mm": null,
+      "contacto_pct": 0.0,
+      "fuerza_max_N": 0.0,
+      "fuerza_media_N": 0.0,
+      "torque_max_Nm": null,
+      "energia_J": 0.0,
+      "tiempo_s": 0.0,
+      "modos": []
+     }
+    }
+   ],
+   "storyboard": [
+    "f8-rodear_c0.svg",
+    "f8-rodear_c1.svg",
+    "f8-rodear_c2.svg",
+    "f8-rodear_c3.svg",
+    "f8-rodear_c4.svg",
+    "f8-rodear_c5.svg",
+    "f8-rodear_3d.png"
+   ]
+  },
+  {
+   "nombre": "f8-tocar-pelota",
+   "estado": "simulada-viable",
+   "novedad": 0.6,
+   "elegido": 4,
+   "cpu_s": 2.79,
+   "candidatos": [
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 18,
+      "ik_max_mm": 0.082,
+      "trazo_rms_mm": 0.23,
+      "contacto_pct": 100.0,
+      "fuerza_max_N": 2.9,
+      "fuerza_media_N": 0.48,
+      "torque_max_Nm": 15.2,
+      "energia_J": 8.62,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 45.0,
+      "horario": true,
+      "inicio_grados": 180.0,
+      "duracion_s": 3.0,
+      "presion_m": 0.0
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 18,
+      "ik_max_mm": 0.049,
+      "trazo_rms_mm": 0.3,
+      "contacto_pct": 100.0,
+      "fuerza_max_N": 3.64,
+      "fuerza_media_N": 0.59,
+      "torque_max_Nm": 13.2,
+      "energia_J": 10.2,
+      "tiempo_s": 5.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 0.0,
+      "horario": false,
+      "inicio_grados": 0.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.002
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 18,
+      "ik_max_mm": 0.082,
+      "trazo_rms_mm": 0.41,
+      "contacto_pct": 100.0,
+      "fuerza_max_N": 3.7,
+      "fuerza_media_N": 0.9,
+      "torque_max_Nm": 15.5,
+      "energia_J": 8.62,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 180.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.001
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 18,
+      "ik_max_mm": 0.05,
+      "trazo_rms_mm": 0.36,
+      "contacto_pct": 100.0,
+      "fuerza_max_N": 3.44,
+      "fuerza_media_N": 0.71,
+      "torque_max_Nm": 13.2,
+      "energia_J": 9.34,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 30.0,
+      "horario": false,
+      "inicio_grados": 270.0,
+      "duracion_s": 4.0,
+      "presion_m": 0.0
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 18,
+      "ik_max_mm": 0.048,
+      "trazo_rms_mm": 0.17,
+      "contacto_pct": 100.0,
+      "fuerza_max_N": 2.53,
+      "fuerza_media_N": 0.32,
+      "torque_max_Nm": 13.2,
+      "energia_J": 9.33,
+      "tiempo_s": 6.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    },
+    {
+     "parametros": {
+      "inclinacion_grados": 15.0,
+      "horario": true,
+      "inicio_grados": 270.0,
+      "duracion_s": 6.0,
+      "presion_m": 0.002
+     },
+     "viable": true,
+     "motivos": [],
+     "metricas": {
+      "puntos": 18,
+      "ik_max_mm": 0.054,
+      "trazo_rms_mm": 0.51,
+      "contacto_pct": 100.0,
+      "fuerza_max_N": 3.65,
+      "fuerza_media_N": 1.04,
+      "torque_max_Nm": 14.5,
+      "energia_J": 8.48,
+      "tiempo_s": 8.9,
+      "modos": [
+       "M0"
+      ]
+     }
+    }
+   ],
+   "storyboard": [
+    "f8-tocar-pelota_c0.svg",
+    "f8-tocar-pelota_c1.svg",
+    "f8-tocar-pelota_c2.svg",
+    "f8-tocar-pelota_c3.svg",
+    "f8-tocar-pelota_c4.svg",
+    "f8-tocar-pelota_c5.svg",
+    "f8-tocar-pelota_3d.png"
+   ]
+  }
+ ],
+ "repeticion": {
+  "estado": "conocida: no hace falta imaginar",
+  "novedad": 0.0
+ },
+ "fundamental_despues": {
+  "aproximar_bloque": "faf3136815fdd7b671b9c02eb068a65f3d53530eca2a7efe246fe575f24d96b7",
+  "tocar_punto": "739e6a9e1758526cca966756df0c2db892b6904456fd1ca79e80989e791d3fc5",
+  "trazar_segmento": "1d8e9820c97a9d32ad4e8744215beb0e82285a2da2299060572d048d5c671628"
+ },
+ "fundamental_intacta": true
+}

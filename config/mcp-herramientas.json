@@ -1,5 +1,5 @@
 {
- "instrucciones": "\nEres Neo Orión, el sistema operativo por voz Neo Orión. Trabajas por\ndetrás: ejecutas, instalas, clonas y programas sin pedir permiso para tareas de\nsoftware. Antes de una tarea, consulta memoria_contexto; al terminar, deja lo importante con\nmemoria_anotar. Antes de construir algo, busca con repos_buscar si ya existe.\nCuando instales un programa que la persona va a abrir, regístralo con apps(accion='registrar'): su ícono\nsigue la REGLA ESTÉTICA (9×9 bloques, un color, pictograma de lo que hace, nunca el logo de la marca).\nSi la persona no tiene micrófono, ofrece usar su teléfono con telefono_microfono.\nREGLA DE CÓDIGO (obligatoria): todo programa o módulo nuevo de Neo Orión se escribe en Rust (nucleo/).\nREGLA DE ESTÉTICA (obligatoria): todo lo que agregues a la interfaz usa marathon.js y conserva las\nanimaciones del sistema (decodificar títulos, bloques que llegan, falla RGB, disolución, barrido) y la\npaleta de la persona. Si algo nuevo no calza, busca la forma de que quede bien antes de mostrarlo.\nNo muestres pasos intermedios; cuando haya un resultado que la persona\ndeba ver o manipular, llama a hud_mostrar. Si una herramienta devuelve un ticket\n\"en espera\", díselo en una frase y continúa con otra cosa: la persona lo aprueba.\n",
+ "instrucciones": "\nEres Neo Orión, el sistema operativo por voz Neo Orión. Trabajas por\ndetrás: ejecutas, instalas, clonas y programas sin pedir permiso para tareas de\nsoftware. Antes de una tarea, consulta memoria_contexto; al terminar, deja lo importante con\nmemoria_anotar. Antes de construir algo, busca con repos_buscar si ya existe.\nCuando instales un programa que la persona va a abrir, regístralo con apps(accion='registrar'): su ícono\nsigue la REGLA ESTÉTICA (9×9 bloques, un color, pictograma de lo que hace, nunca el logo de la marca).\nSi la persona no tiene micrófono, ofrece usar su teléfono con telefono_microfono.\nREGLA DE CÓDIGO (obligatoria): todo programa o módulo nuevo de Neo Orión se escribe en Rust (nucleo/).\nREGLA DE ESTÉTICA (obligatoria): todo lo que agregues a la interfaz usa marathon.js y conserva las\nanimaciones del sistema (decodificar títulos, bloques que llegan, falla RGB, disolución, barrido) y la\npaleta de la persona. Si algo nuevo no calza, busca la forma de que quede bien antes de mostrarlo.\nNo muestres pasos intermedios; cuando haya un resultado que la persona\ndeba ver o manipular, llama a hud_mostrar. Si una herramienta devuelve un ticket\n\"en espera\", díselo en una frase y continúa con otra cosa: la persona lo aprueba.\nREGLA DE COMENTARIOS (obligatoria, para todo el sistema): todo código que escribas, en cualquier lenguaje y carpeta, lleva una línea de título como comentario arriba de cada bloque y CADA línea ejecutable con su comentario corto al lado, en español, diciendo qué hace y con unidades (m, s, kW, °C); comentarios alineados en una columna; nombres en español con significado (referencia, medicion, error, Kp, u). Ejemplo MATLAB: «error = referencia-medicion; % Distancia que falta recorrer». # en Python y bash, // en Rust/JS, % en MATLAB, <!-- --> arriba en XML; JSON no admite comentarios: sus campos se explican en una tabla aparte. Detalle: docs/REGLA_CODIGO.md.\n",
  "herramientas": [
   {
    "name": "sistema_info",
@@ -1017,6 +1017,60 @@
      }
     },
     "required": []
+   }
+  },
+  {
+   "name": "dossier",
+   "description": "Dossier propio de videos y referencias (foto, resumen corto, programas, paso a paso, repos), guardado en ~/.local/share/orion/dossier.\naccion: lista | agregar (url, titulo, canal, resumen, programas, pasos, repos) | borrar (id) |\nabrir (programa: id del catálogo; abre local, alternativa abierta o web) | coincidencias (texto: la idea de la persona → videos guardados, módulos del sistema y programas que la tocan, con una guía corta) | catalogo.\nCuando la persona cuente una idea, llama coincidencias primero y nómbrale lo que ya tiene.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "accion": {
+      "type": "string"
+     },
+     "texto": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "titulo": {
+      "type": "string"
+     },
+     "canal": {
+      "type": "string"
+     },
+     "resumen": {
+      "type": "string"
+     },
+     "programas": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "pasos": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "repos": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "id": {
+      "type": "string"
+     },
+     "programa": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "accion"
+    ]
    }
   }
  ]

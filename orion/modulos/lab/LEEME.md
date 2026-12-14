@@ -26,7 +26,7 @@ en Python → IoT por MQTT**.
 - `orion-lab proyecto <nombre> --abrir` crea una carpeta lista para **PyCharm**. Trae `config.py`, `mi_pid.py`,
   `simulacion.py` (experimentos A–E), `estanque_iot.py`, `controlador_iot.py`, `matlab/*.m`, `ganancias.json` y
   configuraciones de ejecución (`.run/`).
-- **Regla de la casa: cada línea del código lleva su comentario** de qué hace, como en las plantillas de la Biblia.
+- **Regla del sistema: cada línea del código lleva su comentario** de qué hace, como en las plantillas de la Biblia (ver `docs/REGLA_CODIGO.md`).
 
 Validado contra los números del Grupo 14:
 

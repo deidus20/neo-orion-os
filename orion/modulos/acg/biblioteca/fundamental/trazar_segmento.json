@@ -1,0 +1,18 @@
+{
+ "id": "trazar_segmento",
+ "version": 1,
+ "tipo": "dibujar",
+ "figura": "segmento",
+ "superficie": "mesa_top",
+ "descripcion": "Trazar un segmento recto sobre la mesa con la punta apoyada.",
+ "parametros": {
+  "largo_m": [
+   0.02,
+   0.15
+  ]
+ },
+ "validada_por": [
+  "pruebas/test_f8.py"
+ ],
+ "procedencia": "validada en simulación"
+}

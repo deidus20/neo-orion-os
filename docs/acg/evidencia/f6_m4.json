@@ -1,0 +1,55 @@
+{
+ "escenario": "empujón de 60 N hacia la mesa durante 0,3 s a los 5 s",
+ "m4_fisico_f6": {
+  "modos": [
+   "M0",
+   "M3",
+   "M4"
+  ],
+  "pico_torque_Nm": 59.3,
+  "pico_fuerza_N": 129.4,
+  "vel_final_rad_s": 0.0,
+  "torque_motor_final_Nm": 0.0,
+  "fase": "freno",
+  "t0": 5.039999999999667,
+  "pico_torque": 26.96071566561681,
+  "pico_fuerza": 129.3691862256529,
+  "fuerza_final": 0.0,
+  "t_detencion": 0.264,
+  "retiro_m": 0.02,
+  "margen_freno": [
+   60.0,
+   48.4,
+   54.91,
+   59.96,
+   59.85,
+   60.0
+  ],
+  "viable": true,
+  "t1": 6.379999999999519,
+  "q_retiro": [
+   -0.1546444345035686,
+   0.9230020519711469,
+   -0.7186921687075878,
+   2.3470276008872926,
+   0.25600970753840924,
+   -2.2956215162802933
+  ],
+  "torque_freno": 12.792814450693527,
+  "fuerza_contacto_final_N": 0.0,
+  "error_tras_rearme_mm": 0.15
+ },
+ "congelacion_f5": {
+  "modos": [
+   "M0",
+   "M3",
+   "M4"
+  ],
+  "pico_torque_Nm": 60.6,
+  "pico_fuerza_N": null,
+  "vel_final_rad_s": 0.00749,
+  "torque_motor_final_Nm": 8.77,
+  "fuerza_contacto_final_N": 5.1
+ },
+ "norma": "IEC 60204-1, parada categoría 1: detener con los motores, luego quitar energía con el freno puesto (categoría 2 si el freno no alcanza)"
+}

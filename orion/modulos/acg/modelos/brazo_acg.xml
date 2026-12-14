@@ -1,0 +1,110 @@
+<!-- brazo_acg.xml — F4/F5: brazo virtual de 6 ejes sobre la máquina, mesa, taza y pelota (marcas {…} las rellena brazo.py desde la escena F3). -->
+<mujoco model="acg_brazo">
+  <!-- Ángulos en radianes; paso de 2 ms para que el control de F5 tenga resolución. -->
+  <compiler angle="radian" autolimits="true"/>
+  <!-- Gravedad terrestre (m/s²), integrador implícito rápido y paso de simulación (s). -->
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <!-- Valores por defecto de todas las piezas. -->
+  <default>
+    <!-- Articulaciones: amortiguación (N·m·s/rad) y armadura (inercia del rotor, kg·m²), como el estándar Unitree. -->
+    <joint damping="2.0" armature="0.05" frictionloss="0.1"/>
+    <!-- Geometrías del brazo: cápsulas grises; contype 1 / conaffinity 2 = chocan con el mundo, no entre ellas. -->
+    <geom type="capsule" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="2" friction="0.8 0.01 0.001"/>
+  </default>
+  <!-- Inicio del mundo. -->
+  <worldbody>
+    <!-- Luz que apunta hacia abajo. -->
+    <light pos="2 2.5 3" dir="0 0 -1"/>
+    <!-- Piso de la sala A (tamaño visual 5×5 m). Mundo: contype 2 / conaffinity 1 = choca con el brazo, no consigo mismo. -->
+    <geom name="piso" contype="2" conaffinity="1" type="plane" pos="2.5 2.5 0" size="2.5 2.5 0.1" rgba="0.2 0.2 0.22 1"/>
+    <!-- Tablero de la mesa: caja de 1,0×0,6 m y 4 cm de espesor, con su cara superior a {mesa_z} m. -->
+    <geom name="mesa" contype="2" conaffinity="1" type="box" pos="{mesa_x} {mesa_y} {mesa_zc}" size="0.5 0.3 0.02" rgba="0.45 0.32 0.2 1"/>
+    <!-- Taza: cilindro de radio 0,04 m y alto 0,10 m apoyado en la mesa (centro a 0,05 m sobre ella). -->
+    <geom name="taza" contype="2" conaffinity="1" type="cylinder" pos="{taza_x} {taza_y} {taza_zc}" size="0.04 0.05" rgba="0.9 0.9 0.95 1"/>
+    <!-- Pelota: esfera de radio 0,06 m sobre la mesa. -->
+    <geom name="pelota" contype="2" conaffinity="1" type="sphere" pos="{pelota_x} {pelota_y} {pelota_zc}" size="0.06" rgba="0.9 0.4 0.2 1"/>
+    <!-- Columna fija de la máquina (base del brazo), del piso hasta el hombro. -->
+    <body name="columna" pos="{base_x} {base_y} 0">
+      <!-- Cilindro de radio 0,08 m y alto {col_h} m; el brazo sí choca con ella (contype 2 / conaffinity 1, como el mundo). -->
+      <geom name="columna" type="cylinder" size="0.08 {col_hm}" pos="0 0 {col_hm}" rgba="0.3 0.3 0.35 1" contype="2" conaffinity="1"/>
+      <!-- Eslabón 1: gira en torno a Z (cintura), arriba de la columna. -->
+      <body name="hombro" pos="0 0 {col_h}" euler="0 0 {base_yaw}">
+        <!-- Masa e inercia del eslabón (kg, kg·m²). -->
+        <inertial pos="0 0 0.05" mass="2.0" diaginertia="0.01 0.01 0.008"/>
+        <!-- J1 cintura: eje Z, ±170°. -->
+        <joint name="j1" type="hinge" axis="0 0 1" range="-2.97 2.97"/>
+        <!-- Cuerpo de la cintura (0,25 m: el hombro queda sobre la columna). -->
+        <geom fromto="0 0 0 0 0 0.25" size="0.06" contype="0" conaffinity="0"/>
+        <!-- Eslabón 2: brazo superior. -->
+        <body name="brazo" pos="0 0 0.25">
+          <!-- Masa del brazo superior. -->
+          <inertial pos="0.22 0 0" mass="1.5" diaginertia="0.002 0.03 0.03"/>
+          <!-- J2 hombro: eje Y, de −30° a 120° (no atraviesa la columna). -->
+          <joint name="j2" type="hinge" axis="0 1 0" range="-0.52 2.09"/>
+          <!-- Cápsula del brazo superior: 0,45 m hacia adelante. -->
+          <geom name="g_brazo" fromto="0 0 0 0.45 0 0" size="0.04"/>
+          <!-- Eslabón 3: antebrazo. -->
+          <body name="antebrazo" pos="0.45 0 0">
+            <!-- Masa del antebrazo. -->
+            <inertial pos="0.20 0 0" mass="1.0" diaginertia="0.001 0.015 0.015"/>
+            <!-- J3 codo: eje Y, ±150°. -->
+            <joint name="j3" type="hinge" axis="0 1 0" range="-2.62 2.62"/>
+            <!-- Cápsula del antebrazo: 0,40 m. -->
+            <geom name="g_antebrazo" fromto="0 0 0 0.40 0 0" size="0.035"/>
+            <!-- Eslabón 4: giro del antebrazo. -->
+            <body name="muneca1" pos="0.40 0 0">
+              <!-- Masa pequeña de la muñeca. -->
+              <inertial pos="0.03 0 0" mass="0.3" diaginertia="0.0003 0.0003 0.0003"/>
+              <!-- J4 giro de muñeca: eje X, ±180°. -->
+              <joint name="j4" type="hinge" axis="1 0 0" range="-3.14 3.14"/>
+              <!-- Cápsula corta. -->
+              <geom name="g_muneca1" fromto="0 0 0 0.05 0 0" size="0.03"/>
+              <!-- Eslabón 5: cabeceo de muñeca. -->
+              <body name="muneca2" pos="0.05 0 0">
+                <!-- Masa de la muñeca. -->
+                <inertial pos="0.03 0 0" mass="0.25" diaginertia="0.0002 0.0002 0.0002"/>
+                <!-- J5 flexión de muñeca: eje Y, ±120°. -->
+                <joint name="j5" type="hinge" axis="0 1 0" range="-2.09 2.09"/>
+                <!-- Cápsula corta. -->
+                <geom name="g_muneca2" fromto="0 0 0 0.05 0 0" size="0.025"/>
+                <!-- Eslabón 6: herramienta. -->
+                <body name="herramienta" pos="0.05 0 0">
+                  <!-- Masa de la herramienta. -->
+                  <inertial pos="0.04 0 0" mass="0.15" diaginertia="0.0001 0.0001 0.0001"/>
+                  <!-- J6 giro de herramienta: eje X, ±180°. -->
+                  <joint name="j6" type="hinge" axis="1 0 0" range="-3.14 3.14"/>
+                  <!-- Vástago de la herramienta (0,07 m). -->
+                  <geom name="g_vastago" fromto="0 0 0 0.07 0 0" size="0.012"/>
+                  <!-- Punta de contacto: esfera de 6 mm al final. -->
+                  <geom name="punta" type="sphere" pos="0.08 0 0" size="0.006" rgba="1 0.2 0.2 1"/>
+                  <!-- Sitio de la punta: su eje Z local apunta hacia adelante (dirección de aproximación). -->
+                  <site name="punta" pos="0.086 0 0" euler="0 1.5708 0" size="0.004"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <!-- Frenos de retención (F6, M4 físico): cada uno fija su articulación a un valor constante; parten sueltos (active="false"). -->
+  <equality>
+    <!-- Freno J1–J6: polycoef[0] es el ángulo donde se bloquea (rad); lo escribe inteligencia.py al frenar. -->
+    <joint name="freno_j1" joint1="j1" polycoef="0 0 0 0 0" active="false"/> <joint name="freno_j2" joint1="j2" polycoef="0 0 0 0 0" active="false"/>
+    <!-- (sigue: J3 y J4) -->
+    <joint name="freno_j3" joint1="j3" polycoef="0 0 0 0 0" active="false"/> <joint name="freno_j4" joint1="j4" polycoef="0 0 0 0 0" active="false"/>
+    <!-- (sigue: J5 y J6) -->
+    <joint name="freno_j5" joint1="j5" polycoef="0 0 0 0 0" active="false"/> <joint name="freno_j6" joint1="j6" polycoef="0 0 0 0 0" active="false"/>
+  </equality>
+  <!-- Actuadores: {actuadores} los escribe brazo.py (posición en F4, torque en F5). -->
+  <actuator>
+{actuadores}
+  </actuator>
+  <!-- Sensores: posición y velocidad de cada articulación, y la posición de la punta. -->
+  <sensor>
+    <!-- Posición articular J1–J6 (rad). -->
+    <jointpos joint="j1"/> <jointpos joint="j2"/> <jointpos joint="j3"/> <jointpos joint="j4"/> <jointpos joint="j5"/> <jointpos joint="j6"/>
+    <!-- Posición de la punta en el mundo (m). -->
+    <framepos objtype="site" objname="punta"/>
+  </sensor>
+</mujoco>

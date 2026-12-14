@@ -1,0 +1,471 @@
+<!doctype html>
+<!-- ACG Studio (capítulo 22 de la Biblia ACG): la misma escena matemática de ACG, en 3D, con sus ventanas de laboratorio. -->
+<html lang="es">
+<head>
+<!-- Codificación de caracteres (tildes y ñ). -->
+<meta charset="utf-8">
+<!-- Título de la pestaña. -->
+<title>ACG Studio · Neo Orión</title>
+<!-- Estilos: modo oscuro con el acento rojo del HUD. -->
+<style>
+/* Variables de color del HUD */
+:root{--acc:#ff2438;--bg:#0d0e10;--panel:#141518;--line:#2a2c30;--txt:#e6e8ea;--grey:#8b8e94;--ok:#3ad07a;--warn:#ffb020}
+/* Página completa sin márgenes, letra monoespaciada */
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+/* Barra superior */
+#barra{height:34px;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--line)}
+/* Insignia que avisa que es simulación */
+.sim{background:var(--acc);color:#000;padding:2px 8px;font-weight:bold;letter-spacing:.08em}
+/* Área principal: vista 3D a la izquierda, ventanas a la derecha */
+#main{display:flex;height:calc(100% - 35px)}
+/* Vista 3D */
+#vista{flex:1;position:relative;min-width:0}
+/* Lienzo del 3D */
+#vista canvas{display:block}
+/* Ayuda flotante sobre la vista */
+#ayuda{position:absolute;left:10px;bottom:10px;background:#000a;padding:6px 8px;color:var(--grey);pointer-events:none}
+/* Leyenda de colores por distancia */
+#leyenda{position:absolute;right:10px;top:10px;background:#000a;padding:6px 8px}
+/* Panel derecho */
+#lado{width:480px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+/* Pestañas */
+#tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+/* Cada pestaña */
+#tabs button{background:none;border:0;border-right:1px solid var(--line);color:var(--grey);padding:6px 8px;cursor:pointer;font:inherit}
+/* Pestaña activa */
+#tabs button.on{background:var(--acc);color:#000}
+/* Contenido de la ventana */
+#ventana{flex:1;overflow:auto;padding:10px}
+/* Tablas */
+table{border-collapse:collapse;width:100%}
+/* Celdas */
+td,th{border-bottom:1px solid var(--line);padding:3px 4px;text-align:left;vertical-align:top}
+/* Botones y entradas */
+button.b,input,select,textarea{background:var(--panel);color:var(--txt);border:1px solid var(--line);font:inherit;padding:3px 6px}
+/* Botón al pasar */
+button.b:hover{border-color:var(--acc);cursor:pointer}
+/* Títulos de sección */
+h3{margin:12px 0 6px;color:var(--acc);font-size:12px;letter-spacing:.1em}
+/* Texto atenuado */
+.g{color:var(--grey)}
+/* Estados */
+.S4_activo{color:var(--ok)} .S3_predictivo{color:#c9a2ff} .S2_comprimido{color:var(--warn)} .S1_anclado{color:var(--grey)} .S0_purgado{color:#555}
+/* Lienzos 2D del osciloscopio y el editor */
+canvas.osc{width:100%;height:170px;background:#0a0b0c;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<!-- Barra superior: nombre, insignia de simulación, reloj y recursos. -->
+<div id="barra"><b>ACG STUDIO</b><span class="sim">SIMULACIÓN · simulation_only · sin robot real</span><span id="reloj" class="g"></span><span id="rec" class="g" style="margin-left:auto"></span></div>
+<!-- Área principal. -->
+<div id="main">
+  <!-- Vista 3D con la ayuda y la leyenda. -->
+  <div id="vista"><div id="ayuda">Arrastrar: girar · Clic derecho: desplazar · Rueda: acercar · Flechas/WASD: mover máquina · Q/E: girar máquina · F: seguir máquina</div><div id="leyenda"></div></div>
+  <!-- Ventanas del laboratorio. -->
+  <div id="lado"><div id="tabs"></div><div id="ventana"></div></div>
+</div>
+<!-- three.js r128 (MIT), servido por el propio Studio. -->
+<script src="lib/three.min.js"></script>
+<script>
+// Estado general de la interfaz
+const API = '';                                                 // mismo origen que el servidor de Studio
+let EST = null;                                                 // último estado recibido de ACG
+let TAB = 'FASES';                                              // ventana visible
+let SEGUIR = true;                                              // la cámara sigue a la máquina
+let SENALES = [];                                               // muestras del osciloscopio
+let EJE = 0;                                                    // componente graficada: 0 = x, 1 = y, 2 = z
+let ULT_MALLAS = '';                                            // firma de las mallas dibujadas (para no rehacerlas)
+
+// Pedir y enviar datos al servidor
+
+async function obtener(ruta) {                                  // GET → JSON
+  const r = await fetch(API + ruta);                            // pide
+  return r.json();                                              // convierte
+}                                                               // fin de obtener
+async function orden(datos) {                                   // POST → JSON (acciones)
+  const r = await fetch(API + '/api/accion', {method: 'POST', body: JSON.stringify(datos)});   // envía la orden
+  const j = await r.json();                                     // respuesta
+  if (j.ok === false) alert('No se pudo: ' + j.error);          // muestra el motivo si falló
+  return j;                                                     // devuelve
+}                                                               // fin de orden
+
+// Escena 3D: Z hacia arriba como en ACG (X adelante, Y izquierda)
+
+const vista = document.getElementById('vista');                 // contenedor
+const render = new THREE.WebGLRenderer({antialias: true});      // dibujante WebGL
+render.setPixelRatio(window.devicePixelRatio);                  // nitidez en pantallas densas
+vista.appendChild(render.domElement);                           // agrega el lienzo
+const escena3 = new THREE.Scene();                              // escena
+escena3.background = new THREE.Color(0x0d0e10);                // fondo del HUD
+const camara = new THREE.PerspectiveCamera(50, 1, 0.01, 200);   // cámara: 50° de campo
+camara.up.set(0, 0, 1);                                         // Z arriba
+escena3.add(new THREE.AmbientLight(0xffffff, 0.6));             // luz ambiente
+const sol = new THREE.DirectionalLight(0xffffff, 0.7); sol.position.set(3, 2, 6); escena3.add(sol);   // luz direccional
+const grupos = {mallas: new THREE.Group(), mut: new THREE.Group(), zonas: new THREE.Group(), anclas: new THREE.Group(), brazo: new THREE.Group(), sel: new THREE.Group(), objetos: new THREE.Group()};   // capas
+Object.values(grupos).forEach(g => escena3.add(g));            // todas a la escena
+const VIS = {mallas: true, mut: true, zonas: true, anclas: true, brazo: true, sel: true, objetos: true};   // capas visibles
+
+// Cámara orbital propia (girar, desplazar, acercar)
+
+const orb = {objetivo: new THREE.Vector3(2, 2.5, 0.6), dist: 4.5, az: -2.4, el: 0.55};   // centro, distancia (m), azimut y elevación (rad)
+function ubicarCamara() {                                       // coloca la cámara según la órbita
+  const c = Math.cos(orb.el);                                   // proyección horizontal
+  camara.position.set(orb.objetivo.x + orb.dist * c * Math.cos(orb.az), orb.objetivo.y + orb.dist * c * Math.sin(orb.az), orb.objetivo.z + orb.dist * Math.sin(orb.el));   // posición esférica
+  camara.lookAt(orb.objetivo);                                  // mira al centro
+}                                                               // fin de ubicarCamara
+let arrastre = null;                                            // botón presionado y última posición
+render.domElement.addEventListener('contextmenu', e => e.preventDefault());   // el clic derecho no abre menú
+render.domElement.addEventListener('pointerdown', e => { arrastre = {b: e.button, x: e.clientX, y: e.clientY}; });   // empieza a arrastrar
+window.addEventListener('pointerup', () => { arrastre = null; });   // suelta
+window.addEventListener('pointermove', e => {                   // mueve la cámara
+  if (!arrastre) return;                                        // sin arrastre no hace nada
+  const dx = e.clientX - arrastre.x, dy = e.clientY - arrastre.y;   // cuánto se movió el mouse (px)
+  arrastre.x = e.clientX; arrastre.y = e.clientY;               // nueva referencia
+  if (arrastre.b === 0) { orb.az -= dx * 0.008; orb.el = Math.max(-0.2, Math.min(1.5, orb.el + dy * 0.008)); }   // girar
+  else { SEGUIR = false; const k = orb.dist * 0.0015; orb.objetivo.x += (-dx * Math.sin(orb.az) + dy * Math.cos(orb.az)) * k; orb.objetivo.y += (dx * Math.cos(orb.az) + dy * Math.sin(orb.az)) * k; }   // desplazar
+  ubicarCamara();                                               // aplica
+});                                                             // fin del arrastre
+render.domElement.addEventListener('wheel', e => { orb.dist = Math.max(0.3, Math.min(40, orb.dist * (e.deltaY > 0 ? 1.1 : 0.9))); ubicarCamara(); e.preventDefault(); }, {passive: false});   // acercar o alejar
+
+// Teclado: mover la máquina (no la cámara)
+
+window.addEventListener('keydown', e => {                       // tecla presionada
+  if (!EST || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;   // no interfiere al escribir
+  const [x, y] = EST.maquina; let yaw = EST.yaw;                // posición y giro actuales
+  const k = e.key.toLowerCase(); let nx = x, ny = y;            // tecla y nueva posición
+  if (k === 'arrowup' || k === 'w') ny += 0.25; else if (k === 'arrowdown' || k === 's') ny -= 0.25;   // ±0,25 m en Y
+  else if (k === 'arrowleft' || k === 'a') nx -= 0.25; else if (k === 'arrowright' || k === 'd') nx += 0.25;   // ±0,25 m en X
+  else if (k === 'q') yaw += 15; else if (k === 'e') yaw -= 15; // ±15°
+  else if (k === 'f') { SEGUIR = !SEGUIR; return; } else return;   // seguir o no a la máquina
+  orden({accion: 'mover_maquina', x: nx, y: ny, yaw: yaw}).then(actualizar);   // envía y refresca
+});                                                             // fin del teclado
+
+// Dibujo de la geometría que manda ACG
+
+function limpiar(g) {                                           // borra una capa (libera la memoria de la GPU)
+  while (g.children.length) { const o = g.children.pop(); o.geometry && o.geometry.dispose(); o.material && o.material.dispose && o.material.dispose(); }   // quita y libera
+}                                                               // fin de limpiar
+function polilinea(puntos, color, discontinua, opacidad) {      // una línea 3D (color por vértice o fijo)
+  const g = new THREE.BufferGeometry();                         // geometría
+  g.setAttribute('position', new THREE.Float32BufferAttribute(puntos.flat(), 3));   // vértices (m)
+  let mat;                                                      // material
+  if (Array.isArray(color)) { g.setAttribute('color', new THREE.Float32BufferAttribute(color.flat(), 3)); }   // color por vértice (distancia)
+  const base = {vertexColors: Array.isArray(color), color: Array.isArray(color) ? 0xffffff : color, transparent: true, opacity: opacidad ?? 0.9};   // opciones comunes
+  mat = discontinua ? new THREE.LineDashedMaterial({...base, dashSize: 0.04, gapSize: 0.03}) : new THREE.LineBasicMaterial(base);   // discontinua = no confirmada
+  const l = new THREE.Line(g, mat);                             // la línea
+  if (discontinua) l.computeLineDistances();                    // necesario para las rayas
+  return l;                                                     // devuelve
+}                                                               // fin de polilinea
+function texto(t, color, escala) {                              // etiqueta que siempre mira a la cámara
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;   // lienzo 2D
+  const x = c.getContext('2d'); x.font = 'bold 34px monospace'; x.fillStyle = color || '#fff'; x.fillText(t, 4, 44);   // escribe
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true, depthTest: false}));   // sprite
+  s.scale.set(0.5 * (escala || 1), 0.125 * (escala || 1), 1);   // tamaño (m)
+  return s;                                                     // devuelve
+}                                                               // fin de texto
+
+function dibujarMallas() {                                      // aristas de todos los parches, sin relleno
+  const firma = JSON.stringify(EST.mallas.map(m => [m.id, m.nivel, m.confirmado, m.lineas.length, m.lineas[0] && m.lineas[0].p[0], m.lineas[0] && m.lineas[0].c[0]]));   // resumen de lo dibujado
+  if (firma === ULT_MALLAS) return;                             // nada cambió: no rehace
+  ULT_MALLAS = firma; limpiar(grupos.mallas);                   // rehace
+  for (const m of EST.mallas) {                                 // cada parche
+    const op = m.nivel === 'S4_activo' ? 0.95 : 0.35;           // activo nítido; comprimido tenue
+    for (const l of m.lineas) grupos.mallas.add(polilinea(l.p, l.c, !m.confirmado, op));   // cada arista con su color por distancia
+  }                                                             // fin del recorrido
+  for (const r of EST.radial) grupos.mallas.add(polilinea(r, 0xffffff, false, 0.9));   // anillos ρ y rayos α del bloque elegido
+}                                                               // fin de dibujarMallas
+
+function dibujarMut() {                                         // MUT: anillos y sectores A–L alrededor de la máquina
+  limpiar(grupos.mut);                                          // rehace
+  const M = EST.mut;                                            // datos
+  for (const a of M.anillos) grupos.mut.add(polilinea(a, 0x5a5d63, false, 0.6));   // anillos de 0,5 a 2 m
+  for (const s of M.sectores) {                                 // cada sector
+    grupos.mut.add(polilinea([s.desde, s.hasta], s.letra === 'A' ? 0xff2438 : 0x3a3d42, false, 0.9));   // rayo (A en rojo: el frente)
+    const t = texto(s.letra, s.letra === 'A' ? '#ff2438' : '#8b8e94', 0.6); t.position.set(...s.hasta); grupos.mut.add(t);   // letra
+  }                                                             // fin de sectores
+  const b = EST.burbuja, c = M.centro;                          // burbuja del SWE
+  for (const [r, col] of [[b.entrada_m, 0x3ad07a], [b.salida_m, 0x1f6e44]]) {   // radio de entrada y de salida (histéresis)
+    const pts = []; for (let i = 0; i <= 64; i++) { const t = i / 64 * 2 * Math.PI; pts.push([c[0] + r * Math.cos(t), c[1] + r * Math.sin(t), 0.01]); }   // círculo en el piso
+    grupos.mut.add(polilinea(pts, col, r === b.salida_m, 0.9)); // salida en discontinua
+  }                                                             // fin de la burbuja
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.0, 16), new THREE.MeshStandardMaterial({color: 0x4a4d55}));   // columna de la máquina
+  base.rotation.x = Math.PI / 2; base.position.set(c[0], c[1], 0.5); grupos.mut.add(base);   // de pie sobre el piso
+}                                                               // fin de dibujarMut
+
+function dibujarZonas() {                                       // contorno de cada sala con su nivel de memoria
+  limpiar(grupos.zonas);                                        // rehace
+  const col = {S4_activo: 0x3ad07a, S2_comprimido: 0xffb020, S1_anclado: 0x55585e, S0_purgado: 0x333333};   // color por nivel
+  for (const [z, d] of Object.entries(EST.zonas)) {             // cada sala
+    const [x0, y0, , x1, y1] = d.caja;                          // caja (m)
+    grupos.zonas.add(polilinea([[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0], [x0, y0, 0]], col[d.nivel], d.nivel !== 'S4_activo', 1));   // contorno
+    const t = texto(`${z} · ${d.nivel.slice(0, 2)} · R${d.reconstrucciones}`, '#e6e8ea', 1.4); t.position.set(x0 + 1.2, y0 + 0.3, 0.05); grupos.zonas.add(t);   // nombre, nivel y reconstrucciones
+  }                                                             // fin de zonas
+}                                                               // fin de dibujarZonas
+
+function dibujarObjetos() {                                     // memoria espacial: forma compacta de lo no activo
+  limpiar(grupos.objetos);                                      // rehace
+  for (const o of EST.objetos) {                                // cada objeto
+    if (o.nivel === 'S4_activo' || o.nivel === 'S0_purgado') continue;   // activo ya tiene malla; purgado no tiene forma
+    const pts = []; for (let i = 0; i <= 32; i++) { const t = i / 32 * 2 * Math.PI; pts.push([o.pos[0] + o.radio * Math.cos(t), o.pos[1] + o.radio * Math.sin(t), o.pos[2] + 0.02]); }   // círculo de la primitiva
+    grupos.objetos.add(polilinea(pts, o.nivel === 'S3_predictivo' ? 0xc9a2ff : 0xffb020, true, 0.8));   // discontinuo: recordado, no observado
+    const t = texto(`${o.id} ${o.nivel.slice(0, 2)}`, '#c9c9c9', 0.8); t.position.set(o.pos[0], o.pos[1], o.pos[2] + o.radio + 0.15); grupos.objetos.add(t);   // etiqueta
+  }                                                             // fin de objetos
+}                                                               // fin de dibujarObjetos
+
+function dibujarAnclas() {                                      // anclas temporales: reloj flotante sobre el objeto
+  limpiar(grupos.anclas);                                       // rehace
+  for (const a of EST.anclas) {                                 // cada ancla
+    const col = a.estado === 'due' ? '#ffb020' : a.estado === 'scheduled' ? '#c9a2ff' : '#8b8e94';   // color por estado
+    const t = texto(`⏱ ${a.id} ${a.estado} ${a.restante_s.toFixed(0)} s`, col, 1.6); t.position.set(a.pos[0], a.pos[1], 1.4); grupos.anclas.add(t);   // texto
+    grupos.anclas.add(polilinea([[a.pos[0], a.pos[1], 0], [a.pos[0], a.pos[1], 1.3]], 0xc9a2ff, true, 0.8));   // poste hasta el objeto
+  }                                                             // fin de anclas
+}                                                               // fin de dibujarAnclas
+
+function dibujarSeleccion() {                                   // bloque elegido: punto y normal
+  limpiar(grupos.sel);                                          // rehace
+  const s = EST.seleccion; if (!s) return;                      // nada elegido
+  const p = new THREE.Vector3(...s.punto_w), n = new THREE.Vector3(...s.normal_w);   // punto y normal (m)
+  const bola = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), new THREE.MeshBasicMaterial({color: 0xff2438})); bola.position.copy(p); grupos.sel.add(bola);   // punto
+  grupos.sel.add(new THREE.ArrowHelper(n, p, 0.08, 0xff2438, 0.02, 0.01));   // normal de 8 cm
+}                                                               // fin de dibujarSeleccion
+
+async function dibujarBrazo() {                                 // pose real del brazo (MuJoCo)
+  const piezas = await obtener('/api/brazo');                   // geometrías con su pose
+  limpiar(grupos.brazo);                                        // rehace
+  const mat = new THREE.MeshStandardMaterial({color: 0xc0c3c8, transparent: true, opacity: 0.85});   // gris
+  for (const g of piezas) {                                     // cada geometría
+    let malla;                                                  // la malla three.js
+    if (g.tipo === 3) { malla = new THREE.Mesh(new THREE.CylinderGeometry(g.tam[0], g.tam[0], 2 * g.tam[1] + 2 * g.tam[0], 12), mat); }   // cápsula ≈ cilindro con tapas
+    else if (g.tipo === 2) { malla = new THREE.Mesh(new THREE.SphereGeometry(g.tam[0], 12, 8), new THREE.MeshBasicMaterial({color: 0xff2438})); }   // esfera (punta)
+    else if (g.tipo === 5) { malla = new THREE.Mesh(new THREE.CylinderGeometry(g.tam[0], g.tam[0], 2 * g.tam[1], 16), mat); }   // cilindro
+    else continue;                                              // otros tipos no se dibujan
+    const R = g.rot;                                            // matriz de rotación 3×3 (por filas)
+    const m4 = new THREE.Matrix4().set(R[0], R[1], R[2], g.pos[0], R[3], R[4], R[5], g.pos[1], R[6], R[7], R[8], g.pos[2], 0, 0, 0, 1);   // pose 4×4
+    if (g.tipo !== 2) m4.multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2));   // el cilindro de three.js va en Y; MuJoCo en Z
+    malla.matrixAutoUpdate = false; malla.matrix.copy(m4); grupos.brazo.add(malla);   // aplica la pose
+  }                                                             // fin de piezas
+}                                                               // fin de dibujarBrazo
+
+function leyenda() {                                            // colores por distancia (capítulo 08)
+  const b = [['rojo', '#ff2626', '< 0,25 m'], ['naranja', '#ff8c1a', '0,25–0,5'], ['amarillo', '#ffe626', '0,5–1'], ['verde', '#33e64d', '1–2'], ['turquesa', '#1ad9cc', '2–3'], ['azul', '#4073ff', '3–5'], ['violeta', '#a659ff', '≥ 5 m']];   // bandas
+  document.getElementById('leyenda').innerHTML = '<b>Distancia a la máquina</b><br>' + b.map(x => `<span style="color:${x[1]}">━━</span> ${x[2]}`).join('<br>') + '<br><span class="g">- - - no confirmado</span>';   // HTML
+}                                                               // fin de leyenda
+
+// Ventanas del laboratorio
+
+const VENTANAS = ['FASES', 'MALLAS', 'MUT', 'SEÑALES', 'PID', 'F6 IA', 'F7 CÁMARA', 'F8 IMAGINAR', 'ECUACIONES', 'INSPECTOR', 'MEMORIA', 'EVENTOS', 'RECURSOS', 'REGISTRO'];   // funciones de Studio; F6–F8 tienen inspección, configuración, simulación y resultados
+const VIVAS = ['ECUACIONES', 'PID', 'F6 IA', 'F7 CÁMARA', 'F8 IMAGINAR'];   // ventanas con formularios: se refrescan por partes para no borrar lo escrito
+function pestanas() {                                           // dibuja las pestañas
+  document.getElementById('tabs').innerHTML = VENTANAS.map(v => `<button class="${v === TAB ? 'on' : ''}" onclick="TAB='${v}';pestanas();ventana(true)">${v}</button>`).join('');   // botones
+}                                                               // fin de pestanas
+function fila(...c) { return '<tr>' + c.map(x => `<td>${x}</td>`).join('') + '</tr>'; }   // fila de tabla
+const fmt = (x, d = 3) => (x === null || x === undefined) ? '—' : (typeof x === 'number' ? x.toFixed(d) : x);   // número con decimales
+
+async function ventana(completa) {                              // contenido de la ventana elegida
+  const v = document.getElementById('ventana'); if (!EST) return;   // contenedor
+  if (!completa && VIVAS.includes(TAB)) { refrescarParcial(); return; }   // no borra lo que la persona está escribiendo
+  let h = '';                                                   // HTML a armar
+  if (TAB === 'FASES') {                                        // seguimiento F0–F13
+    const F = await obtener('/api/fases');                      // fases
+    h += `<h3>SEGUIMIENTO DE FASES (Biblia ACG, cap. 24)</h3><table>` + F.fases.map(f => fila(`<b>${f.id}</b>`, f.nombre + `<br><span class="g">cap. ${f.capitulos.join(', ')} · depende de ${f.depende.join(', ') || '—'}</span>`, `<span class="${f.estado === 'cerrada' ? 'S4_activo' : f.estado === 'bloqueada' ? 'S0_purgado' : f.estado === 'en_curso' ? 'S2_comprimido' : 'S1_anclado'}">${f.estado}</span>`)).join('') + '</table>';   // tabla
+  } else if (TAB === 'MALLAS') {                                // mallas matemáticas
+    h += `<h3>MALLAS MATEMÁTICAS</h3><table>` + EST.mallas.map(m => fila(m.id, m.forma, `<span class="${m.nivel}">${m.nivel}</span>`, m.confirmado ? 'confirmada' : '<span class="g">sin confirmar</span>', m.lineas.length + ' aristas')).join('') + '</table>';   // lista
+    h += `<h3>CAPAS</h3>` + Object.keys(VIS).map(k => `<label><input type="checkbox" ${VIS[k] ? 'checked' : ''} onchange="VIS['${k}']=this.checked;grupos['${k}'].visible=this.checked"> ${k}</label> `).join('');   // mostrar u ocultar capas
+    h += `<p class="g">Cada arista se colorea con D(p) = ‖p − c‖ (m) desde el origen MUT; el interior no se rellena. El parche elegido y las superficies curvas se subdividen más.</p>`;   // fórmula
+  } else if (TAB === 'MUT') {                                   // coordenadas MUT y selector radial
+    const s = EST.seleccion || {};                              // selección actual
+    h += `<h3>MUT · ORIGEN CORPORAL</h3><p>Centro ${EST.mut.centro.map(x => fmt(x, 2)).join(', ')} m · giro ${EST.yaw}° · A = frente, horario cada 30°.</p>`;   // datos
+    h += `<p class="g">x = r cos φ cos θ · y = −r cos φ sin θ · z = r sin φ</p>`;   // fórmula
+    h += `<h3>BLOQUE ELEGIDO (círculo local)</h3><p>Objeto <select id="sObj">${['taza:taza_lado', 'pelota:pelota_sup', 'mesa:mesa_top'].map(x => `<option ${x.startsWith(s.objeto) ? 'selected' : ''}>${x}</option>`).join('')}</select> ρ <input id="sRho" size="4" value="${s.rho ?? 0.7}"> α° <input id="sAlfa" size="4" value="${s.alfa ?? 60}"> <button class="b" onclick="elegir()">Elegir</button></p>`;   // controles
+    if (s.punto_w) h += `<table>${fila('u, v', fmt(s.u, 4) + ', ' + fmt(s.v, 4))}${fila('Punto (m)', s.punto_w.map(x => fmt(x, 4)).join(', '))}${fila('Normal', s.normal_w.map(x => fmt(x, 3)).join(', '))}${fila('Curvaturas k1, k2 (1/m)', s.curvaturas.join(', '))}${fila('MUT r, θ, φ', `${fmt(s.mut.r)} m, ${fmt(s.mut.theta, 1)}°, ${fmt(s.mut.phi, 1)}° → sector <b>${s.mut.sector}</b>`)}${fila('Distancia', fmt(s.distancia_m) + ' m')}</table>`;   // resultado
+    h += `<h3>F4 · BRAZO HACIA EL BLOQUE</h3><button class="b" onclick="f4()">Calcular IK y aproximar (MuJoCo)</button> <span id="f4r">${EST.f4 ? resumenF4(EST.f4) : ''}</span>`;   // F4
+  } else if (TAB === 'SEÑALES') {                               // osciloscopio
+    const f = EST.f5;                                           // estado F5
+    h += `<h3>OSCILOSCOPIO · r (objetivo) · p (plan) · y (medida)</h3>Eje <select onchange="EJE=+this.value">${['x', 'y', 'z'].map((e, i) => `<option value="${i}" ${i === EJE ? 'selected' : ''}>${e}</option>`).join('')}</select> <span class="g">misma unidad (m) y mismo reloj</span>`;   // selector
+    h += `<canvas id="osc" class="osc"></canvas><canvas id="err" class="osc" style="height:110px"></canvas>`;   // lienzos
+    h += `<p>Modo: <b id="modo">${f ? f.modo : '— (inicia F5 en PID)'}</b></p><div id="met"></div>`;   // modo y métricas
+  } else if (TAB === 'PID') {                                   // configuración PID y supervisor
+    const f = EST.f5;                                           // estado F5
+    const K = f ? f : {Kp: [400, 600, 400, 60, 60, 20], Ki: [300, 400, 300, 40, 40, 10], Kd: [40, 60, 40, 4, 4, 1]};   // ganancias actuales o por defecto
+    h += `<h3>PID POR EJE (Bajo Control: u = Kp·e + Ki·∫e + Kd·de/dt, D filtrada, anti-windup)</h3><table><tr><th>Eje</th><th>Kp</th><th>Ki</th><th>Kd</th></tr>` + [0, 1, 2, 3, 4, 5].map(i => `<tr><td>J${i + 1}</td>${['Kp', 'Ki', 'Kd'].map(k => `<td><input id="${k}${i}" size="5" value="${K[k][i]}"></td>`).join('')}</tr>`).join('') + '</table>';   // tabla editable
+    h += `<p><label><input type="checkbox" id="fis" checked> compensación física (gravedad + Coriolis del modelo nominal)</label><br><label>Ruido encoder (rad) <input id="ruido" size="6" value="0"></label></p>`;   // opciones
+    h += `<p><button class="b" onclick="f5Iniciar()">Iniciar lazo</button> <button class="b" onclick="f5Ganancias()">Aplicar ganancias en caliente</button> <button class="b" onclick="orden({accion:'f5_pausa',corriendo:!(EST.f5&&EST.f5.corriendo)})">Pausa / seguir</button></p>`;   // botones
+    h += `<h3>PERTURBACIONES</h3><p>Fuerza (N) x <input id="fx" size="4" value="0"> y <input id="fy" size="4" value="25"> z <input id="fz" size="4" value="0"> por <input id="fd" size="4" value="0.3"> s <button class="b" onclick="perturbar()">Empujar</button> · Carga <input id="kg" size="4" value="1"> kg <button class="b" onclick="orden({accion:'f5_carga',kg:+kg.value})">Agregar</button></p>`;   // perturbaciones
+    h += `<h3>SUPERVISOR M0–M4</h3>` + ['M0', 'M1', 'M2', 'M3', 'M4'].map(m => `<button class="b" onclick="modo('${m}')">${m}</button>`).join(' ') + `<div id="sup"></div>`;   // modos
+  } else if (TAB === 'F6 IA') {                                 // F6: inteligencia híbrida
+    const D = await obtener('/api/f6');                         // evidencia medida del repositorio
+    h += `<h3>INSPECCIÓN · LEY DE CONTROL</h3><p class="g">M0: u = u_PID + (sesgo nominal) · M2: u = u_M0 + α·clip(Δu_red, ±20 N·m) · M1: u = (1−β)·u_M0 + β·u_red · α y β suben 4/s y bajan 5/s (sin saltos). Scheduler: la red se evalúa solo si ‖innovación‖ > 2 N·m (sale bajo 1 N·m por 0,2 s). Fuera de distribución (z > 3σ por 0,2 s) → α = 0.</p>`;   // fórmulas
+    if (D.entrenamiento) h += `<table>${fila('Muestras M0', D.entrenamiento.muestras_m0)}${D.entrenamiento.residual.map(r => fila('Residual semilla ' + r.semilla, `${r.ocultas.join('×')} · ${r.epocas} épocas · ${r.segundos} s · RMSE val ${r.rmse_val_por_salida.map(x => fmt(x, 2)).join(' / ')} N·m`)).join('')}</table>`;   // entrenamiento
+    else h += `<p class="g">Sin evidencia de entrenamiento: corre ejemplos/f6_entrenar.py.</p>`;   // aviso
+    h += `<h3>CONFIGURACIÓN</h3><p>Modo <select id="f6m"><option>M0</option><option selected>M2</option><option>M1</option></select> <label><input type="checkbox" id="f6s" checked> Scheduler</label> Carga <input id="f6c" size="3" value="2"> kg · Amortiguación × <input id="f6a" size="3" value="1"></p>`;   // controles
+    h += `<h3>SIMULACIÓN</h3><p><button class="b" onclick="f6Iniciar()">Iniciar lazo F6</button> <button class="b" onclick="perturbarF6()">Empujón 25 N</button> <button class="b" onclick="modo('M0')">Rearme / M0</button> <button class="b" onclick="orden({accion:'f5_pausa',corriendo:!(EST.f5&&EST.f5.corriendo)})">Pausa / seguir</button> <span class="g">las señales se ven en SEÑALES</span></p><div id="f6vivo"></div>`;   // botones
+    h += `<h3>RESULTADOS MEDIDOS (f6_comparacion.json)</h3>`;   // tabla comparativa
+    if (D.comparacion) h += '<table><tr><th>Escenario</th><th>Controlador</th><th>RMS mm</th><th>Final mm</th><th>Recup. s</th><th>Red %</th><th>E J</th><th>M4</th></tr>' + Object.entries(D.comparacion.tabla).flatMap(([esc, ctrls]) => Object.entries(ctrls).map(([c, m]) => fila(esc, c, fmt(m.rms_mm, 2), fmt(m.final_mm, 2), fmt(m.recuperacion_s, 2), fmt(m.red_pct, 1), fmt(m.energia_mec_J, 1), m.modos.includes('M4') ? '<span class="S0_purgado">sí</span>' : 'no'))).join('') + `</table><p class="g">${D.comparacion.cpu} · ${D.comparacion.energia_cpu}</p>`;   // filas
+    else h += `<p class="g">Sin comparación: corre ejemplos/f6_comparar.py.</p>`;   // aviso
+  } else if (TAB === 'F7 CÁMARA') {                             // F7: percepción con una cámara RGB
+    const D = await obtener('/api/f7');                         // evidencia medida
+    h += `<h3>INSPECCIÓN · DE PÍXEL A MUNDO</h3><p class="g">Calibración con ajedrez (9×6, 3 cm) → K y distorsión · marcadores ArUco (6 × 10 cm) → solvePnP: pose de la cámara · píxel (u, v) → rayo d = R<sup>T</sup>K<sup>−1</sup>[u, v, 1]<sup>T</sup> → corte con el plano de la mesa z = 0,75 m. La verdad del simulador se usa solo para medir el error, nunca para planificar.</p><p><span style="color:#3cdc5a">observada</span> · <span style="color:#ffdc28">estimada</span> · <span style="color:#969696">recordada</span> · <span style="color:#be78ff">imaginada</span></p>`;   // fórmulas
+    h += `<h3>CONFIGURACIÓN</h3><p>Ruido del sensor <input id="f7r" size="3" value="2"> niveles · Vistas de calibración <input id="f7v" size="3" value="20"> <label><input type="checkbox" id="f7a" checked> aplicar a la escena (SWE)</label></p>`;   // controles
+    h += `<h3>SIMULACIÓN</h3><p><button class="b" onclick="f7Foto()">Tomar foto y percibir</button> <span class="g">mueve la taza en INSPECTOR y vuelve a tomar la foto</span></p><div id="f7vivo">${EST.f7 ? resumenF7(EST.f7) : ''}</div><img id="f7img" style="width:100%;border:1px solid #2a2c30">`;   // botón e imagen
+    h += `<h3>RESULTADOS MEDIDOS (f7_percepcion.json)</h3>`;   // tabla
+    if (D.percepcion) h += '<table><tr><th>Caso</th><th>Cámara</th><th>Taza</th><th>R</th><th>Pelota</th><th>Brazo</th></tr>' + D.percepcion.casos.map(c => fila(c.caso, fmt(c.err_camara_mm, 1), fmt(c.err_taza_mm, 1), fmt(c.err_R_mm, 1), fmt(c.err_pelota_mm, 1), c.brazo_ok ? `holgura ${fmt(c.holgura_real_mm, 1)} mm` : 'F4 no planifica')).join('') + '</table><p class="g">Errores en mm. Webcam real: pendiente de verificación local (python -m acg.webcam).</p>';   // filas
+  } else if (TAB === 'F8 IMAGINAR') {                           // F8: imaginación matemática
+    const B = await obtener('/api/biblioteca');                 // bibliotecas
+    h += `<h3>INSPECCIÓN · BIBLIOTECAS</h3><p>Fundamental intacta (SHA-256 = manifiesto): <b class="${B.fundamental_intacta ? 'S4_activo' : 'S0_purgado'}">${B.fundamental_intacta ? 'sí' : 'NO'}</b></p><table>` + B.habilidades.map(x => fila(x.id, x.origen, x.tipo || (x.tarea && x.tarea.tipo), x.estado || x.procedencia || '')).join('') + '</table>';   // lista
+    h += `<h3>CONFIGURACIÓN · TAREA</h3><p>Tipo <select id="f8t" onchange="f8Plantilla()"><option>circulo</option><option>svg</option><option>funcion</option><option>rodear</option><option>tocar</option></select> id <input id="f8id" size="14" value="studio-${Date.now() % 10000}"> candidatos <input id="f8n" size="2" value="6"></p><textarea id="f8j" rows="4" style="width:100%"></textarea><p class="g">La tarea va en JSON. Ejemplos: SVG «M 0 0 L 60 0 L 30 52 Z» (mm); función x(t), y(t) con t de 0 a 1 (m). La máquina se ubica desde MUT o con WASD.</p>`;   // controles
+    h += `<h3>SIMULACIÓN</h3><p><button class="b" onclick="f8Imaginar()">Imaginar → simular → registrar</button></p><div id="f8vivo">${EST.f8 ? resumenF8(EST.f8) : ''}</div><div id="f8svg" style="display:flex;flex-wrap:wrap;gap:4px"></div>`;   // botón
+    h += `<h3>RESULTADOS</h3><p class="g">Cada experiencia queda en experiencias/candidatas/&lt;id&gt;.json (nunca en la biblioteca fundamental), con sus candidatos rechazados y el motivo. El storyboard se guarda en ~/Orion/acg/evidencia/f8.</p>`;   // dónde queda
+  } else if (TAB === 'ECUACIONES') {                            // editor de funciones
+    h += `<h3>EDITOR DE FUNCIONES Y ECUACIONES</h3><p class="g">Variable t (o x). Funciones: sin cos tan exp log sqrt abs tanh, pi. Potencia con ^ como en MATLAB. Constantes: nombre=valor separadas por coma.</p>`;   // ayuda
+    h += `<p>f(t) = <input id="ex" size="38" value="Ta+(T0-Ta)*exp(-k*t)"></p><p>Constantes <input id="cv" size="30" value="Ta=20, T0=80, k=0.05"></p><p>t de <input id="t0" size="4" value="0"> a <input id="t1" size="4" value="60"> <button class="b" onclick="graficar()">Graficar</button></p><canvas id="ecu" class="osc"></canvas><p id="ecuMsg" class="g"></p>`;   // controles
+    h += `<h3>FICHAS DE LA BIBLIA (cap. 43)</h3>` + [['Enfriamiento', 'Ta+(T0-Ta)*exp(-k*t)', 'Ta=20, T0=80, k=0.05'], ['Llegada t = d/v (restante)', 'maximum(0, d/v - t)', 'd=15, v=1.2'], ['Escalón 1er orden', 'K*(1-exp(-t/tau))', 'K=1, tau=2'], ['Min-jerk s(τ)', '10*(t/T)^3-15*(t/T)^4+6*(t/T)^5', 'T=10']].map(f => `<button class="b" onclick="ex.value='${f[1]}';cv.value='${f[2]}';graficar()">${f[0]}</button>`).join(' ');   // ejemplos
+  } else if (TAB === 'INSPECTOR') {                             // inspector de objetos
+    h += `<h3>INSPECTOR DE OBJETOS</h3>` + EST.objetos.map(o => `<details><summary><b>${o.id}</b> <span class="${o.nivel}">${o.nivel}</span></summary><table>${fila('Zona', o.zona)}${fila('Posición (m)', o.pos.join(', '))}${fila('Radio (m)', o.radio)}${fila('Confirmado', o.confirmado)}${fila('Malla (puntos en memoria)', o.malla_puntos)}${fila('Reconstrucciones', o.reconstrucciones)}</table><p>Mover a x <input id="mx_${o.id}" size="4" value="${o.pos[0]}"> y <input id="my_${o.id}" size="4" value="${o.pos[1]}"> <button class="b" onclick="orden({accion:'mover_objeto',id:'${o.id}',x:+mx_${o.id}.value,y:+my_${o.id}.value}).then(actualizar)">Mover</button> <button class="b" onclick="orden({accion:'observar',id:'${o.id}',pos:[+mx_${o.id}.value,+my_${o.id}.value,${o.pos[2]}]}).then(actualizar)">Observar aquí</button></p></details>`).join('');   // fichas
+  } else if (TAB === 'MEMORIA') {                               // memoria espacial
+    h += `<h3>ZONAS</h3><table>` + Object.entries(EST.zonas).map(([z, d]) => fila(z, `<span class="${d.nivel}">${d.nivel}</span>`, 'reconstrucciones ' + d.reconstrucciones)).join('') + '</table>';   // salas
+    h += `<h3>OBJETOS</h3><table>` + EST.objetos.map(o => fila(o.id, o.zona, `<span class="${o.nivel}">${o.nivel}</span>`, o.malla_puntos + ' pts', o.confirmado ? '✔' : '?')).join('') + '</table>';   // objetos
+    h += `<h3>CAMBIOS DE NIVEL (con motivo)</h3><table>` + EST.registro.slice().reverse().map(r => fila(fmt(r[0], 2) + ' s', r[1], `${r[2]} → ${r[3]}`, `<span class="g">${r[4]}</span>`)).join('') + '</table>';   // registro SWE
+  } else if (TAB === 'EVENTOS') {                               // eventos temporales
+    h += `<h3>ANCLAS TEMPORALES</h3><table>` + EST.anclas.map(a => fila(a.id, a.objeto, a.estado, fmt(a.restante_s, 1) + ' s', `<button class="b" onclick="orden({accion:'evento_verificar',id:'${a.id}',ok:true}).then(actualizar)">Verificar</button> <button class="b" onclick="orden({accion:'evento_cancelar',id:'${a.id}'}).then(actualizar)">Cancelar</button>`)).join('') + '</table>';   // anclas
+    h += `<h3>NUEVA</h3><p>id <input id="evId" size="8" value="EVT-${Date.now() % 1000}"> objeto <select id="evObj">${EST.objetos.map(o => `<option>${o.id}</option>`).join('')}</select> revisar en <input id="evS" size="4" value="30"> s <button class="b" onclick="nuevoEvento()">Programar</button></p>`;   // formulario
+    h += `<h3>RELOJ VIRTUAL</h3><p>t = ${fmt(EST.t, 1)} s · <button class="b" onclick="orden({accion:'reloj',corriendo:!EST.reloj.corriendo})">${EST.reloj.corriendo ? 'Pausar' : 'Seguir'}</button> <button class="b" onclick="orden({accion:'avanzar',dt:30}).then(actualizar)">+30 s</button> velocidad <select onchange="orden({accion:'reloj',corriendo:true,velocidad:+this.value})">${[1, 5, 20].map(x => `<option ${EST.reloj.velocidad == x ? 'selected' : ''}>${x}</option>`).join('')}</select>×</p><p class="g">Un temporizador nunca confirma que algo terminó: al vencer pasa a «due» y pide verificación.</p>`;   // reloj
+  } else if (TAB === 'RECURSOS') {                              // CPU y RAM
+    const r = EST.recursos;                                     // medidos por el servidor
+    h += `<h3>RECURSOS DEL PROCESO DE ACG (medidos)</h3><table>${fila('CPU', r.cpu_pct + ' % de un núcleo')}${fila('RAM residente', r.ram_mb + ' MB')}${fila('Hilos', r.hilos)}${fila('Objetos activos (S4)', EST.objetos.filter(o => o.nivel === 'S4_activo').length + ' / ' + EST.objetos.length)}${fila('Puntos de malla en memoria', EST.objetos.reduce((s, o) => s + o.malla_puntos, 0))}${fila('Aristas dibujadas', EST.mallas.reduce((s, m) => s + m.lineas.length, 0))}</table><p class="g">Para comparar con «todo activo»: orion-acg tres-salas (evidencia F2).</p>`;   // tabla
+  } else if (TAB === 'REGISTRO') {                              // errores y evidencias
+    h += `<h3>REGISTRO DE ERRORES Y EVIDENCIAS</h3><button class="b" onclick="orden({accion:'evidencia'}).then(j=>{alert('Evidencia en '+j.carpeta);actualizar()})">Guardar evidencia ahora</button><table>` + EST.log.slice().reverse().map(l => fila(l.t, `<span class="${l.tipo === 'error' ? 'S0_purgado' : l.tipo === 'evidencia' ? 'S4_activo' : 'g'}">${l.tipo}</span>`, l.texto)).join('') + '</table>';   // registro
+  }                                                             // fin de las ventanas
+  v.innerHTML = h;                                              // muestra
+  if (TAB === 'SEÑALES') osciloscopio();                        // dibuja de inmediato
+  if (TAB === 'F8 IMAGINAR') f8Plantilla();                     // primera tarea de ejemplo
+  if (VIVAS.includes(TAB)) refrescarParcial();                  // datos en vivo
+}                                                               // fin de ventana
+
+function refrescarParcial() {                                   // actualiza solo textos de estado sin borrar entradas
+  const f6 = document.getElementById('f6vivo');                 // caja en vivo de F6
+  if (f6 && EST.f6) { const x = EST.f6, r = x.recursos; f6.innerHTML = `<table>${fila('Modo', `<b>${EST.f5.modo}</b> (base ${x.modo_base})`)}${fila('α residual / β política', fmt(x.alfa, 2) + ' / ' + fmt(x.beta, 2))}${fila('Necesidad (innovación)', fmt(x.necesidad, 2) + ' N·m')}${fila('Duda del conjunto', fmt(x.duda, 2) + ' N·m')}${fila('Red usada', x.red_pct + ' % de los pasos')}${fila('Latencia p50 / p95 / p99', `${r.latencia_us_p50} / ${r.latencia_us_p95} / ${r.latencia_us_p99} µs`)}${fila('CPU del lazo', r.cpu_s + ' s')}${fila('Energía motores', r.energia_mec_J + ' J (∫|τ·q̇|dt)')}${fila('Contacto', fmt(x.f_contacto, 1) + ' N')}${x.m4 ? fila('M4 físico', `fase ${x.m4.fase} · pico ${fmt(x.m4.pico_torque, 1)} N·m · fuerza final ${fmt(x.m4.fuerza_final, 1)} N · margen freno ${x.m4.margen_freno ? 'ok' : '—'}`) : ''}</table>` + EST.f5.eventos.slice(-6).reverse().map(e => `<div class="g">${fmt(e[0], 2)} s · ${e[1]}</div>`).join(''); }   // estado en vivo
+  else if (f6) f6.innerHTML = '<p class="g">Sin lazo F6 activo.</p>';   // aviso
+  const sup = document.getElementById('sup');                   // caja del supervisor
+  if (sup && EST.f5) sup.innerHTML = `<p>Modo actual: <b>${EST.f5.modo}</b> — ${EST.f5.modos[EST.f5.modo]}</p><table>` + EST.f5.eventos.slice().reverse().map(e => fila(fmt(e[0], 2) + ' s', e[1])).join('') + '</table>';   // eventos del supervisor
+}                                                               // fin de refrescarParcial
+
+// Acciones de las ventanas
+
+async function elegir() {                                       // elegir bloque y coordenada radial
+  const [obj, par] = document.getElementById('sObj').value.split(':');   // objeto y parche
+  await orden({accion: 'seleccionar', objeto: obj, parche: par, rho: +sRho.value, alfa: +sAlfa.value});   // envía
+  ULT_MALLAS = ''; await actualizar(); ventana(true);           // redibuja
+}                                                               // fin de elegir
+function resumenF4(r) {                                         // texto corto del resultado F4
+  return r.ok ? `error ${fmt(r.error_final_m * 1000, 1)} mm · ángulo ${fmt(r.angulo_final_grados, 2)}° · holgura ${fmt(r.holgura_m * 1000, 1)} mm · choques ${r.choques_dinamicos.length}` : `<span class="S0_purgado">${r.error}</span>`;   // resumen
+}                                                               // fin de resumenF4
+async function f4() {                                           // ejecutar F4
+  document.getElementById('f4r').textContent = 'calculando…';   // aviso
+  const r = await orden({accion: 'f4'}); document.getElementById('f4r').innerHTML = resumenF4(r);   // resultado
+}                                                               // fin de f4
+function leerK() {                                              // lee la tabla de ganancias
+  const g = {Kp: [], Ki: [], Kd: []};                           // vectores por eje
+  for (let i = 0; i < 6; i++) for (const k of ['Kp', 'Ki', 'Kd']) g[k].push(+document.getElementById(k + i).value);   // cada celda
+  return g;                                                     // ganancias
+}                                                               // fin de leerK
+async function f5Iniciar() { SENALES = []; await orden({accion: 'f5_iniciar', ganancias: leerK(), fisica: fis.checked, ruido_rad: +ruido.value}); }   // nuevo lazo
+async function f5Ganancias() { await orden({accion: 'f5_ganancias', ...leerK()}); }   // ganancias en caliente
+async function perturbar() { await orden({accion: 'f5_perturbar', fuerza: [+fx.value, +fy.value, +fz.value], duracion_s: +fd.value}); }   // empujón
+async function modo(m) { const r = await orden({accion: 'f5_modo', modo: m}); if (!r.aceptado) alert(m + ' no disponible: ' + (EST.f5 ? EST.f5.modos[m] : 'inicia el lazo')); }   // pedir modo
+async function f6Iniciar() { SENALES = []; await orden({accion: 'f6_iniciar', modo: f6m.value, planificar: f6s.checked, carga_kg: +f6c.value, amortiguacion_x: +f6a.value}); }   // lazo F6
+async function perturbarF6() { await orden({accion: 'f5_perturbar', fuerza: [0, 25, 0], duracion_s: 0.3}); }   // empujón lateral
+function resumenF7(r) {                                         // texto de la última percepción
+  const e = r.error; return `<table>${fila('Calibración', `${r.calibracion.vistas} vistas · ${r.calibracion.rms_px} px · fx ${r.calibracion.fx} (real ${r.calibracion.fx_real})`)}${fila('Marcadores vistos', e.marcadores.join(', '))}${fila('Error cámara', e.camara_mm + ' mm')}${fila('Error taza (centro / R)', fmt(e.taza_mm, 1) + ' / ' + fmt(e.taza_R_mm, 1) + ' mm')}${fila('Error pelota', fmt(e.pelota_mm, 1) + ' mm')}${fila('Aplicada al SWE', r.aplicada ? 'sí' : 'no')}</table>`;   // tabla
+}                                                               // fin de resumenF7
+async function f7Foto() {                                       // foto → percepción
+  document.getElementById('f7vivo').textContent = 'calibrando y percibiendo…';   // aviso
+  const r = await orden({accion: 'f7_foto', ruido: +f7r.value, vistas: +f7v.value, aplicar: f7a.checked});   // orden
+  if (r.imagen) { document.getElementById('f7img').src = r.imagen; document.getElementById('f7vivo').innerHTML = resumenF7(r); ULT_MALLAS = ''; }   // muestra
+}                                                               // fin de f7Foto
+const F8_EJ = {                                                 // tareas de ejemplo
+  circulo: {tipo: 'dibujar', figura: 'circulo', escala_m: 0.05, centro_w: [2.25, 2.62, 0.75]},   // vectorial
+  svg: {tipo: 'dibujar', figura: 'svg', svg: 'M 0 0 L 60 0 L 30 52 Z', unidad_m: 0.001, escala_m: 0.06, centro_w: [2.25, 2.40, 0.75]},   // dibujo SVG
+  funcion: {tipo: 'dibujar', figura: 'funcion', x: '0.08*t-0.04', y: '0.02*sin(2*pi*2*t)', escala_m: 0.08, centro_w: [2.20, 2.50, 0.75]},   // ecuación
+  rodear: {tipo: 'rodear', figura: 'taza', escala_m: 0.06, altura_m: 0.16, arco_grados: 120},   // secuencia 3D
+  tocar: {tipo: 'tocar', figura: 'pelota_arriba', escala_m: 0.06},   // contacto
+};                                                              // fin de los ejemplos
+function f8Plantilla() { const t = document.getElementById('f8j'); if (t) t.value = JSON.stringify(F8_EJ[f8t.value]); }   // pone el ejemplo
+function resumenF8(r) {                                         // tabla de candidatos
+  return `<p>${r.id}: <b class="${r.estado === 'simulada-viable' ? 'S4_activo' : r.estado === 'rechazada' ? 'S0_purgado' : 'g'}">${r.estado}</b> · novedad ${r.novedad} · elegido ${r.elegido ?? '—'}</p><table><tr><th>#</th><th>Incl.</th><th>Presión</th><th>Dur.</th><th>RMS</th><th>Contacto</th><th>F máx</th><th>E</th><th>Motivo</th></tr>` + r.candidatos.map((c, i) => fila(i, c.parametros.inclinacion_grados + '°', c.parametros.presion_m * 1000 + ' mm', c.parametros.duracion_s + ' s', fmt(c.metricas.trazo_rms_mm, 2), c.metricas.contacto_pct + ' %', fmt(c.metricas.fuerza_max_N, 1) + ' N', fmt(c.metricas.energia_J, 1) + ' J', c.viable ? '<span class="S4_activo">viable</span>' : `<span class="S0_purgado">${c.motivos.join('; ')}</span>`)).join('') + '</table>';   // filas
+}                                                               // fin de resumenF8
+async function f8Imaginar() {                                   // imaginar una tarea
+  document.getElementById('f8vivo').textContent = 'imaginando y simulando candidatos…';   // aviso
+  const r = await orden({accion: 'f8_imaginar', tarea: JSON.parse(f8j.value), n: +f8n.value, id: f8id.value});   // orden
+  if (r.candidatos) { document.getElementById('f8vivo').innerHTML = resumenF8(r); document.getElementById('f8svg').innerHTML = (r.svgs || []).map(x => `<div style="width:150px">${x.replace('width="320" height="340"', 'viewBox="0 0 320 340" width="150"')}</div>`).join(''); }   // muestra
+}                                                               // fin de f8Imaginar
+async function nuevoEvento() { await orden({accion: 'evento_programar', id: evId.value, objeto: evObj.value, duracion_s: +evS.value}); actualizar(); }   // ancla nueva
+
+function lienzo(id) {                                           // prepara un lienzo 2D a su tamaño real
+  const c = document.getElementById(id); if (!c) return null;   // si existe
+  c.width = c.clientWidth; c.height = c.clientHeight;           // resolución = tamaño en pantalla
+  return c.getContext('2d');                                    // contexto 2D
+}                                                               // fin de lienzo
+function trazar(ctx, xs, series, colores) {                     // dibuja varias series sobre un eje común
+  const W = ctx.canvas.width, H = ctx.canvas.height;            // tamaño (px)
+  ctx.fillStyle = '#0a0b0c'; ctx.fillRect(0, 0, W, H);          // fondo
+  const todos = series.flat().filter(Number.isFinite); if (!todos.length) return;   // sin datos
+  let lo = Math.min(...todos), hi = Math.max(...todos); if (hi - lo < 1e-9) { hi += 1e-3; lo -= 1e-3; }   // rango vertical
+  const x0 = xs[0], x1 = xs[xs.length - 1] || 1;                // rango horizontal
+  ctx.strokeStyle = '#2a2c30'; for (let i = 1; i < 5; i++) { ctx.beginPath(); ctx.moveTo(0, H * i / 5); ctx.lineTo(W, H * i / 5); ctx.stroke(); }   // grilla
+  series.forEach((s, k) => {                                    // cada serie
+    ctx.strokeStyle = colores[k]; ctx.beginPath();              // color
+    s.forEach((v, i) => { const X = (xs[i] - x0) / ((x1 - x0) || 1) * W, Y = H - (v - lo) / (hi - lo) * (H - 10) - 5; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });   // puntos
+    ctx.stroke();                                               // traza
+  });                                                           // fin de series
+  ctx.fillStyle = '#8b8e94'; ctx.fillText(hi.toFixed(4), 4, 12); ctx.fillText(lo.toFixed(4), 4, H - 4); ctx.fillText(`${x0.toFixed(1)}–${x1.toFixed(1)} s`, W - 70, H - 4);   // escalas
+}                                                               // fin de trazar
+function osciloscopio() {                                       // r, p, y del eje elegido y el error |p − y|
+  const c1 = lienzo('osc'), c2 = lienzo('err'); if (!c1) return;   // lienzos
+  const t = SENALES.map(s => s.t);                              // tiempo (s)
+  trazar(c1, t, [SENALES.map(s => s.r[EJE]), SENALES.map(s => s.p[EJE]), SENALES.map(s => s.y[EJE])], ['#ff2438', '#ffe626', '#3ad07a']);   // r rojo, p amarillo, y verde
+  trazar(c2, t, [SENALES.map(s => s.e_seg)], ['#4073ff']);      // error de seguimiento (m)
+  c1.fillStyle = '#e6e8ea'; c1.fillText('r objetivo', 70, 12); c1.fillStyle = '#ffe626'; c1.fillText('p plan', 150, 12); c1.fillStyle = '#3ad07a'; c1.fillText('y medida', 210, 12);   // leyenda
+  c2.fillStyle = '#4073ff'; c2.fillText('|p − y| (m)', 70, 12); // leyenda
+  const f = EST.f5; const md = document.getElementById('modo'), mt = document.getElementById('met');   // textos
+  if (f && md) md.textContent = `${f.modo} — ${f.modos[f.modo]} · t = ${fmt(f.t, 2)} s`;   // modo actual
+  if (f && f.metricas && mt) mt.innerHTML = '<table>' + fila('RMS |p−y|', fmt(f.metricas.rms_seguimiento_m * 1000, 2) + ' mm') + fila('Error final |r−y|', fmt(f.metricas.error_final_m * 1000, 2) + ' mm') + fila('Mp (tramo final)', fmt(f.metricas.Mp_pct, 2) + ' %') + fila('ts (banda 2 mm)', fmt(f.metricas.ts_2mm_s, 2) + ' s') + fila('Saturación', fmt(f.metricas.saturacion_pct, 1) + ' %') + fila('Modos', f.metricas.modos.join(', ')) + '</table>';   // CTRL-01
+}                                                               // fin de osciloscopio
+async function graficar() {                                     // editor de ecuaciones
+  const vars = {}; cv.value.split(',').map(x => x.split('=')).filter(x => x.length === 2).forEach(([k, v]) => vars[k.trim()] = +v);   // constantes
+  const r = await fetch('/api/accion', {method: 'POST', body: JSON.stringify({accion: 'ecuacion', expr: ex.value, variables: vars, desde: +t0.value, hasta: +t1.value})}).then(x => x.json());   // evalúa en el servidor
+  if (r.ok === false) { ecuMsg.textContent = 'Error: ' + r.error; return; }   // error explicado
+  trazar(lienzo('ecu'), r.t, [r.y], ['#ff2438']);               // curva
+  ecuMsg.textContent = `f(${t0.value}) = ${r.y[0].toFixed(4)} · f(${t1.value}) = ${r.y[r.y.length - 1].toFixed(4)}`;   // valores en los extremos
+}                                                               // fin de graficar
+
+// Ciclo de actualización
+
+async function actualizar() {                                   // pide el estado y redibuja lo que cambió
+  EST = await obtener('/api/estado');                           // estado completo de ACG
+  if (SEGUIR) { orb.objetivo.set(EST.maquina[0] + 0.6, EST.maquina[1], 0.6); ubicarCamara(); }   // la cámara acompaña a la máquina (las mallas no se mueven con ella)
+  dibujarMallas(); dibujarMut(); dibujarZonas(); dibujarObjetos(); dibujarAnclas(); dibujarSeleccion();   // capas
+  document.getElementById('reloj').textContent = `t = ${EST.t.toFixed(1)} s · máquina (${EST.maquina[0].toFixed(2)}, ${EST.maquina[1].toFixed(2)}) m · ${EST.yaw}°`;   // barra
+  document.getElementById('rec').textContent = `CPU ${EST.recursos.cpu_pct} % · RAM ${EST.recursos.ram_mb} MB`;   // recursos medidos
+  ventana(false);                                               // refresca la ventana
+}                                                               // fin de actualizar
+async function ciclo() {                                        // bucle rápido: brazo y señales
+  try {                                                         // la red puede fallar
+    await dibujarBrazo();                                       // pose del brazo
+    const ult = SENALES.length ? SENALES[SENALES.length - 1].t : 0;   // última muestra recibida
+    const nuevas = await obtener('/api/senales?desde=' + ult);  // muestras nuevas
+    SENALES = SENALES.concat(nuevas).slice(-3000);              // ventana de 3000 muestras
+    if (TAB === 'SEÑALES') osciloscopio();                      // redibuja el osciloscopio
+  } catch (e) { }                                               // reintenta en la próxima vuelta
+  setTimeout(ciclo, 150);                                       // ~7 veces por segundo
+}                                                               // fin de ciclo
+function tamano() {                                             // ajusta el 3D al tamaño de la ventana
+  const w = vista.clientWidth, h = vista.clientHeight;          // tamaño (px)
+  render.setSize(w, h); camara.aspect = w / h; camara.updateProjectionMatrix();   // aplica
+}                                                               // fin de tamano
+window.addEventListener('resize', tamano);                      // al cambiar el tamaño
+function animar() { render.render(escena3, camara); requestAnimationFrame(animar); }   // dibuja cada cuadro
+tamano(); ubicarCamara(); leyenda(); pestanas();               // preparación
+actualizar(); setInterval(actualizar, 700); ciclo(); animar();  // arranca los ciclos
+</script>
+</body>
+</html>

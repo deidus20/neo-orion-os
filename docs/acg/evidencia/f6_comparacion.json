@@ -1,0 +1,915 @@
+{
+ "fecha": "2026-12-03 23:36",
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "cpu": "x86_64",
+ "ram_max_proceso_mb": 234.1,
+ "parametros": {
+  "politica_m1": 22022,
+  "residual_m2": 20754
+ },
+ "memoria_redes_kb": 334.2,
+ "energia_cpu": "no medible aquí (sin RAPL en la nube); medir en la Steam Deck/PC con: sudo cat /sys/class/powercap/intel-rapl:0/energy_uj antes y después",
+ "nota": "Simulación MuJoCo en la nube. La energía de motores es trabajo simulado (∫|τ·q̇|dt) y ∫τ²dt (proporcional a pérdidas I²R).",
+ "tabla": {
+  "nominal": {
+   "M0 matemático": {
+    "rms_mm": 0.44,
+    "final_mm": 0.11,
+    "recuperacion_s": null,
+    "modos": [
+     "M0"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 92.0,
+    "lat_p50_us": 53.4,
+    "lat_p95_us": 83.4,
+    "lat_p99_us": 99.8,
+    "red_pct": 0.0,
+    "energia_mec_J": 20.256,
+    "energia_cu": 1193.0,
+    "alfa_max": 0.0,
+    "beta_max": 0.0,
+    "eventos": []
+   },
+   "M1 neuronal": {
+    "rms_mm": 1.5,
+    "final_mm": 1.15,
+    "recuperacion_s": null,
+    "modos": [
+     "M1"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 146.6,
+    "lat_p50_us": 75.3,
+    "lat_p95_us": 126.5,
+    "lat_p99_us": 173.2,
+    "red_pct": 100.0,
+    "energia_mec_J": 20.196,
+    "energia_cu": 1188.4,
+    "alfa_max": 0.0,
+    "beta_max": 1.0,
+    "eventos": [
+     [
+      0.0,
+      "M0 → M1: pedido manual"
+     ]
+    ]
+   },
+   "M2 híbrido (red siempre)": {
+    "rms_mm": 3.41,
+    "final_mm": 0.13,
+    "recuperacion_s": null,
+    "modos": [
+     "M2"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 164.3,
+    "lat_p50_us": 107.0,
+    "lat_p95_us": 170.0,
+    "lat_p99_us": 260.3,
+    "red_pct": 100.0,
+    "energia_mec_J": 20.34,
+    "energia_cu": 1193.2,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "M0 → M2: pedido manual"
+     ]
+    ]
+   },
+   "M2 híbrido + Scheduler": {
+    "rms_mm": 0.44,
+    "final_mm": 0.11,
+    "recuperacion_s": null,
+    "modos": [
+     "M2"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 93.7,
+    "lat_p50_us": 54.7,
+    "lat_p95_us": 83.4,
+    "lat_p99_us": 114.2,
+    "red_pct": 0.0,
+    "energia_mec_J": 20.256,
+    "energia_cu": 1193.0,
+    "alfa_max": 0.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "M0 → M2: pedido manual"
+     ]
+    ]
+   }
+  },
+  "carga 1 kg": {
+   "M0 matemático": {
+    "rms_mm": 6.36,
+    "final_mm": 0.2,
+    "recuperacion_s": null,
+    "modos": [
+     "M0"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 104.6,
+    "lat_p50_us": 55.7,
+    "lat_p95_us": 91.2,
+    "lat_p99_us": 117.9,
+    "red_pct": 0.0,
+    "energia_mec_J": 28.669,
+    "energia_cu": 3490.6,
+    "alfa_max": 0.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "carga 1.0 kg en la herramienta"
+     ]
+    ]
+   },
+   "M1 neuronal": {
+    "rms_mm": 2.49,
+    "final_mm": 0.87,
+    "recuperacion_s": null,
+    "modos": [
+     "M1"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 118.6,
+    "lat_p50_us": 74.4,
+    "lat_p95_us": 111.2,
+    "lat_p99_us": 131.6,
+    "red_pct": 100.0,
+    "energia_mec_J": 28.782,
+    "energia_cu": 3492.2,
+    "alfa_max": 0.0,
+    "beta_max": 1.0,
+    "eventos": [
+     [
+      0.0,
+      "carga 1.0 kg en la herramienta"
+     ],
+     [
+      0.0,
+      "M0 → M1: pedido manual"
+     ]
+    ]
+   },
+   "M2 híbrido (red siempre)": {
+    "rms_mm": 3.06,
+    "final_mm": 0.08,
+    "recuperacion_s": null,
+    "modos": [
+     "M2"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 171.7,
+    "lat_p50_us": 106.7,
+    "lat_p95_us": 222.1,
+    "lat_p99_us": 303.2,
+    "red_pct": 100.0,
+    "energia_mec_J": 28.643,
+    "energia_cu": 3493.7,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "carga 1.0 kg en la herramienta"
+     ],
+     [
+      0.0,
+      "M0 → M2: pedido manual"
+     ]
+    ]
+   },
+   "M2 híbrido + Scheduler": {
+    "rms_mm": 3.11,
+    "final_mm": 0.08,
+    "recuperacion_s": null,
+    "modos": [
+     "M2"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 155.1,
+    "lat_p50_us": 106.6,
+    "lat_p95_us": 150.7,
+    "lat_p99_us": 172.8,
+    "red_pct": 99.7,
+    "energia_mec_J": 28.646,
+    "energia_cu": 3494.1,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "carga 1.0 kg en la herramienta"
+     ],
+     [
+      0.0,
+      "M0 → M2: pedido manual"
+     ]
+    ]
+   }
+  },
+  "carga 2 kg": {
+   "M0 matemático": {
+    "rms_mm": 13.06,
+    "final_mm": 448.35,
+    "recuperacion_s": null,
+    "modos": [
+     "M0",
+     "M3",
+     "M4"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 96.9,
+    "lat_p50_us": 55.8,
+    "lat_p95_us": 88.8,
+    "lat_p99_us": 142.6,
+    "red_pct": 0.0,
+    "energia_mec_J": 2.047,
+    "energia_cu": 2257.5,
+    "alfa_max": 0.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "carga 2.0 kg en la herramienta"
+     ],
+     [
+      0.1,
+      "M0 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      2.102,
+      "M3 → M4: recuperación fallida: 0.010 m después de 2 s"
+     ]
+    ]
+   },
+   "M1 neuronal": {
+    "rms_mm": 12.92,
+    "final_mm": 448.17,
+    "recuperacion_s": null,
+    "modos": [
+     "M1",
+     "M3",
+     "M4"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 92.6,
+    "lat_p50_us": 55.4,
+    "lat_p95_us": 83.0,
+    "lat_p99_us": 100.2,
+    "red_pct": 1.7,
+    "energia_mec_J": 1.969,
+    "energia_cu": 2273.9,
+    "alfa_max": 0.0,
+    "beta_max": 0.472,
+    "eventos": [
+     [
+      0.0,
+      "carga 2.0 kg en la herramienta"
+     ],
+     [
+      0.0,
+      "M0 → M1: pedido manual"
+     ],
+     [
+      0.118,
+      "M1 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      2.12,
+      "M3 → M4: recuperación fallida: 0.010 m después de 2 s"
+     ]
+    ]
+   },
+   "M2 híbrido (red siempre)": {
+    "rms_mm": 5.93,
+    "final_mm": 0.21,
+    "recuperacion_s": null,
+    "modos": [
+     "M2",
+     "M3"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 180.9,
+    "lat_p50_us": 109.6,
+    "lat_p95_us": 223.7,
+    "lat_p99_us": 305.6,
+    "red_pct": 100.0,
+    "energia_mec_J": 37.647,
+    "energia_cu": 7107.7,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "carga 2.0 kg en la herramienta"
+     ],
+     [
+      0.0,
+      "M0 → M2: pedido manual"
+     ],
+     [
+      0.116,
+      "M2 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      1.234,
+      "M3 → M2: error 0.0050 m < 0,005 m"
+     ]
+    ]
+   },
+   "M2 híbrido + Scheduler": {
+    "rms_mm": 6.06,
+    "final_mm": 0.21,
+    "recuperacion_s": null,
+    "modos": [
+     "M2",
+     "M3"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 162.0,
+    "lat_p50_us": 107.9,
+    "lat_p95_us": 162.5,
+    "lat_p99_us": 225.2,
+    "red_pct": 99.7,
+    "energia_mec_J": 37.747,
+    "energia_cu": 7108.4,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "carga 2.0 kg en la herramienta"
+     ],
+     [
+      0.0,
+      "M0 → M2: pedido manual"
+     ],
+     [
+      0.11,
+      "M2 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      1.21,
+      "M3 → M2: error 0.0050 m < 0,005 m"
+     ]
+    ]
+   }
+  },
+  "amortiguación ×2": {
+   "M0 matemático": {
+    "rms_mm": 0.79,
+    "final_mm": 0.07,
+    "recuperacion_s": null,
+    "modos": [
+     "M0"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 106.9,
+    "lat_p50_us": 54.0,
+    "lat_p95_us": 81.7,
+    "lat_p99_us": 94.0,
+    "red_pct": 0.0,
+    "energia_mec_J": 30.06,
+    "energia_cu": 1233.8,
+    "alfa_max": 0.0,
+    "beta_max": 0.0,
+    "eventos": []
+   },
+   "M1 neuronal": {
+    "rms_mm": 1.84,
+    "final_mm": 0.88,
+    "recuperacion_s": null,
+    "modos": [
+     "M1"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 139.7,
+    "lat_p50_us": 76.6,
+    "lat_p95_us": 154.4,
+    "lat_p99_us": 288.0,
+    "red_pct": 100.0,
+    "energia_mec_J": 29.656,
+    "energia_cu": 1227.2,
+    "alfa_max": 0.0,
+    "beta_max": 1.0,
+    "eventos": [
+     [
+      0.0,
+      "M0 → M1: pedido manual"
+     ]
+    ]
+   },
+   "M2 híbrido (red siempre)": {
+    "rms_mm": 2.26,
+    "final_mm": 0.29,
+    "recuperacion_s": null,
+    "modos": [
+     "M2"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 160.3,
+    "lat_p50_us": 106.1,
+    "lat_p95_us": 157.9,
+    "lat_p99_us": 365.1,
+    "red_pct": 100.0,
+    "energia_mec_J": 29.568,
+    "energia_cu": 1232.2,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "M0 → M2: pedido manual"
+     ],
+     [
+      0.906,
+      "red fuera de lo entrenado (z = 4.2 σ > 3): autoridad → 0, manda la matemática"
+     ]
+    ]
+   },
+   "M2 híbrido + Scheduler": {
+    "rms_mm": 0.91,
+    "final_mm": 0.07,
+    "recuperacion_s": null,
+    "modos": [
+     "M2"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 110.9,
+    "lat_p50_us": 56.8,
+    "lat_p95_us": 130.1,
+    "lat_p99_us": 163.6,
+    "red_pct": 25.4,
+    "energia_mec_J": 30.096,
+    "energia_cu": 1233.9,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "M0 → M2: pedido manual"
+     ],
+     [
+      1.01,
+      "red fuera de lo entrenado (z = 5.9 σ > 3): autoridad → 0, manda la matemática"
+     ]
+    ]
+   }
+  },
+  "empujón lateral 25 N": {
+   "M0 matemático": {
+    "rms_mm": 7.88,
+    "final_mm": 2.96,
+    "recuperacion_s": 1.41,
+    "modos": [
+     "M0",
+     "M3"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 93.4,
+    "lat_p50_us": 54.2,
+    "lat_p95_us": 83.0,
+    "lat_p99_us": 111.4,
+    "red_pct": 0.0,
+    "energia_mec_J": 21.354,
+    "energia_cu": 1337.3,
+    "alfa_max": 0.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      5.0,
+      "perturbación [0, 25, 0] N por 0.3 s"
+     ],
+     [
+      5.06,
+      "M0 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      5.43,
+      "M3 → M0: error 0.0049 m < 0,005 m"
+     ]
+    ]
+   },
+   "M1 neuronal": {
+    "rms_mm": 8.01,
+    "final_mm": 3.3,
+    "recuperacion_s": 1.48,
+    "modos": [
+     "M1",
+     "M3"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 117.4,
+    "lat_p50_us": 74.4,
+    "lat_p95_us": 111.0,
+    "lat_p99_us": 135.0,
+    "red_pct": 94.6,
+    "energia_mec_J": 21.407,
+    "energia_cu": 1331.0,
+    "alfa_max": 0.0,
+    "beta_max": 1.0,
+    "eventos": [
+     [
+      0.0,
+      "M0 → M1: pedido manual"
+     ],
+     [
+      5.0,
+      "perturbación [0, 25, 0] N por 0.3 s"
+     ],
+     [
+      5.066,
+      "M1 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      5.442,
+      "M3 → M1: error 0.0050 m < 0,005 m"
+     ]
+    ]
+   },
+   "M2 híbrido (red siempre)": {
+    "rms_mm": 8.81,
+    "final_mm": 3.39,
+    "recuperacion_s": 1.458,
+    "modos": [
+     "M2",
+     "M3"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 156.9,
+    "lat_p50_us": 106.7,
+    "lat_p95_us": 149.8,
+    "lat_p99_us": 184.9,
+    "red_pct": 100.0,
+    "energia_mec_J": 21.586,
+    "energia_cu": 1338.9,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      5.0,
+      "perturbación [0, 25, 0] N por 0.3 s"
+     ],
+     [
+      5.058,
+      "M2 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      5.214,
+      "red fuera de lo entrenado (z = 11.3 σ > 3): autoridad → 0, manda la matemática"
+     ],
+     [
+      5.43,
+      "M3 → M2: error 0.0049 m < 0,005 m"
+     ]
+    ]
+   },
+   "M2 híbrido + Scheduler": {
+    "rms_mm": 7.99,
+    "final_mm": 3.02,
+    "recuperacion_s": 1.434,
+    "modos": [
+     "M2",
+     "M3"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 98.3,
+    "lat_p50_us": 55.2,
+    "lat_p95_us": 106.9,
+    "lat_p99_us": 145.6,
+    "red_pct": 8.1,
+    "energia_mec_J": 21.456,
+    "energia_cu": 1337.7,
+    "alfa_max": 0.96,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      5.0,
+      "perturbación [0, 25, 0] N por 0.3 s"
+     ],
+     [
+      5.06,
+      "M2 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      5.214,
+      "red fuera de lo entrenado (z = 11.3 σ > 3): autoridad → 0, manda la matemática"
+     ],
+     [
+      5.43,
+      "M3 → M2: error 0.0050 m < 0,005 m"
+     ]
+    ]
+   }
+  },
+  "carga 1,5 kg + amort. ×1,5 + empujón": {
+   "M0 matemático": {
+    "rms_mm": 9.79,
+    "final_mm": 451.02,
+    "recuperacion_s": 0.0,
+    "modos": [
+     "M0",
+     "M3",
+     "M4"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 94.0,
+    "lat_p50_us": 55.7,
+    "lat_p95_us": 83.3,
+    "lat_p99_us": 99.6,
+    "red_pct": 0.0,
+    "energia_mec_J": 1.31,
+    "energia_cu": 1668.5,
+    "alfa_max": 0.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "carga 1.5 kg en la herramienta"
+     ],
+     [
+      0.126,
+      "M0 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      2.128,
+      "M3 → M4: recuperación fallida: 0.007 m después de 2 s"
+     ],
+     [
+      5.0,
+      "perturbación [0, -20, 0] N por 0.3 s"
+     ]
+    ]
+   },
+   "M1 neuronal": {
+    "rms_mm": 9.64,
+    "final_mm": 6.31,
+    "recuperacion_s": null,
+    "modos": [
+     "M1",
+     "M3"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 112.0,
+    "lat_p50_us": 74.0,
+    "lat_p95_us": 106.9,
+    "lat_p99_us": 130.6,
+    "red_pct": 73.0,
+    "energia_mec_J": 38.904,
+    "energia_cu": 5173.9,
+    "alfa_max": 0.0,
+    "beta_max": 1.0,
+    "eventos": [
+     [
+      0.0,
+      "carga 1.5 kg en la herramienta"
+     ],
+     [
+      0.0,
+      "M0 → M1: pedido manual"
+     ],
+     [
+      5.0,
+      "perturbación [0, -20, 0] N por 0.3 s"
+     ],
+     [
+      5.11,
+      "M1 → M3: error 0.020 m > 0,02 m"
+     ]
+    ]
+   },
+   "M2 híbrido (red siempre)": {
+    "rms_mm": 8.32,
+    "final_mm": 2.46,
+    "recuperacion_s": 1.158,
+    "modos": [
+     "M2",
+     "M3"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 155.4,
+    "lat_p50_us": 105.7,
+    "lat_p95_us": 149.3,
+    "lat_p99_us": 202.7,
+    "red_pct": 100.0,
+    "energia_mec_J": 38.67,
+    "energia_cu": 5187.4,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      1.438,
+      "red fuera de lo entrenado (z = 3.1 σ > 3): autoridad → 0, manda la matemática"
+     ],
+     [
+      5.0,
+      "perturbación [0, -20, 0] N por 0.3 s"
+     ],
+     [
+      5.1,
+      "M2 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      6.158,
+      "M3 → M2: error 0.0050 m < 0,005 m"
+     ]
+    ]
+   },
+   "M2 híbrido + Scheduler": {
+    "rms_mm": 8.36,
+    "final_mm": 2.46,
+    "recuperacion_s": 1.158,
+    "modos": [
+     "M2",
+     "M3"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 198.9,
+    "lat_p50_us": 109.2,
+    "lat_p95_us": 215.4,
+    "lat_p99_us": 263.1,
+    "red_pct": 99.7,
+    "energia_mec_J": 38.695,
+    "energia_cu": 5188.2,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      1.438,
+      "red fuera de lo entrenado (z = 3.1 σ > 3): autoridad → 0, manda la matemática"
+     ],
+     [
+      5.0,
+      "perturbación [0, -20, 0] N por 0.3 s"
+     ],
+     [
+      5.1,
+      "M2 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      6.158,
+      "M3 → M2: error 0.0050 m < 0,005 m"
+     ]
+    ]
+   }
+  },
+  "FUERA de lo entrenado: carga 3 kg": {
+   "M0 matemático": {
+    "rms_mm": 19.69,
+    "final_mm": 442.89,
+    "recuperacion_s": null,
+    "modos": [
+     "M0",
+     "M3",
+     "M4"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 97.1,
+    "lat_p50_us": 56.4,
+    "lat_p95_us": 88.0,
+    "lat_p99_us": 116.1,
+    "red_pct": 0.0,
+    "energia_mec_J": 4.176,
+    "energia_cu": 3749.0,
+    "alfa_max": 0.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.0,
+      "carga 3.0 kg en la herramienta"
+     ],
+     [
+      0.084,
+      "M0 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      2.086,
+      "M3 → M4: recuperación fallida: 0.015 m después de 2 s"
+     ]
+    ]
+   },
+   "M1 neuronal": {
+    "rms_mm": 19.6,
+    "final_mm": 442.78,
+    "recuperacion_s": null,
+    "modos": [
+     "M1",
+     "M3",
+     "M4"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 94.3,
+    "lat_p50_us": 55.8,
+    "lat_p95_us": 85.3,
+    "lat_p99_us": 104.7,
+    "red_pct": 1.3,
+    "energia_mec_J": 4.094,
+    "energia_cu": 3752.6,
+    "alfa_max": 0.0,
+    "beta_max": 0.36,
+    "eventos": [
+     [
+      0.0,
+      "carga 3.0 kg en la herramienta"
+     ],
+     [
+      0.0,
+      "M0 → M1: pedido manual"
+     ],
+     [
+      0.09,
+      "M1 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      2.092,
+      "M3 → M4: recuperación fallida: 0.015 m después de 2 s"
+     ]
+    ]
+   },
+   "M2 híbrido (red siempre)": {
+    "rms_mm": 14.64,
+    "final_mm": 39.5,
+    "recuperacion_s": null,
+    "modos": [
+     "M2",
+     "M3",
+     "M4"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 172.0,
+    "lat_p50_us": 110.1,
+    "lat_p95_us": 208.4,
+    "lat_p99_us": 297.4,
+    "red_pct": 81.3,
+    "energia_mec_J": 38.092,
+    "energia_cu": 9616.0,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.29,
+      "red fuera de lo entrenado (z = 3.8 σ > 3): autoridad → 0, manda la matemática"
+     ],
+     [
+      1.594,
+      "M3 → M2: error 0.0050 m < 0,005 m"
+     ],
+     [
+      3.686,
+      "M2 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      5.688,
+      "M3 → M4: recuperación fallida: 0.007 m después de 2 s"
+     ]
+    ]
+   },
+   "M2 híbrido + Scheduler": {
+    "rms_mm": 14.74,
+    "final_mm": 39.6,
+    "recuperacion_s": null,
+    "modos": [
+     "M2",
+     "M3",
+     "M4"
+    ],
+    "saturacion_pct": 0.0,
+    "cpu_us_por_paso": 148.6,
+    "lat_p50_us": 106.4,
+    "lat_p95_us": 155.5,
+    "lat_p99_us": 226.2,
+    "red_pct": 81.1,
+    "energia_mec_J": 38.285,
+    "energia_cu": 9618.4,
+    "alfa_max": 1.0,
+    "beta_max": 0.0,
+    "eventos": [
+     [
+      0.29,
+      "red fuera de lo entrenado (z = 3.9 σ > 3): autoridad → 0, manda la matemática"
+     ],
+     [
+      1.586,
+      "M3 → M2: error 0.0050 m < 0,005 m"
+     ],
+     [
+      3.688,
+      "M2 → M3: error 0.020 m > 0,02 m"
+     ],
+     [
+      5.69,
+      "M3 → M4: recuperación fallida: 0.007 m después de 2 s"
+     ]
+    ]
+   }
+  }
+ }
+}

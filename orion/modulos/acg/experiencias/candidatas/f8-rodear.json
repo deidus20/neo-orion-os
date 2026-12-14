@@ -1,0 +1,179 @@
+{
+ "id": "f8-rodear",
+ "fecha": "2026-12-03 23:53",
+ "tarea": {
+  "tipo": "rodear",
+  "figura": "taza",
+  "escala_m": 0.06,
+  "altura_m": 0.16,
+  "arco_grados": 120
+ },
+ "novedad": 1.0,
+ "basada_en": [],
+ "candidatos": [
+  {
+   "parametros": {
+    "inclinacion_grados": 0.0,
+    "horario": false,
+    "inicio_grados": 180.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.001
+   },
+   "viable": false,
+   "motivos": [
+    "choque cinemático"
+   ],
+   "metricas": {
+    "puntos": 48,
+    "ik_max_mm": 0.038,
+    "etapa": "cinemática",
+    "trazo_rms_mm": null,
+    "contacto_pct": 0.0,
+    "fuerza_max_N": 0.0,
+    "fuerza_media_N": 0.0,
+    "torque_max_Nm": null,
+    "energia_J": 0.0,
+    "tiempo_s": 0.0,
+    "modos": []
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 45.0,
+    "horario": true,
+    "inicio_grados": 180.0,
+    "duracion_s": 3.0,
+    "presion_m": 0.0
+   },
+   "viable": true,
+   "motivos": [],
+   "metricas": {
+    "puntos": 48,
+    "ik_max_mm": 0.098,
+    "trazo_rms_mm": 0.12,
+    "contacto_pct": 0.0,
+    "fuerza_max_N": 0.0,
+    "fuerza_media_N": 0.0,
+    "torque_max_Nm": 13.3,
+    "energia_J": 18.59,
+    "tiempo_s": 5.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 0.0,
+    "horario": false,
+    "inicio_grados": 0.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.002
+   },
+   "viable": false,
+   "motivos": [
+    "choque cinemático",
+    "IK no alcanza (216.3 mm)",
+    "demasiado rápido para los motores"
+   ],
+   "metricas": {
+    "puntos": 48,
+    "ik_max_mm": 216.296,
+    "etapa": "cinemática",
+    "trazo_rms_mm": null,
+    "contacto_pct": 0.0,
+    "fuerza_max_N": 0.0,
+    "fuerza_media_N": 0.0,
+    "torque_max_Nm": null,
+    "energia_J": 0.0,
+    "tiempo_s": 0.0,
+    "modos": []
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 30.0,
+    "horario": false,
+    "inicio_grados": 180.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.001
+   },
+   "viable": true,
+   "motivos": [],
+   "metricas": {
+    "puntos": 48,
+    "ik_max_mm": 0.1,
+    "trazo_rms_mm": 0.12,
+    "contacto_pct": 0.0,
+    "fuerza_max_N": 0.0,
+    "fuerza_media_N": 0.0,
+    "torque_max_Nm": 13.2,
+    "energia_J": 28.93,
+    "tiempo_s": 6.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 30.0,
+    "horario": false,
+    "inicio_grados": 270.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.0
+   },
+   "viable": true,
+   "motivos": [],
+   "metricas": {
+    "puntos": 48,
+    "ik_max_mm": 0.097,
+    "trazo_rms_mm": 0.14,
+    "contacto_pct": 0.0,
+    "fuerza_max_N": 0.0,
+    "fuerza_media_N": 0.0,
+    "torque_max_Nm": 16.9,
+    "energia_J": 48.81,
+    "tiempo_s": 6.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 15.0,
+    "horario": true,
+    "inicio_grados": 270.0,
+    "duracion_s": 6.0,
+    "presion_m": 0.002
+   },
+   "viable": false,
+   "motivos": [
+    "choque cinemático",
+    "IK no alcanza (9.1 mm)"
+   ],
+   "metricas": {
+    "puntos": 48,
+    "ik_max_mm": 9.102,
+    "etapa": "cinemática",
+    "trazo_rms_mm": null,
+    "contacto_pct": 0.0,
+    "fuerza_max_N": 0.0,
+    "fuerza_media_N": 0.0,
+    "torque_max_Nm": null,
+    "energia_J": 0.0,
+    "tiempo_s": 0.0,
+    "modos": []
+   }
+  }
+ ],
+ "elegido": 1,
+ "estado": "simulada-viable",
+ "procedencia": "imaginada → simulada (nunca probada en hardware)",
+ "maquina": [
+  1.6,
+  2.4
+ ],
+ "cpu_s": 1.42
+}

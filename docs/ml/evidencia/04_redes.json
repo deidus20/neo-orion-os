@@ -1,0 +1,47 @@
+{
+ "fecha": "2026-12-08 14:34",
+ "imagenes": 2400,
+ "tamano": "16×16",
+ "logistica": {
+  "parametros": 1028,
+  "exactitud_prueba": 0.69
+ },
+ "mlp_64_64": {
+  "parametros": 20868,
+  "exactitud_prueba": 0.889,
+  "segundos": 3.95
+ },
+ "cnn_8_16": {
+  "parametros": 2276,
+  "exactitud_prueba": 0.972,
+  "segundos": 5.08
+ },
+ "gradiente_capa1_sobre_ultima": {
+  "sigmoide": 3.8394584213529175e-07,
+  "relu": 0.008318899163730563
+ },
+ "gradiente_por_capa": {
+  "sigmoide": [
+   1e-06,
+   4e-06,
+   2.4e-05,
+   0.00015,
+   0.001294,
+   0.009059,
+   0.060563,
+   0.411794,
+   2.604534
+  ],
+  "relu": [
+   0.003799,
+   0.001605,
+   0.003019,
+   0.00582,
+   0.011967,
+   0.033828,
+   0.078296,
+   0.193865,
+   0.456671
+  ]
+ }
+}

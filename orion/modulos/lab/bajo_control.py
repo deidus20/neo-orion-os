@@ -106,7 +106,7 @@ class PID:                                                     # el mismo PID de
         return u_sat                                           # potencia que se aplica
 
 
-def simular_digital(Ga, Gp, H, g, salto=10.0, t_fin=150.0, dt=0.01, Ts=None, u_min=-math.inf, u_max=math.inf,
+def simular_digital(Ga, Gp, H, g, salto=10.0, t_fin=150.0, dt=0.01, Ts=None, u_min=-math.inf, u_max=math.inf,   # bloques, ganancias, salto, tiempos y límites
                     antiwindup=True, ruido=0.0, usar_d=True, semilla=1):          # como simulacion.py de la Biblia
     bloques = [_Bloque(Ga, dt), _Bloque(Gp, dt), _Bloque(H, dt)]   # actuador, planta y sensor, cada uno por su lado
     pid = PID(g["Kp"], g["Ki"], g["Kd"] if usar_d else 0.0, u_min, u_max, antiwindup)   # el controlador
@@ -188,4 +188,4 @@ def sintonia_libre(Ga, Gp, H, mp_max=10.0, t_fin=150.0):     # busca un PID tran
     r = minimize(costo, x0, method="Nelder-Mead", options={"maxiter": 600, "xatol": 1e-4, "fatol": 1e-4})   # busca
     kp, ki, kd = (float(v) for v in r.x)                       # ganancias encontradas
     return {"Kp": round(kp, 3), "Ki": round(ki, 3), "Kd": round(kd, 3),          # resultado
-            "nota": "Sintonía libre (ITAE con Mp ≤ %.0f %%). Parecida a pidtune, no idéntica: si tienes MATLAB, usa pidtune." % mp_max}
+            "nota": "Sintonía libre (ITAE con Mp ≤ %.0f %%). Parecida a pidtune, no idéntica: si tienes MATLAB, usa pidtune." % mp_max}   # aviso honesto: no es pidtune

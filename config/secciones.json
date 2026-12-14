@@ -230,6 +230,26 @@
           "nombre": "ACG",
           "items": [
             {
+              "id": "acg-studio",
+              "nombre": "ACG Studio",
+              "que_hace": "Escena 3D con mallas por distancia, MUT, burbuja del SWE, brazo en MuJoCo, osciloscopio r-p-y, PID y supervisor. Solo simulación.",
+              "abrir": {
+                "panel": "acg"
+              },
+              "detectar": "siempre",
+              "icono": "robot"
+            },
+            {
+              "id": "acg-fases",
+              "nombre": "Seguimiento ACG",
+              "que_hace": "Fases F0–F13 de la Biblia ACG con su estado y la evidencia que falta.",
+              "abrir": {
+                "panel": "acg"
+              },
+              "detectar": "siempre",
+              "icono": "cuaderno"
+            },
+            {
               "id": "acg-proyecto",
               "nombre": "Proyecto ACG en PyCharm",
               "que_hace": "Copia el laboratorio de la Biblia ACG (etapas 1–7, SWE, MUT, contratos, pruebas) a ~/Orion/acg y lo abre en PyCharm.",
@@ -814,6 +834,16 @@
               "que_hace": "Cuaderno de IA de Google.",
               "abrir": {
                 "app": "gemini-notebook"
+              },
+              "detectar": "siempre",
+              "icono": "cuaderno"
+            },
+            {
+              "id": "dossier",
+              "nombre": "Dossier y coincidencias",
+              "que_hace": "Tu colección de videos y referencias con foto, resumen, programas que se abren, paso a paso y repos. Cuéntale una idea y te muestra lo que ya tienes guardado sobre eso.",
+              "abrir": {
+                "panel": "dossier"
               },
               "detectar": "siempre",
               "icono": "cuaderno"

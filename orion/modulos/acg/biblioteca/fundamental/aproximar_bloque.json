@@ -1,0 +1,23 @@
+{
+ "id": "aproximar_bloque",
+ "version": 1,
+ "tipo": "aproximacion",
+ "descripcion": "Acercar la punta a un bloque (ρ, α) de una superficie por su normal (F4) y sostenerlo con control híbrido (F5/F6).",
+ "parametros": {
+  "objeto": "taza",
+  "rho": [
+   0,
+   1
+  ],
+  "alfa_grados": [
+   0,
+   360
+  ]
+ },
+ "validada_por": [
+  "pruebas/test_f4.py",
+  "pruebas/test_f5.py",
+  "pruebas/test_f6.py"
+ ],
+ "procedencia": "validada en simulación"
+}

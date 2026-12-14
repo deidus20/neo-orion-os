@@ -1,0 +1,17 @@
+{
+ "id": "tocar_punto",
+ "version": 1,
+ "tipo": "tocar",
+ "figura": "punto",
+ "descripcion": "Tocar un punto de una superficie con la punta, entrando por la normal.",
+ "parametros": {
+  "superficie": [
+   "taza_lado",
+   "mesa_top"
+  ]
+ },
+ "validada_por": [
+  "pruebas/test_f4.py"
+ ],
+ "procedencia": "validada en simulación"
+}

@@ -1,0 +1,49 @@
+{
+ "fecha": "2026-12-08 14:31",
+ "exacta": {
+  "w": [
+   0.8041,
+   0.0557
+  ],
+  "b": 1.1617,
+  "ecm_kW2": 0.02447
+ },
+ "gd_lr_0.01": {
+  "ecm_final": 1.3986523319340314,
+  "epoca_1pct": null,
+  "diverge": false
+ },
+ "gd_lr_0.1": {
+  "ecm_final": 0.024474624044477537,
+  "epoca_1pct": 25,
+  "diverge": false
+ },
+ "gd_lr_0.5": {
+  "ecm_final": 0.024474624008125518,
+  "epoca_1pct": 2,
+  "diverge": false
+ },
+ "gd_lr_1.05": {
+  "ecm_final": 6163827.269428284,
+  "epoca_1pct": null,
+  "diverge": true
+ },
+ "lote_completo": {
+  "ecm_final": 0.05232,
+  "pasos": 30
+ },
+ "lote_16": {
+  "ecm_final": 0.02459,
+  "pasos": 750
+ },
+ "a_mano": {
+  "funcion": "L(w) = (w − 3)²",
+  "eta": 0.1,
+  "w": [
+   0.6,
+   1.08,
+   1.464,
+   1.7712
+  ]
+ }
+}

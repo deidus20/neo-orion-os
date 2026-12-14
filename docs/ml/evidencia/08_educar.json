@@ -1,0 +1,124 @@
+{
+ "fecha": "2026-12-08 14:36",
+ "maestros_disponibles_aqui": [
+  "claude",
+  "reglas"
+ ],
+ "nota": "En la nube de Claude no hay Ollama ni sesiones de las IAs de Davis: aquí solo corre el maestro «reglas», que NO es una IA.",
+ "leccion": {
+  "id": "L-control-001",
+  "titulo": "Descenso de gradiente",
+  "estado_inicial": "sin_validar",
+  "procedencia": "reglas",
+  "estado_tras_revision": "sin_validar",
+  "estado_final": "validada"
+ },
+ "ejemplos": {
+  "agregados": 10,
+  "descartados": 0
+ },
+ "destilado": {
+  "modelo": "ingenieria-tipo_de_orden",
+  "aviso": "sin ejemplos validados por una persona: el puntaje solo mide cuánto imita al maestro",
+  "exactitud_imitando_al_maestro": 1.0,
+  "prueba": [
+   {
+    "texto": "no parte el compresor del chiller",
+    "etiqueta": "correctiva",
+    "probabilidad": 0.984
+   },
+   {
+    "texto": "revisión mensual de luminarias de emergencia",
+    "etiqueta": "preventiva",
+    "probabilidad": 0.732
+   }
+  ]
+ },
+ "especialista": {
+  "modelfile": "/tmp/orion-ml-demo-6jnx_bkv/especialistas/control/Modelfile",
+  "lecciones": 1,
+  "comando": "ollama create orion-control -f /tmp/orion-ml-demo-6jnx_bkv/especialistas/control/Modelfile"
+ },
+ "lora": {
+  "archivo": "/tmp/orion-ml-demo-6jnx_bkv/lora/control.jsonl",
+  "conversaciones": 1
+ },
+ "consulta": {
+  "respuesta": "Según las lecciones entregadas: El gradiente dice hacia dónde sube la pérdida; se mueve cada parámetro un poco en sentido contrario y se repite. Primero se entrena prediciendo el siguiente token en muchísimo texto. Después se ajusta con ejemplos de conversación. Con RLHF, personas eligen la mejor de dos respuestas, un modelo de recompensa aprende ese gusto y el LLM se entrena para maximizarlo. Los modelos de razonamiento escriben pasos largos y se premian si la respuesta final es correcta. IA es todo lo que parece inteligente (incluye reglas escritas). ML es la parte que aprende de datos. Deep Learning es la parte de ML que usa redes neuronales grandes y necesita muchos datos.",
+  "lecciones_usadas": [
+   "L08",
+   "L23",
+   "L02"
+  ],
+  "confianza": "baja",
+  "avisos": [
+   "La red nunca reemplaza la protección: el supervisor manda."
+  ],
+  "maestro": "reglas"
+ },
+ "memoria_modelos": [
+  {
+   "modelo": "gemma3:270m",
+   "parametros_miles_millones": 0.27,
+   "GB_16bit": 0.5,
+   "GB_4bit": 0.1,
+   "GB_catalogo": 0.5
+  },
+  {
+   "modelo": "llama3.2:1b",
+   "parametros_miles_millones": 1.2,
+   "GB_16bit": 2.4,
+   "GB_4bit": 0.6,
+   "GB_catalogo": 1.3
+  },
+  {
+   "modelo": "phi4-mini",
+   "parametros_miles_millones": 3.8,
+   "GB_16bit": 7.6,
+   "GB_4bit": 1.9,
+   "GB_catalogo": 2.5
+  },
+  {
+   "modelo": "dolphin-mistral",
+   "parametros_miles_millones": 7,
+   "GB_16bit": 14,
+   "GB_4bit": 3.5,
+   "GB_catalogo": 4.5
+  },
+  {
+   "modelo": "huihui_ai/dolphin3-abliterated:8b",
+   "parametros_miles_millones": 8,
+   "GB_16bit": 16,
+   "GB_4bit": 4.0,
+   "GB_catalogo": 5.0
+  },
+  {
+   "modelo": "deepseek-r1:14b",
+   "parametros_miles_millones": 14,
+   "GB_16bit": 28,
+   "GB_4bit": 7.0,
+   "GB_catalogo": 9.5
+  },
+  {
+   "modelo": "gpt-oss:20b",
+   "parametros_miles_millones": 21,
+   "GB_16bit": 42,
+   "GB_4bit": 10.5,
+   "GB_catalogo": 14
+  },
+  {
+   "modelo": "qwen3.8:27b",
+   "parametros_miles_millones": 27,
+   "GB_16bit": 54,
+   "GB_4bit": 13.5,
+   "GB_catalogo": 18
+  },
+  {
+   "modelo": "dolphin-mixtral:8x7b",
+   "parametros_miles_millones": 47,
+   "GB_16bit": 94,
+   "GB_4bit": 23.5,
+   "GB_catalogo": 26
+  }
+ ]
+}

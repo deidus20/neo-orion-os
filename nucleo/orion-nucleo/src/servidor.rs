@@ -221,6 +221,7 @@ pub fn accion(modulo: &str, datos: &Value) -> Value {
     match modulo {
         "ia-coro" => crate::coro::accion(datos),
         "secciones" => crate::secciones::accion(datos),
+        "acg" => crate::acg::accion(datos),                     // ACG: fases y ACG Studio
         "laboratorio" => {
             // Estado de las plantas virtuales y de las últimas simulaciones (los escribe orion-lab en ~/Orion/lab).
             let base = std::env::var_os("ORION_LAB_DIR").map(PathBuf::from).unwrap_or_else(|| util::casa().join("Orion/lab"));
@@ -285,6 +286,7 @@ pub fn accion(modulo: &str, datos: &Value) -> Value {
         "traductor" => crate::traductor::accion(datos),
         "dictado" => crate::dictado::accion(datos),
         "cnc" => crate::cnc::accion(datos),
+        "dossier" => crate::dossier::accion(datos),             // dossier de videos y coincidencias
         "casa" => crate::casa::Casa::cargar().ordenar(&txt("texto"), datos["confirmado"] == true),
         "memoria" => match crate::memoria::Memoria::abrir(None) {
             Ok(m) => match a {

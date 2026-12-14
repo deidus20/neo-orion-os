@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""orion-ml — Consola del módulo de aprendizaje automático: maestros, dominios, curso, educar, consultar, especialista y experimentos."""   # qué es
+import json                                                    # salida legible
+import subprocess                                              # correr los experimentos
+import sys                                                     # argumentos
+from pathlib import Path                                       # rutas
+
+AQUI = Path(__file__).resolve().parent                         # carpeta del módulo
+sys.path.insert(0, str(AQUI))                                  # deja importar «ml» y el servidor
+import servidor                                                # mismas herramientas que el MCP  # noqa: E402
+
+AYUDA = """orion-ml <orden>
+  maestros                                 IAs que pueden educar en este equipo
+  dominios [dominio]                       áreas y su estado
+  curso [tema]                             lecciones base (video de Codist)
+  leccion <dominio> <tema> [maestro]       una IA escribe una lección (queda sin validar)
+  revisar <dominio> <id> <maestro>...      otras IAs la revisan
+  aprobar <dominio> <id> | rechazar <dominio> <id>   decisión de la persona
+  consultar <dominio> <pregunta> [maestro] respuesta con lecciones citadas
+  especialista <dominio> [base]            Modelfile de Ollama (orion-<dominio>)
+  lora <dominio>                           conversaciones para ajuste fino
+  experimentos                             corre ejemplos/01–08 y guarda la evidencia"""   # ayuda
+
+
+def imprimir(nombre, args):                                    # llama a una herramienta y muestra el JSON
+    print(json.dumps(servidor.llamar(nombre, args), ensure_ascii=False, indent=1, default=str))   # salida
+
+
+a = sys.argv[1:]                                               # argumentos
+orden = a[0] if a else "ayuda"                                 # orden pedida
+if orden == "maestros":                                        # maestros
+    imprimir("ml_maestros", {})                                # lista
+elif orden == "dominios":                                      # dominios
+    imprimir("ml_dominios", {"dominio": a[1]} if len(a) > 1 else {})   # índice o ficha
+elif orden == "curso":                                         # curso
+    imprimir("ml_curso", {"tema": " ".join(a[1:])} if len(a) > 1 else {})   # índice o lección
+elif orden == "leccion":                                       # lección nueva
+    imprimir("ml_educar", {"accion": "leccion", "dominio": a[1], "tema": a[2], "maestro": a[3] if len(a) > 3 else "reglas"})   # pide al maestro
+elif orden == "revisar":                                       # revisión
+    imprimir("ml_educar", {"accion": "revisar", "dominio": a[1], "id": a[2], "maestros": a[3:]})   # revisores
+elif orden in ("aprobar", "rechazar"):                         # decisión humana
+    imprimir("ml_educar", {"accion": "decidir", "dominio": a[1], "id": a[2], "aprobado": orden == "aprobar", "quien": "persona (consola)", "tipo": "ejemplos" if a[2].startswith("E-") else "lecciones"})   # decisión
+elif orden == "consultar":                                     # consulta
+    imprimir("ml_consultar", {"dominio": a[1], "pregunta": a[2], "maestro": a[3] if len(a) > 3 else "reglas"})   # respuesta
+elif orden == "especialista":                                  # especialista Ollama
+    imprimir("ml_especialista", {"accion": "ollama", "dominio": a[1], "base": a[2] if len(a) > 2 else "qwen3:8b"})   # Modelfile
+elif orden == "lora":                                          # datos LoRA
+    imprimir("ml_especialista", {"accion": "lora", "dominio": a[1]})   # JSONL
+elif orden == "experimentos":                                  # experimentos con evidencia
+    for f in sorted((AQUI / "ejemplos").glob("0*.py")):        # 01 a 08
+        print(f"→ {f.name}"); subprocess.run([sys.executable, str(f)], check=False)   # corre
+else:                                                          # ayuda
+    print(AYUDA)                                               # muestra

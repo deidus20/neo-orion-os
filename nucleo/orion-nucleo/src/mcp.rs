@@ -23,7 +23,7 @@ pub const NATIVAS: &[&str] = &[
     "memoria_buscar", "memoria_contexto", "modulos", "voz_decir", "identidad", "traductor", "repos_buscar", "repos_verificar", "dictado", "cnc", "proyecto_crear",
     "proyecto_actualizar", "proyecto_exportar", "perfil_equipo", "colaborar", "cuaderno",
     "robot_orden", "plc_escribir", "camaras", "jugar", "navegador",
-    "cad_construir", "cad_modificar", "forma_alternativas", "forma_foto_a_3d", "forma_integrar_servos", "ia_coro", "secciones",
+    "cad_construir", "cad_modificar", "forma_alternativas", "forma_foto_a_3d", "forma_integrar_servos", "ia_coro", "secciones", "dossier",
 ];
 
 pub struct Servidor {
@@ -350,6 +350,7 @@ impl Servidor {
             }
             "perfil_equipo" => crate::perfil::perfil(),
             "cuaderno" => crate::cuaderno::herramienta(a),
+            "dossier" => crate::dossier::accion(a),
             "navegador" => crate::navegador::herramienta(a),
             "jugar" => crate::juegos::jugar(txt(a, "pedido", ""), a["hacerlo"] == true, |paso| self.ejecutar(paso, "", 3600)),
             "camaras" => {
@@ -539,7 +540,7 @@ mod pruebas {
     fn catalogo_igual_al_de_python() {
         let (_d, s) = servidor();
         let h = s.herramientas();
-        assert_eq!(h.len(), 45);
+        assert_eq!(h.len(), 46);
         for n in NATIVAS {
             assert!(h.iter().any(|x| x["name"] == *n), "{n} no está en el catálogo");
         }
@@ -560,7 +561,7 @@ mod pruebas {
         assert!(i["result"]["instructions"].as_str().unwrap().contains("REGLA DE CÓDIGO"));
         assert!(s.atender(&json!({"jsonrpc": "2.0", "method": "notifications/initialized"})).is_none());
         let n = rpc(&s, 2, "tools/list", json!({}))["result"]["tools"].as_array().unwrap().len();
-        assert_eq!(n, 45);
+        assert_eq!(n, 46);
         assert_eq!(rpc(&s, 3, "nada", json!({}))["error"]["code"], -32601);
         let r = rpc(&s, 4, "tools/call", json!({"name": "no_existe"}));
         assert_eq!(r["error"]["code"], -32602);

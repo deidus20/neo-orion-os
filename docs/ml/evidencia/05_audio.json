@@ -1,0 +1,42 @@
+{
+ "fecha": "2026-12-08 14:35",
+ "grabaciones": 800,
+ "fs_Hz": 8000,
+ "caracteristicas": [
+  "0-20Hz_dB",
+  "20-40Hz_dB",
+  "40-60Hz_dB",
+  "60-90Hz_dB",
+  "90-120Hz_dB",
+  "120-180Hz_dB",
+  "180-250Hz_dB",
+  "250-350Hz_dB",
+  "350-500Hz_dB",
+  "500-1000Hz_dB",
+  "1000-1500Hz_dB",
+  "1500-2000Hz_dB",
+  "2000-2500Hz_dB",
+  "2500-3000Hz_dB",
+  "3000-4000Hz_dB"
+ ],
+ "regresion_logistica": {
+  "exactitud": 0.893,
+  "f1_macro": 0.893,
+  "recall": {
+   "normal": 0.7812,
+   "desbalance": 1.0,
+   "rodamiento": 0.8276,
+   "zumbido_electrico": 0.9655
+  }
+ },
+ "bosque_60": {
+  "exactitud": 0.869,
+  "f1_macro": 0.869,
+  "recall": {
+   "normal": 0.7812,
+   "desbalance": 0.9688,
+   "rodamiento": 0.7931,
+   "zumbido_electrico": 0.931
+  }
+ }
+}

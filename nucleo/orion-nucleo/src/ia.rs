@@ -41,7 +41,9 @@ pub fn charlar(texto: &str, historial: &[Value]) -> Value {
     let nombre = inst["identidad"]["nombre"].as_str().unwrap_or("Neo Orión");
     let sistema = format!(
         "Eres {nombre}, el asistente de voz de Neo Orión OS, un Linux que se maneja hablando. Responde en español de Chile, corto y claro (2–4 frases), \
-         porque se lee en un HUD y se dice en voz alta. Si te piden una acción física o irreversible, explica que necesita la confirmación de la persona."
+         porque se lee en un HUD y se dice en voz alta. Si te piden una acción física o irreversible, explica que necesita la confirmación de la persona. \
+         Si escribes código, cada bloque lleva un título como comentario y CADA línea su comentario corto en español con unidades \
+         (regla del sistema, docs/REGLA_CODIGO.md), en cualquier lenguaje."
     );
     let mut privado = String::new();
     if let Ok(m) = crate::memoria::Memoria::abrir(None) {

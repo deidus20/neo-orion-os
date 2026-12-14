@@ -1,0 +1,589 @@
+{
+ "_nota": "Catálogo de programas que el dossier puede abrir (lista cerrada). abrir_local = comando si está instalado; si no, la alternativa abierta o la web.",
+ "programas": {
+  "altium": {
+   "id": "altium",
+   "nombre": "Altium Designer",
+   "url": "https://www.altium.com",
+   "licencia": "privativo",
+   "abrir_local": null,
+   "alternativa_abierta": "kicad"
+  },
+  "ansys": {
+   "id": "ansys",
+   "nombre": "Ansys Fluent / CFX",
+   "url": "https://www.ansys.com/products/fluids",
+   "licencia": "privativo (versión estudiante gratis)",
+   "abrir_local": null,
+   "alternativa_abierta": "openfoam"
+  },
+  "aprendizaje": {
+   "id": "aprendizaje",
+   "nombre": "Módulo «aprendizaje» de Neo Orión (orion-ml)",
+   "url": "orion/modulos/aprendizaje",
+   "licencia": "Neo Orión",
+   "abrir_local": "orion-ml maestros",
+   "alternativa_abierta": null
+  },
+  "arduino": {
+   "id": "arduino",
+   "nombre": "Arduino IDE",
+   "url": "https://www.arduino.cc/en/software",
+   "licencia": "AGPL-3.0",
+   "abrir_local": "arduino-ide",
+   "alternativa_abierta": null
+  },
+  "betaflight": {
+   "id": "betaflight",
+   "nombre": "Betaflight",
+   "url": "https://github.com/betaflight/betaflight",
+   "licencia": "GPL-3.0",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "blender": {
+   "id": "blender",
+   "nombre": "Blender",
+   "url": "https://www.blender.org",
+   "licencia": "GPL-3.0",
+   "abrir_local": "blender",
+   "alternativa_abierta": null
+  },
+  "breezetts2": {
+   "id": "breezetts2",
+   "nombre": "BreezeTTS2 (TTS de 3B pesos abiertos)",
+   "url": "https://www.youtube.com/watch?v=xDHD09fDUkQ",
+   "licencia": "pesos abiertos (verificar licencia)",
+   "abrir_local": null,
+   "alternativa_abierta": "piper"
+  },
+  "calculix": {
+   "id": "calculix",
+   "nombre": "CalculiX (FEM)",
+   "url": "http://www.calculix.de",
+   "licencia": "GPL-2.0",
+   "abrir_local": "ccx",
+   "alternativa_abierta": null
+  },
+  "cesium": {
+   "id": "cesium",
+   "nombre": "CesiumJS (globo 3D)",
+   "url": "https://cesium.com/platform/cesiumjs/",
+   "licencia": "Apache-2.0",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "cirkit": {
+   "id": "cirkit",
+   "nombre": "Cirkit Designer (simulador de circuitos con IA)",
+   "url": "https://app.cirkitdesigner.com",
+   "licencia": "privativo (gratis en el navegador)",
+   "abrir_local": null,
+   "alternativa_abierta": "simulide"
+  },
+  "comfyui": {
+   "id": "comfyui",
+   "nombre": "ComfyUI",
+   "url": "https://github.com/comfyanonymous/ComfyUI",
+   "licencia": "GPL-3.0",
+   "abrir_local": "comfyui",
+   "alternativa_abierta": null
+  },
+  "corridorkey": {
+   "id": "corridorkey",
+   "nombre": "CorridorKey",
+   "url": "https://github.com/nikopueringer/CorridorKey",
+   "licencia": "abierto (ver licencia del repo)",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "cpp": {
+   "id": "cpp",
+   "nombre": "C++ (g++ / CMake)",
+   "url": "https://cmake.org",
+   "licencia": "GPL/BSD",
+   "abrir_local": "cmake --version",
+   "alternativa_abierta": null
+  },
+  "davinci": {
+   "id": "davinci",
+   "nombre": "DaVinci Resolve",
+   "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+   "licencia": "privativo (versión gratis)",
+   "abrir_local": null,
+   "alternativa_abierta": "natron"
+  },
+  "edge_impulse": {
+   "id": "edge_impulse",
+   "nombre": "Edge Impulse / TinyML",
+   "url": "https://edgeimpulse.com",
+   "licencia": "privativo (capa gratis)",
+   "abrir_local": null,
+   "alternativa_abierta": "tflite_micro"
+  },
+  "esp_idf": {
+   "id": "esp_idf",
+   "nombre": "ESP-IDF (Espressif)",
+   "url": "https://github.com/espressif/esp-idf",
+   "licencia": "Apache-2.0",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "exo": {
+   "id": "exo",
+   "nombre": "exo (clúster de IA con equipos caseros)",
+   "url": "https://github.com/exo-explore/exo",
+   "licencia": "GPL-3.0",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "ez_corridorkey": {
+   "id": "ez_corridorkey",
+   "nombre": "EZ-CorridorKey (6 GB de VRAM)",
+   "url": "https://github.com/edenaion/EZ-CorridorKey",
+   "licencia": "abierto (ver licencia del repo)",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "femm": {
+   "id": "femm",
+   "nombre": "FEMM (elementos finitos magnéticos)",
+   "url": "https://www.femm.info",
+   "licencia": "Aladdin Free Public License",
+   "abrir_local": "wine femm.exe",
+   "alternativa_abierta": null
+  },
+  "freecad": {
+   "id": "freecad",
+   "nombre": "FreeCAD",
+   "url": "https://www.freecad.org",
+   "licencia": "LGPL-2.1",
+   "abrir_local": "freecad",
+   "alternativa_abierta": null
+  },
+  "gazebo": {
+   "id": "gazebo",
+   "nombre": "Gazebo Sim",
+   "url": "https://gazebosim.org",
+   "licencia": "Apache-2.0",
+   "abrir_local": "gz sim",
+   "alternativa_abierta": null
+  },
+  "genesis": {
+   "id": "genesis",
+   "nombre": "Genesis",
+   "url": "https://genesis-world.readthedocs.io",
+   "licencia": "Apache-2.0",
+   "abrir_local": "python3 -c \"import genesis\"",
+   "alternativa_abierta": null
+  },
+  "godot": {
+   "id": "godot",
+   "nombre": "Godot",
+   "url": "https://godotengine.org",
+   "licencia": "MIT",
+   "abrir_local": "godot",
+   "alternativa_abierta": null
+  },
+  "godseye": {
+   "id": "godseye",
+   "nombre": "God's Eye View",
+   "url": "https://github.com/bilawalsidhu/gods-eye-view",
+   "licencia": "abierto (ver licencia del repo)",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "groq": {
+   "id": "groq",
+   "nombre": "Groq (nube)",
+   "url": "https://groq.com",
+   "licencia": "privativo (capa gratis)",
+   "abrir_local": null,
+   "alternativa_abierta": "whisper"
+  },
+  "gsplat": {
+   "id": "gsplat",
+   "nombre": "Gaussian Splatting (gsplat / nerfstudio)",
+   "url": "https://github.com/nerfstudio-project/gsplat",
+   "licencia": "Apache-2.0",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "higgsfield": {
+   "id": "higgsfield",
+   "nombre": "Higgsfield",
+   "url": "https://higgsfield.ai",
+   "licencia": "privativo",
+   "abrir_local": null,
+   "alternativa_abierta": "comfyui"
+  },
+  "isaac": {
+   "id": "isaac",
+   "nombre": "NVIDIA Isaac Sim / Isaac Lab",
+   "url": "https://developer.nvidia.com/isaac/sim",
+   "licencia": "Apache-2.0 + licencia Omniverse (requiere GPU NVIDIA RTX)",
+   "abrir_local": null,
+   "alternativa_abierta": "mujoco"
+  },
+  "kicad": {
+   "id": "kicad",
+   "nombre": "KiCad",
+   "url": "https://www.kicad.org",
+   "licencia": "GPL-3.0",
+   "abrir_local": "kicad",
+   "alternativa_abierta": null
+  },
+  "lerobot": {
+   "id": "lerobot",
+   "nombre": "LeRobot (Hugging Face)",
+   "url": "https://github.com/huggingface/lerobot",
+   "licencia": "Apache-2.0",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "llama_cpp": {
+   "id": "llama_cpp",
+   "nombre": "llama.cpp (RPC para repartir un modelo)",
+   "url": "https://github.com/ggml-org/llama.cpp",
+   "licencia": "MIT",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "logisim": {
+   "id": "logisim",
+   "nombre": "Logisim-evolution",
+   "url": "https://github.com/logisim-evolution/logisim-evolution",
+   "licencia": "GPL-3.0",
+   "abrir_local": "logisim-evolution",
+   "alternativa_abierta": null
+  },
+  "matlab": {
+   "id": "matlab",
+   "nombre": "MATLAB / Simulink",
+   "url": "https://www.mathworks.com",
+   "licencia": "privativo (licencia DUOC)",
+   "abrir_local": "matlab",
+   "alternativa_abierta": "octave"
+  },
+  "mcp": {
+   "id": "mcp",
+   "nombre": "Model Context Protocol",
+   "url": "https://modelcontextprotocol.io",
+   "licencia": "MIT",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "moteus": {
+   "id": "moteus",
+   "nombre": "moteus (controlador de motor)",
+   "url": "https://github.com/mjbots/moteus",
+   "licencia": "Apache-2.0",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "mujoco": {
+   "id": "mujoco",
+   "nombre": "MuJoCo",
+   "url": "https://mujoco.org",
+   "licencia": "Apache-2.0",
+   "abrir_local": "python3 -m mujoco.viewer",
+   "alternativa_abierta": null
+  },
+  "natron": {
+   "id": "natron",
+   "nombre": "Natron (composición)",
+   "url": "https://natrongithub.github.io",
+   "licencia": "GPL-2.0",
+   "abrir_local": "natron",
+   "alternativa_abierta": null
+  },
+  "octave": {
+   "id": "octave",
+   "nombre": "GNU Octave",
+   "url": "https://octave.org",
+   "licencia": "GPL-3.0",
+   "abrir_local": "octave",
+   "alternativa_abierta": null
+  },
+  "ollama": {
+   "id": "ollama",
+   "nombre": "Ollama",
+   "url": "https://ollama.com",
+   "licencia": "MIT",
+   "abrir_local": "ollama list",
+   "alternativa_abierta": null
+  },
+  "omnivoice": {
+   "id": "omnivoice",
+   "nombre": "OmniVoice (TTS abierto, clona con ~10 s)",
+   "url": "https://www.youtube.com/results?search_query=OmniVoice+github",
+   "licencia": "abierto (verificar licencia del modelo)",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "onshape": {
+   "id": "onshape",
+   "nombre": "Onshape (CAD)",
+   "url": "https://www.onshape.com",
+   "licencia": "privativo (gratis para uso personal)",
+   "abrir_local": null,
+   "alternativa_abierta": "freecad"
+  },
+  "open_micromanip": {
+   "id": "open_micromanip",
+   "nombre": "Open Micro-Manipulator",
+   "url": "https://www.youtube.com/@DiffractionLimited",
+   "licencia": "abierto (según el autor)",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "openfoam": {
+   "id": "openfoam",
+   "nombre": "OpenFOAM",
+   "url": "https://www.openfoam.com",
+   "licencia": "GPL-3.0",
+   "abrir_local": "foamInstallationTest",
+   "alternativa_abierta": null
+  },
+  "opengl": {
+   "id": "opengl",
+   "nombre": "OpenGL",
+   "url": "https://www.opengl.org",
+   "licencia": "estándar abierto",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "openpi": {
+   "id": "openpi",
+   "nombre": "openpi / pi0.5 (Physical Intelligence)",
+   "url": "https://github.com/Physical-Intelligence/openpi",
+   "licencia": "Apache-2.0",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "openscad": {
+   "id": "openscad",
+   "nombre": "OpenSCAD",
+   "url": "https://openscad.org",
+   "licencia": "GPL-2.0",
+   "abrir_local": "openscad",
+   "alternativa_abierta": null
+  },
+  "paraview": {
+   "id": "paraview",
+   "nombre": "ParaView",
+   "url": "https://www.paraview.org",
+   "licencia": "BSD-3",
+   "abrir_local": "paraview",
+   "alternativa_abierta": null
+  },
+  "pid_lab": {
+   "id": "pid_lab",
+   "nombre": "Laboratorio de control de Neo Orión (orion-lab)",
+   "url": "orion/modulos/lab",
+   "licencia": "Neo Orión",
+   "abrir_local": "orion-lab motores",
+   "alternativa_abierta": null
+  },
+  "piper": {
+   "id": "piper",
+   "nombre": "Piper TTS",
+   "url": "https://github.com/rhasspy/piper",
+   "licencia": "MIT",
+   "abrir_local": "piper --help",
+   "alternativa_abierta": null
+  },
+  "platformio": {
+   "id": "platformio",
+   "nombre": "PlatformIO",
+   "url": "https://platformio.org",
+   "licencia": "Apache-2.0",
+   "abrir_local": "code",
+   "alternativa_abierta": null
+  },
+  "pybullet": {
+   "id": "pybullet",
+   "nombre": "PyBullet",
+   "url": "https://pybullet.org",
+   "licencia": "zlib",
+   "abrir_local": "python3 -m pybullet_envs.examples.enjoy_TF_AntBulletEnv_v0_2017may",
+   "alternativa_abierta": null
+  },
+  "pyo3": {
+   "id": "pyo3",
+   "nombre": "PyO3 + maturin (Rust en Python)",
+   "url": "https://pyo3.rs",
+   "licencia": "MIT/Apache-2.0",
+   "abrir_local": "maturin --version",
+   "alternativa_abierta": null
+  },
+  "python": {
+   "id": "python",
+   "nombre": "Python 3",
+   "url": "https://www.python.org",
+   "licencia": "PSF",
+   "abrir_local": "python3",
+   "alternativa_abierta": null
+  },
+  "pytorch": {
+   "id": "pytorch",
+   "nombre": "PyTorch",
+   "url": "https://pytorch.org",
+   "licencia": "BSD-3",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "qemu": {
+   "id": "qemu",
+   "nombre": "QEMU",
+   "url": "https://www.qemu.org",
+   "licencia": "GPL-2.0",
+   "abrir_local": "qemu-system-x86_64 --version",
+   "alternativa_abierta": null
+  },
+  "raylib": {
+   "id": "raylib",
+   "nombre": "raylib (gráficos 2D/3D en C/C++)",
+   "url": "https://www.raylib.com",
+   "licencia": "zlib",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "roblox": {
+   "id": "roblox",
+   "nombre": "Roblox Studio",
+   "url": "https://create.roblox.com",
+   "licencia": "privativo",
+   "abrir_local": null,
+   "alternativa_abierta": "godot"
+  },
+  "robocrew": {
+   "id": "robocrew",
+   "nombre": "RoboCrew (agente LLM para robots)",
+   "url": "https://github.com/Grigorij-Dudnik/RoboCrew",
+   "licencia": "ver licencia del repo",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "ros2": {
+   "id": "ros2",
+   "nombre": "ROS 2",
+   "url": "https://docs.ros.org",
+   "licencia": "Apache-2.0",
+   "abrir_local": "rviz2",
+   "alternativa_abierta": null
+  },
+  "rust": {
+   "id": "rust",
+   "nombre": "Rust",
+   "url": "https://www.rust-lang.org",
+   "licencia": "MIT/Apache-2.0",
+   "abrir_local": "cargo --version",
+   "alternativa_abierta": null
+  },
+  "simulide": {
+   "id": "simulide",
+   "nombre": "SimulIDE",
+   "url": "https://simulide.com",
+   "licencia": "AGPL-3.0",
+   "abrir_local": "simulide",
+   "alternativa_abierta": null
+  },
+  "skild": {
+   "id": "skild",
+   "nombre": "Skild AI S1 (modelo de robot)",
+   "url": "https://www.skild.ai",
+   "licencia": "privativo",
+   "abrir_local": null,
+   "alternativa_abierta": "lerobot"
+  },
+  "stable_baselines": {
+   "id": "stable_baselines",
+   "nombre": "Stable-Baselines3 (PPO/SAC)",
+   "url": "https://github.com/DLR-RM/stable-baselines3",
+   "licencia": "MIT",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "su2": {
+   "id": "su2",
+   "nombre": "SU2 (CFD abierto)",
+   "url": "https://su2code.github.io",
+   "licencia": "LGPL-2.1",
+   "abrir_local": "SU2_CFD",
+   "alternativa_abierta": null
+  },
+  "tflite_micro": {
+   "id": "tflite_micro",
+   "nombre": "TensorFlow Lite Micro",
+   "url": "https://github.com/tensorflow/tflite-micro",
+   "licencia": "Apache-2.0",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "topopt": {
+   "id": "topopt",
+   "nombre": "Optimización topológica (FreeCAD FEM / ToPy)",
+   "url": "https://github.com/williamhunter/topy",
+   "licencia": "MIT",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "unreal": {
+   "id": "unreal",
+   "nombre": "Unreal Engine",
+   "url": "https://www.unrealengine.com",
+   "licencia": "privativo (gratis hasta un umbral de ventas)",
+   "abrir_local": null,
+   "alternativa_abierta": "godot"
+  },
+  "velxio": {
+   "id": "velxio",
+   "nombre": "Velxio (simulador abierto Arduino/ESP32/RPi)",
+   "url": "https://www.youtube.com/results?search_query=Velxio+simulator+github",
+   "licencia": "abierto (según su autor; verificar repo)",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "wan": {
+   "id": "wan",
+   "nombre": "Wan 2.x (video abierto)",
+   "url": "https://github.com/Wan-Video",
+   "licencia": "Apache-2.0",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "webots": {
+   "id": "webots",
+   "nombre": "Webots",
+   "url": "https://cyberbotics.com",
+   "licencia": "Apache-2.0",
+   "abrir_local": "webots",
+   "alternativa_abierta": null
+  },
+  "whisper": {
+   "id": "whisper",
+   "nombre": "Whisper / whisper.cpp",
+   "url": "https://github.com/ggml-org/whisper.cpp",
+   "licencia": "MIT",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  },
+  "wokwi": {
+   "id": "wokwi",
+   "nombre": "Wokwi (simulador en línea)",
+   "url": "https://wokwi.com",
+   "licencia": "privativo (gratis en el navegador)",
+   "abrir_local": null,
+   "alternativa_abierta": "velxio"
+  },
+  "yolo": {
+   "id": "yolo",
+   "nombre": "Ultralytics YOLO (detección de objetos)",
+   "url": "https://github.com/ultralytics/ultralytics",
+   "licencia": "AGPL-3.0",
+   "abrir_local": null,
+   "alternativa_abierta": null
+  }
+ }
+}

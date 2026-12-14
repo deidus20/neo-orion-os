@@ -8,6 +8,7 @@ from pathlib import Path                                       # rutas
 AQUI = Path(__file__).resolve().parent                         # carpeta del módulo
 sys.path.insert(0, str(AQUI))                                  # deja importar «acg»
 from acg import contratos as C, mut                            # contratos y MUT  # noqa: E402
+from acg.escena import Escena                                  # F3: escena matemática  # noqa: E402
 
 LAB = AQUI / "laboratorio"                                     # scripts de las etapas 1–7 de la Biblia
 ETAPAS = {"1": "distancia.py", "2": "swe_min.py", "3": "eventos.py", "4": "mut.py", "4b": "parche.py",   # etapa → archivo
@@ -25,6 +26,15 @@ HERRAMIENTAS = [                                               # lo que la IA pu
      "inputSchema": {"type": "object", "properties": {}}},     # sin parámetros
     {"name": "acg_validar", "description": "Valida un mensaje contra los contratos ACG (RobotState, Region, SurfacePatch, ObjectState, TemporalAnchor, ActionRequest, ControlSample). La salida de una IA se trata como entrada no confiable.",   # descripción
      "inputSchema": {"type": "object", "properties": {"tipo": {"type": "string"}, "mensaje": {"type": "object"}}, "required": ["tipo", "mensaje"]}},   # parámetros
+    {"name": "acg_escena", "description": "F3: escena de tres salas con mallas adheridas (piso, muros, mesa, taza, pelota), niveles S0–S4 del SWE, MUT y anclas temporales. Mueve la máquina (x, y en m, yaw en grados) y opcionalmente elige un bloque (objeto, parche, rho 0–1, alfa en grados). Devuelve zonas, objetos, anclas y el bloque elegido (punto, normal, curvatura, sector MUT).",   # descripción
+     "inputSchema": {"type": "object", "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "yaw": {"type": "number"}, "avanzar_s": {"type": "number"},   # máquina y reloj
+                     "objeto": {"type": "string"}, "parche": {"type": "string"}, "rho": {"type": "number"}, "alfa": {"type": "number"}}}},   # bloque
+    {"name": "acg_brazo", "description": "F4: el brazo virtual (MuJoCo) se acerca al bloque elegido de la taza (rho, alfa): cinemática inversa con Jacobiano, trayectoria min-jerk, límites y colisiones. Solo simulación.",   # descripción
+     "inputSchema": {"type": "object", "properties": {"rho": {"type": "number"}, "alfa": {"type": "number"}}}},   # bloque
+    {"name": "acg_control", "description": "F5: control híbrido (PID de Bajo Control + física + supervisor M0–M4) hacia el bloque. Opciones: carga_kg, empujon [fx, fy, fz] N, fisica true/false, Ki cero (sin integral). Devuelve métricas CTRL-01 y eventos del supervisor. M1/M2 (neuronales) son pendientes de F6.",   # descripción
+     "inputSchema": {"type": "object", "properties": {"carga_kg": {"type": "number"}, "empujon": {"type": "array", "items": {"type": "number"}}, "fisica": {"type": "boolean"}, "sin_integral": {"type": "boolean"}}}},   # opciones
+    {"name": "acg_studio", "description": "Abre ACG Studio (escena 3D, mallas, MUT, brazo, osciloscopio r-p-y, PID, eventos, recursos, registro y fases) en http://127.0.0.1:7810.",   # descripción
+     "inputSchema": {"type": "object", "properties": {}}},     # sin parámetros
 ]
 
 
@@ -65,6 +75,31 @@ def llamar(nombre, a):                                         # ejecuta una her
             return {"ok": True, "mensaje": cls.desde_dict(a["mensaje"]).a_dict()}   # válido
         except (C.ErrorContrato, TypeError) as e:              # inválido
             return {"ok": False, "error": str(e)}              # explica por qué
+    if nombre in ("acg_escena", "acg_brazo", "acg_control"):   # F3, F4 y F5 sobre una escena nueva
+        e = Escena()                                           # escena de tres salas
+        if "x" in a and "y" in a:                              # mover la máquina
+            e.mover_maquina(a["x"], a["y"], a.get("yaw"))      # aplica
+        if a.get("avanzar_s"):                                 # avanzar el reloj
+            e.avanzar(float(a["avanzar_s"]))                   # aplica
+        e.seleccionar(a.get("objeto", "taza"), a.get("parche", "taza_lado"), float(a.get("rho", 0.7)), float(a.get("alfa", 60)))   # bloque
+        if nombre == "acg_escena":                             # F3
+            x = e.exportar()                                   # estado
+            return {"ok": True, "zonas": x["zonas"], "objetos": x["objetos"], "anclas": x["anclas"], "seleccion": x["seleccion"], "registro": x["registro"]}   # sin las aristas (son muchas)
+        if nombre == "acg_brazo":                              # F4
+            from acg import brazo                              # MuJoCo
+            r = brazo.aproximar(e); r.pop("traza", None)       # aproximación
+            return r                                           # resultado
+        from acg import hibrido                                # F5
+        L = hibrido.Lazo(e, fisica=a.get("fisica", True), **({"Ki": (0,) * 6} if a.get("sin_integral") else {}))   # lazo
+        if a.get("carga_kg"):                                  # carga no modelada
+            L.cargar_masa(float(a["carga_kg"]))                # aplica
+        L.correr(5.0)                                          # 5 s
+        if a.get("empujon"):                                   # perturbación
+            L.perturbar(a["empujon"], 0.3); L.correr(2.0)      # empujón y 2 s más
+        return {"ok": True, "metricas": L.metricas(), "eventos": L.eventos, "modo_final": L.modo}   # CTRL-01
+    if nombre == "acg_studio":                                 # abrir Studio
+        subprocess.Popen([str(AQUI / "orion-acg"), "studio"], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)   # lo lanza aparte
+        return {"ok": True, "url": "http://127.0.0.1:7810/"}   # dirección
     raise KeyError(nombre)                                     # herramienta desconocida
 
 

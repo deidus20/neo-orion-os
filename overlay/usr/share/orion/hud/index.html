@@ -1873,7 +1873,7 @@ async function secPanel(ir) {
     const c = cuerpo.querySelector(`[data-item="${i.id}"]`); if (c && window.MX) MX.glitch(c);
     const r = await accion('secciones', { accion: 'abrir', id: i.id }, { ok: true, abierta: i.nombre });
     if (r.hud) { location.href = r.hud; return; }
-    if (r.panel) { ({ cnc: cncPanel, coro: coroPanel })[r.panel]?.(); say(`Abriendo ${r.abierta}.`); return; }
+    if (r.panel) { ({ cnc: cncPanel, coro: coroPanel, acg: acgPanel, dossier: dossierPanel })[r.panel]?.(); say(`Abriendo ${r.abierta}.`); return; }
     say(r.ok ? `Abriendo ${r.abierta}.` : `${r.error}${r.instalar ? '. Se instala con: ' + r.instalar : ''}`);
   };
   secPanel.abrirSec = abrirSec; secPanel.apretar = apretarItem; secPanel.inicio = inicio;
@@ -1897,6 +1897,81 @@ async function coroPanel() {
   const p = panel('coro', 'IA', 'Varias IAs como una'); if (!p) return;
   p.insertAdjacentHTML('beforeend', fila('MODO', r.modo) + fila('LISTAS', (r.disponibles || []).join(' · ') || 'ninguna') +
     `<div class="dim" style="font-size:11px;margin-top:8px">Para sumar una IA de la nube guarda su clave en tu PC: <code>install -m 600 /dev/stdin ~/.orion/claves/claude</code> (o openai, gemini…). Nunca por el chat.</div>`);
+}
+// Dossier: videos y referencias propias + «tengo una idea» (estilo contrato Marathon)
+async function dossierPanel(idea) {                             // abre el dossier; si llega una idea, la busca
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));   // texto seguro en HTML
+  const p = panel('dossier', 'DOSSIER', 'Tus videos y referencias', true); if (!p) return;   // ventana ancha
+  p.classList.add('mx-tramado');                                // fondo tramado (Graphic Realism)
+  p.insertAdjacentHTML('afterbegin', `<style>.ds-f{display:flex;gap:8px;margin:6px 0;align-items:center}.ds-f input,.ds-f textarea{flex:1;min-width:0}.ds-b{width:auto!important;flex:0 0 auto;display:inline-block}.ds-p{font-size:10px!important;padding:4px 7px!important;margin:2px 4px 2px 0}.ds-s{cursor:pointer;font:700 11px/1.4 var(--mono,monospace);letter-spacing:.12em;color:#8b8e94}</style>`);   // estilos del panel
+  p.insertAdjacentHTML('beforeend', `<div class="mx-cinta" style="margin:-2px 0 10px"></div>
+    <div class="ds-f"><input id="dsIdea" placeholder="Tengo una idea… (ej. un perro robot que aprenda a caminar)" style="flex:1"><button class="btn ds-b" id="dsBuscar">BUSCAR LO QUE TENGO</button></div>
+    <div id="dsGuia"></div>
+    <details style="margin:10px 0"><summary class="ds-s">+ AGREGAR VIDEO O REFERENCIA</summary>
+      <div class="ds-f"><input id="dsUrl" placeholder="Enlace https:// (YouTube trae la foto sola)" style="flex:1"></div>
+      <div class="ds-f"><input id="dsTit" placeholder="Título" style="flex:2"><input id="dsCan" placeholder="Canal o autor" style="flex:1"></div>
+      <div class="ds-f"><textarea id="dsRes" placeholder="Resumen corto: qué se hace" rows="2" style="flex:1"></textarea></div>
+      <div class="ds-f"><input id="dsProg" placeholder="Programas (ids del catálogo, separados por coma: mujoco, kicad…)" style="flex:1"></div>
+      <div class="ds-f"><textarea id="dsPasos" placeholder="Paso a paso (uno por línea)" rows="3" style="flex:1"></textarea></div>
+      <button class="btn ds-b" id="dsAgregar">GUARDAR EN EL DOSSIER</button></details>
+    <div id="dsLista"></div>`);                                 // buscador, formulario y lista
+  const lista = async () => {                                   // dibuja los videos guardados
+    const r = await accion('dossier', { accion: 'lista' }, { ok: true, total: 0, videos: [] });   // lista del núcleo
+    const v = r.videos || [];                                   // videos
+    document.getElementById('dsLista').innerHTML = `<div class="ds-s" style="margin:10px 0 6px">${v.length} EN TU DOSSIER</div>` + v.map(x => `<div class="ds-f mx-in" style="align-items:flex-start;border-top:1px solid #2a2c30;padding-top:8px">
+      ${x.miniatura ? `<a href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.miniatura)}" alt="" style="width:120px" onerror="this.remove()"></a>` : ''}
+      <div style="flex:1"><a href="${esc(x.url || '#')}" target="_blank" rel="noopener" style="color:inherit"><b>${esc(x.titulo)}</b></a> <span class="dim">${esc(x.canal || '')}</span>
+      <div class="dim" style="font-size:12px;margin:4px 0">${esc(x.resumen || '')}</div>
+      ${(x.programas || []).map(pr => `<button class="btn ds-b ds-p" data-prog="${esc(pr)}">${esc(pr)}</button>`).join(' ')}
+      ${(x.pasos || []).length ? `<details><summary class="ds-s">PASO A PASO</summary><ol>${x.pasos.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : ''}
+      </div><button class="x" data-borrar="${esc(x.id)}" title="Quitar">✕</button></div>`).join('');   // tarjetas
+  };
+  const buscar = async (q) => {                                 // coincidencias de una idea
+    if (!q.trim()) return;                                      // vacía
+    const r = await accion('dossier', { accion: 'coincidencias', texto: q }, { ok: true, guia: ['Sin núcleo: abre el HUD desde Neo Orión para buscar.'] });   // núcleo
+    const g = document.getElementById('dsGuia'); g.innerHTML = '';   // limpia
+    if (window.MX) MX.briefing(g, (r.guia || [r.error || 'Sin resultados']).map(x => ({ texto: x, estado: /^Tu video/.test(x) ? 'VIDEO' : /^En el sistema/.test(x) ? 'MÓDULO' : /^Para practicarlo/.test(x) ? 'PROGRAMA' : 'NOTA' })), { titulo: 'LO QUE YA TIENES SOBRE ESTO', etiqueta: 'IDEA' });   // flujo estilo contrato
+    else g.innerHTML = (r.guia || []).map(x => `<div>▸ ${esc(x)}</div>`).join('');   // sin animaciones
+    g.insertAdjacentHTML('beforeend', (r.programas || []).map(pr => `<button class="btn ds-b ds-p" data-prog="${esc(pr.id)}">ABRIR ${esc(pr.nombre)}</button>`).join(' '));   // programas
+    say((r.guia || [])[0] || 'No encontré nada guardado sobre eso.');   // lo primero, en voz
+  };
+  p.addEventListener('click', async e => {                      // botones dentro del panel
+    const pr = e.target.dataset && e.target.dataset.prog;       // abrir programa
+    if (pr) { const r = await accion('dossier', { accion: 'abrir', programa: pr }, { ok: false }); const pl = r.plan || {};   // núcleo decide
+      if (pl.modo === 'web' && !r.lanzado) window.open(pl.url, '_blank', 'noopener');   // abre la web aquí si hace falta
+      say(r.ok ? ({ local: `Abriendo ${pl.programa}.`, alternativa_local: `No tienes ${pl.en_vez_de}; abro ${pl.programa}.`, web: `Abro la página de ${pl.programa}.`, interno: `${pl.programa}: ${pl.nota}` })[pl.modo] || 'Listo.' : 'No pude abrirlo.'); return; }   // aviso
+    const b = e.target.dataset && e.target.dataset.borrar;      // quitar video
+    if (b) { await accion('dossier', { accion: 'borrar', id: b }, { ok: true }); lista(); }   // borra y redibuja
+  });
+  document.getElementById('dsBuscar').onclick = () => buscar(document.getElementById('dsIdea').value);   // botón buscar
+  document.getElementById('dsIdea').onkeydown = e => { if (e.key === 'Enter') buscar(e.target.value); };   // Enter busca
+  document.getElementById('dsAgregar').onclick = async () => {  // guardar video
+    const v = id => document.getElementById(id).value;          // lee un campo
+    const r = await accion('dossier', { accion: 'agregar', url: v('dsUrl').trim(), titulo: v('dsTit'), canal: v('dsCan'), resumen: v('dsRes'),   // datos
+      programas: v('dsProg').split(',').map(s => s.trim()).filter(Boolean), pasos: v('dsPasos').split('\n').map(s => s.trim()).filter(Boolean) }, { ok: false, error: 'sin núcleo' });   // listas
+    say(r.ok ? 'Guardado en tu dossier.' : 'No se guardó: ' + (r.error || '')); if (r.ok) lista();   // aviso y redibuja
+  };
+  await lista();                                                // primera carga
+  if (idea) { document.getElementById('dsIdea').value = idea; buscar(idea); }   // si vino una idea, búscala
+}
+// ACG: ventana de seguimiento del desarrollo (fases F0–F13) y acceso a ACG Studio
+async function acgPanel() {                                     // panel de seguimiento de ACG
+  const r = await accion('acg', { accion: 'fases' }, { ok: true, fases: [], studio: { activo: false } });   // fases desde orion/modulos/acg/fases.json
+  const p = panel('acg', 'ACG', 'Mundo matemático selectivo · fases'); if (!p) return;   // ventana del HUD
+  if (!r.ok) { p.insertAdjacentHTML('beforeend', errHtml(r)); return; }   // ACG no instalado
+  const col = { cerrada: '#3ad07a', en_curso: '#ffe626', pendiente: '#8b8e94', bloqueada: '#ffb020' };   // color por estado: verde cerrada, amarillo en curso, gris pendiente, ámbar bloqueada
+  p.insertAdjacentHTML('beforeend', (r.fases || []).map(f => fila(f.id, `<span style="color:${col[f.estado] || 'inherit'}">${f.estado.toUpperCase()}</span> · ${f.nombre}<div class="dim" style="font-size:10px">cap. ${f.capitulos.join(', ')}${f.falta_evidencia && f.falta_evidencia.length ? ' · falta: ' + f.falta_evidencia.join('; ') : ''}</div>`)).join('') +   // tabla de fases
+    `<div style="margin-top:10px"><button class="btn" id="acgStudio">ABRIR ACG STUDIO</button> <span class="dim" style="font-size:11px">${r.studio && r.studio.activo ? 'corriendo' : 'se inicia al abrir'} · solo simulación</span></div>`);   // botón
+  document.getElementById('acgStudio').onclick = async () => {  // al apretar
+    const s = await accion('acg', { accion: 'studio' }, { ok: false });   // inicia Studio si hace falta
+    if (!s.ok) { say('No pude abrir ACG Studio.'); return; }    // falló
+    const f = document.createElement('div'); f.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#000';   // capa a pantalla completa
+    f.innerHTML = `<iframe src="${s.url}" style="width:100%;height:100%;border:0"></iframe><button class="btn" style="position:absolute;top:6px;right:8px">CERRAR</button>`;   // Studio dentro del HUD
+    f.querySelector('button').onclick = () => f.remove(); document.body.appendChild(f);   // cerrar vuelve al HUD
+    say('ACG Studio: la escena, el brazo y el osciloscopio. Todo es simulación.');   // aviso por voz
+  };                                                            // fin del botón
+  const n = (r.fases || []).filter(f => f.estado === 'cerrada').length;   // fases cerradas
+  say(`ACG: ${n} de ${(r.fases || []).length} fases cerradas.`);   // resumen hablado
 }
 // Bandeja: lo que la IA manda al HUD (navegar secciones y paneles).
 setInterval(async () => { if (!SERV.si) return; try {
@@ -2181,6 +2256,8 @@ function handle(raw) {
     if (/(soporte|pieza|modelo 3d|\bcad\b|3d)/.test(t) && !/(grosor|pared|largo|ancho|alto|tornillo)\D*\d/.test(t)) { cadPanel(); say('Pieza generada por código. Pídeme cambios: «reduce el grosor a 3».'); return; }
     if (/(grosor|espesor|pared|largo|ancho|alto|tornillo|perforacion|agujero)\D*?\d/.test(t) && cadEdit(t)) return;
     if (/(telefono|celular|movil|iphone|android).*(microfono|mic\b)|(microfono|mic) (del|con el) (telefono|celular)/.test(t)) { micTelPanel(); say('Escanea el código con el teléfono: será el micrófono del PC mientras la página esté abierta.'); return; }
+    if (/\bacg\b|mundo selectivo|acg studio/.test(t)) { acgPanel(); return; }   // seguimiento de ACG
+    if (/dossier|tengo una idea|que tengo (guardado )?sobre|mis videos/.test(t)) { dossierPanel(t.replace(/^.*?(tengo una idea|sobre)\s*/, '')); return; }   // dossier y coincidencias
     if (/^(secciones|menu|bloques|ordenado|todo ordenado|que hay)$/.test(t) || /(abre|muestra|ve a|anda a) (las )?secciones/.test(t)) { secPanel(); say('Todo ordenado por bloques.'); return; }
     { const m = t.match(/^(?:abre|abrir|ve a|anda a|muestra|muestrame|entra a|entra en)\s+(.+)$/); const x = buscarSec(m ? m[1] : t);
       if (x) { irSeccion({ seccion: x.s.id, sub: x.b && x.b.id, item: x.i && x.i.id, apretar: !!(m && x.i) }); say(x.i ? (m ? `Abriendo ${x.i.nombre}.` : `${x.i.nombre}: ${x.i.que_hace}`) : x.b ? `${x.s.nombre} · ${x.b.nombre}.` : `${x.s.nombre}.`); return; } }

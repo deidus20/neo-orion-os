@@ -1,0 +1,416 @@
+{
+ "_nota": "Seguimiento de ACG (Biblia ACG 0.3, capítulo 24). Fuente única para CONTINUAR.md, el HUD y ACG Studio. Estados: cerrada (con evidencia) · en_curso · pendiente · bloqueada (requiere autorización expresa de Davis). JSON no admite comentarios: cada campo se explica en esquemas/LEEME.md.",
+ "actualizado": "2026-12-04",
+ "fases": [
+  {
+   "id": "F0",
+   "nombre": "Auditoría del SO e integración",
+   "capitulos": [
+    21,
+    24,
+    27,
+    28
+   ],
+   "depende": [],
+   "requisitos": [
+    "Inventario real del repo (núcleo, módulos, reloj, IPC, almacenamiento)",
+    "ADR de integración sin cambiar el kernel",
+    "Archivos de memoria para Claude"
+   ],
+   "estado": "cerrada",
+   "evidencia": [
+    "docs/acg/adr/0001-integracion.md",
+    "orion/modulos/acg/CLAUDE.md"
+   ],
+   "falta_evidencia": []
+  },
+  {
+   "id": "F1",
+   "nombre": "Contratos de datos",
+   "capitulos": [
+    3,
+    23
+   ],
+   "depende": [
+    "F0"
+   ],
+   "requisitos": [
+    "RobotState, Region, SurfacePatch, ObjectState, TemporalAnchor, ActionRequest, ControlSample",
+    "schema_version, id, marco, tiempo, unidades, procedencia",
+    "Entrada de IA tratada como no confiable",
+    "JSON Schema"
+   ],
+   "estado": "cerrada",
+   "evidencia": [
+    "orion/modulos/acg/acg/contratos.py",
+    "orion/modulos/acg/esquemas/",
+    "pruebas: test_contratos_rechazan_lo_invalido"
+   ],
+   "falta_evidencia": []
+  },
+  {
+   "id": "F2",
+   "nombre": "SWE puro: tres zonas, compresión, purga, evento remoto",
+   "capitulos": [
+    4,
+    5,
+    6,
+    11,
+    25,
+    26
+   ],
+   "depende": [
+    "F1"
+   ],
+   "requisitos": [
+    "Niveles S0–S4 con purga real",
+    "Histéresis de radio y tiempo",
+    "Evento remoto (scheduled/due/verified/expired/failed/cancelled)",
+    "Retorno: memoria ≠ observación",
+    "Navegación que no cruza lo desconocido",
+    "Comparación contra todo activo (CPU, RAM, latencia)"
+   ],
+   "estado": "cerrada",
+   "evidencia": [
+    "docs/acg/evidencia/tres_salas.json",
+    "docs/acg/evidencia/tres_salas.png",
+    "docs/acg/evidencia/tres_salas_traza.csv",
+    "pruebas: SWE-01, SWE-02, SWE-03, navegación, prioridad"
+   ],
+   "falta_evidencia": [
+    "Repetir tres-salas en la Steam Deck / PC de Davis"
+   ]
+  },
+  {
+   "id": "F3",
+   "nombre": "Spatial / MUT: mallas, sectores y selector radial",
+   "capitulos": [
+    7,
+    8,
+    9,
+    37
+   ],
+   "depende": [
+    "F2"
+   ],
+   "requisitos": [
+    "Mallas adheridas a piso, muros, mesas y objetos",
+    "Bloques que siguen la curvatura real",
+    "Aristas coloreadas por distancia sin relleno",
+    "Coordenadas radiales internas, ángulos y subdivisiones",
+    "MUT alrededor del centro de la máquina",
+    "Anclas independientes de la cámara",
+    "Burbujas de procesamiento selectivo",
+    "Activación, compresión, purga y reconstrucción de zonas",
+    "Anclas temporales fuera de la zona activa",
+    "Escena navegable (girar cámara, desplazarse)"
+   ],
+   "estado": "cerrada",
+   "evidencia": [
+    "docs/acg/fases/F3.md",
+    "docs/acg/evidencia/f3_f4_f5.json",
+    "docs/acg/evidencia/studio-f3-taza-mut.png",
+    "docs/acg/evidencia/studio-f3-salas.png",
+    "pruebas: test_f3.py (6)"
+   ],
+   "falta_evidencia": [
+    "Cámara real (F7): hoy la observación es una cámara virtual con la pose verdadera"
+   ]
+  },
+  {
+   "id": "F4",
+   "nombre": "MuJoCo: brazo virtual hacia un bloque de la taza",
+   "capitulos": [
+    12,
+    14,
+    37,
+    41
+   ],
+   "depende": [
+    "F3"
+   ],
+   "requisitos": [
+    "Brazo en MJCF con masas, límites y colisiones",
+    "Seleccionar bloque y coordenada radial interna",
+    "Cinemática inversa con Jacobiano (posición y orientación)",
+    "Trayectoria suave hasta el punto",
+    "Distancia, orientación, curvatura, límites articulares y colisiones"
+   ],
+   "estado": "cerrada",
+   "evidencia": [
+    "docs/acg/fases/F4.md",
+    "docs/acg/evidencia/f3_f4_f5.json",
+    "pruebas: test_f4.py (6)"
+   ],
+   "falta_evidencia": [
+    "Repetir en el equipo de Davis"
+   ]
+  },
+  {
+   "id": "F5",
+   "nombre": "Control híbrido: PID + supervisor + tres señales",
+   "capitulos": [
+    2,
+    13,
+    33,
+    38,
+    39
+   ],
+   "depende": [
+    "F4"
+   ],
+   "requisitos": [
+    "PID existente (Bajo Control) integrado",
+    "Tres señales r, p, y con la misma unidad y reloj",
+    "Supervisor M0–M4 con histéresis y transferencia sin salto",
+    "Saturación, anti-windup y filtro derivativo",
+    "Perturbaciones y recuperación medida",
+    "M1 y M2 (neuronales) marcados pendientes de F6"
+   ],
+   "estado": "cerrada",
+   "evidencia": [
+    "docs/acg/fases/F5.md",
+    "docs/acg/evidencia/f5_senales.png",
+    "docs/acg/evidencia/studio-f5-senales.png",
+    "docs/acg/evidencia/f3_f4_f5.json",
+    "pruebas: test_f5.py (5)"
+   ],
+   "falta_evidencia": [
+    "Ganancias sin optimizar (ajuste ZN por eje pendiente)"
+   ]
+  },
+  {
+   "id": "F6",
+   "nombre": "Redes neuronales, control residual, Scheduler y M4 físico",
+   "capitulos": [
+    13,
+    14
+   ],
+   "depende": [
+    "F5"
+   ],
+   "requisitos": [
+    "Redes reales entrenadas en MuJoCo (residual en conjunto ×3 y política M1 por DAgger; PPO/SAC candidatos)",
+    "Residual acotado u = u_M0 + α·clip(Δu_NN, ±20 N·m) y política β, con transferencia progresiva sin salto",
+    "Scheduler: la red solo se evalúa si la innovación del modelo nominal lo exige",
+    "Detección fuera de distribución (z-score) y duda del conjunto → autoridad a la matemática",
+    "Comparar matemático, neuronal e híbrido con iguales perturbaciones (CTRL-02)",
+    "Aleatorizar masa, amortiguación, ruido y empujones",
+    "Medir CPU, RAM, latencia, precisión, recuperación y energía",
+    "M4 físicamente viable (IEC 60204-1 categoría 1: parar, retirarse, frenar, sin torque)",
+    "Exportar política compacta tras pruebas de paridad"
+   ],
+   "estado": "cerrada",
+   "evidencia": [
+    "docs/acg/fases/F6.md",
+    "docs/acg/evidencia/f6_entrenamiento.json",
+    "docs/acg/evidencia/f6_entrenamiento.png",
+    "docs/acg/evidencia/f6_comparacion.json",
+    "docs/acg/evidencia/f6_comparacion.png",
+    "docs/acg/evidencia/f6_m4.json",
+    "pruebas: test_f6.py (7)"
+   ],
+   "falta_evidencia": [
+    "Energía de CPU (RAPL) y latencias en la Steam Deck/PC: pendiente de verificación local",
+    "PPO/SAC no usados (se eligió DAgger)",
+    "Aleatorización de latencia de comunicación"
+   ]
+  },
+  {
+   "id": "F7",
+   "nombre": "Cámara RGB: percepción monocular y procedencia",
+   "capitulos": [
+    7,
+    8
+   ],
+   "depende": [
+    "F3"
+   ],
+   "requisitos": [
+    "Calibrar la cámara con patrón (OpenCV)",
+    "Pose de cámara con marcadores ArUco (solvePnP)",
+    "Retroproyección al plano de la mesa y marcos W, C",
+    "Segmentación (color; YOLO candidato)",
+    "Procedencia observada / estimada / recordada / imaginada por línea de malla",
+    "La percepción no usa las coordenadas del simulador",
+    "Medir error métrico contra referencia",
+    "Profundidad monocular con incertidumbre (Depth Anything V2)"
+   ],
+   "estado": "cerrada",
+   "evidencia": [
+    "docs/acg/fases/F7.md",
+    "docs/acg/evidencia/f7_percepcion.json",
+    "docs/acg/evidencia/f7_camara.png",
+    "docs/acg/evidencia/f7_procedencia.png",
+    "pruebas: test_f7.py (5)"
+   ],
+   "falta_evidencia": [
+    "Webcam real: pendiente de verificación local (python -m acg.webcam)",
+    "Depth Anything V2 y YOLO: pendientes locales (descarga bloqueada aquí)"
+   ]
+  },
+  {
+   "id": "F8",
+   "nombre": "Imaginación matemática y storyboard",
+   "capitulos": [
+    17
+   ],
+   "depende": [
+    "F4",
+    "F5"
+   ],
+   "requisitos": [
+    "Detectar novedad y buscar habilidades comparables",
+    "Protocolos con dibujos vectoriales (Bézier, SVG), funciones matemáticas y secuencias 3D",
+    "N candidatos con presupuesto",
+    "Simular con física y control F6; viabilidad física",
+    "Seleccionar o abstenerse",
+    "Storyboard 2D/3D inspeccionable",
+    "Guardar resultados negativos",
+    "Experiencias candidatas sin sobrescribir la biblioteca fundamental (manifiesto SHA-256)"
+   ],
+   "estado": "cerrada",
+   "evidencia": [
+    "docs/acg/fases/F8.md",
+    "docs/acg/evidencia/f8_imaginacion.json",
+    "docs/acg/evidencia/f8/",
+    "orion/modulos/acg/experiencias/candidatas/",
+    "pruebas: test_f8.py (8)"
+   ],
+   "falta_evidencia": [
+    "IK sin evasión de obstáculos",
+    "Nada probado en hardware (F12 bloqueada)"
+   ]
+  },
+  {
+   "id": "F9",
+   "nombre": "Mind, Behavior y Expression: personalidad e idle",
+   "capitulos": [
+    16
+   ],
+   "depende": [
+    "F5"
+   ],
+   "requisitos": [
+    "Perfiles exportables (rasgos −1..+1 / 0..1)",
+    "Idle seguro con máquina de estados o árbol",
+    "Biblioteca expresiva vectorial",
+    "A = Φ(H, P, B, E) sin tocar la seguridad"
+   ],
+   "estado": "pendiente",
+   "evidencia": [],
+   "falta_evidencia": []
+  },
+  {
+   "id": "F10",
+   "nombre": "Artist, Canvas y Blueprint",
+   "capitulos": [
+    18
+   ],
+   "depende": [
+    "F4",
+    "F5"
+   ],
+   "requisitos": [
+    "Lienzo vectorial (Bézier, splines, polígonos)",
+    "Orden de trazos → trayectoria del brazo",
+    "Dibujo verificado por cámara o medición (ART-01)",
+    "Blueprint para planos con normas versionadas"
+   ],
+   "estado": "pendiente",
+   "evidencia": [],
+   "falta_evidencia": [
+    "ART-01"
+   ]
+  },
+  {
+   "id": "F11",
+   "nombre": "Runtime y adaptadores del SO",
+   "capitulos": [
+    14,
+    15,
+    21,
+    22
+   ],
+   "depende": [
+    "F5"
+   ],
+   "requisitos": [
+    "Contrato get_capabilities, read_sensor_batch, monotonic_time, publish_event, persist_snapshot, apply_validated_command, emergency_stop, health",
+    "Adaptador común de simulación (load_scene, reset, step, read_state, apply_control, clone_snapshot, close)",
+    "Scheduler con presupuestos y cadencias",
+    "Núcleo Rust protegido y portable",
+    "Pruebas de fallo SAFE-01 y recursos PERF-01"
+   ],
+   "estado": "pendiente",
+   "evidencia": [],
+   "falta_evidencia": [
+    "SAFE-01",
+    "PERF-01 en el equipo real"
+   ]
+  },
+  {
+   "id": "F12",
+   "nombre": "Hardware: banco de servos y ensayo supervisado",
+   "capitulos": [
+    12,
+    20,
+    21,
+    24,
+    26
+   ],
+   "depende": [
+    "F11"
+   ],
+   "requisitos": [
+    "Catálogo de actuadores con datos medidos",
+    "Límites independientes y parada segura",
+    "Ensayo gradual y supervisado"
+   ],
+   "estado": "bloqueada",
+   "bloqueo": "Requiere autorización expresa de Davis",
+   "evidencia": [],
+   "falta_evidencia": []
+  },
+  {
+   "id": "F13",
+   "nombre": "Discovery, Collective y Orchestrator",
+   "capitulos": [
+    15,
+    19,
+    20
+   ],
+   "depende": [
+    "F12"
+   ],
+   "requisitos": [
+    "Experiencias imaginadas → simuladas → probadas → validadas → neutras → rechazadas",
+    "Habilidad neutra revalidada en otro cuerpo (LEARN-01)",
+    "Orquestador agnóstico de proveedor: perfiles, motores, paquete de robot con manifest y hash",
+    "Bibliotecas de conocimiento con procedencia y versión"
+   ],
+   "estado": "pendiente",
+   "evidencia": [],
+   "falta_evidencia": [
+    "LEARN-01"
+   ]
+  }
+ ],
+ "studio": [
+  "Simulación tridimensional",
+  "Mallas matemáticas",
+  "Coordenadas MUT",
+  "Osciloscopio de las tres señales",
+  "Editor de funciones y ecuaciones",
+  "Configuración PID",
+  "Inspector de objetos",
+  "Memoria espacial",
+  "Eventos temporales",
+  "Monitor de CPU y RAM",
+  "Registro de errores y evidencias",
+  "Seguimiento de fases",
+  "F6 IA: autoridad, Scheduler, M4 y comparación",
+  "F7 Cámara: foto, procedencia y errores",
+  "F8 Imaginar: tareas, candidatos y bibliotecas"
+ ]
+}

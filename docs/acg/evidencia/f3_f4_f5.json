@@ -1,0 +1,321 @@
+{
+ "fecha": "2026-12-01 13:30",
+ "python": "3.13.18",
+ "mujoco": "4.0.1",
+ "numpy": "2.5.5",
+ "nota": "Medido en el entorno de desarrollo (nube), no en la Steam Deck ni en un robot. Todo en simulación.",
+ "F3": {
+  "parches": 11,
+  "aristas": 176,
+  "aristas_taza": 68,
+  "aristas_mesa": 15,
+  "seleccion": {
+   "u": 3.187407546454644,
+   "v": 0.05336787657027282,
+   "punto_w": [
+    2.3600419727456456,
+    2.398168045322539,
+    0.8033678765702729
+   ],
+   "normal_w": [
+    -0.9989506813622425,
+    -0.045798866862745084,
+    0.0
+   ],
+   "curvaturas": [
+    25.0,
+    0.0
+   ],
+   "distancia_m": 0.8896068991966936,
+   "mut": {
+    "r": 0.8896068991966936,
+    "theta": 6.752580604847578,
+    "phi": 13.214909293909077,
+    "sector": "A"
+   }
+  },
+  "zonas_inicio": {
+   "A": "S4_activo",
+   "B": "S1_anclado",
+   "C": "S1_anclado"
+  },
+  "zonas_en_C": {
+   "A": "S2_comprimido",
+   "B": "S1_anclado",
+   "C": "S4_activo"
+  },
+  "zonas_25s": {
+   "A": "S0_purgado",
+   "B": "S1_anclado",
+   "C": "S4_activo"
+  },
+  "zonas_vuelta": {
+   "A": "S4_activo",
+   "B": "S1_anclado",
+   "C": "S2_comprimido"
+  },
+  "reconstrucciones": {
+   "A": 1,
+   "B": 0,
+   "C": 0
+  },
+  "ancla": [
+   {
+    "id": "EVT-LAV",
+    "estado": "scheduled",
+    "restante_s": 64.0
+   }
+  ]
+ },
+ "F4": [
+  {
+   "rho": 0.7,
+   "alfa": 60,
+   "cpu_s": 0.035,
+   "distancia_hombro_m": 0.9744,
+   "error_final_m": 0.00477,
+   "angulo_final_grados": 0.331,
+   "holgura_m": 0.00196,
+   "desvio_normal_grados": 0.506,
+   "ik_error_mm": 0.055,
+   "ik_ang": 0.015,
+   "choques": 0
+  },
+  {
+   "rho": 0.0,
+   "alfa": 0,
+   "cpu_s": 0.034,
+   "distancia_hombro_m": 0.9758,
+   "error_final_m": 0.00478,
+   "angulo_final_grados": 0.334,
+   "holgura_m": 0.00199,
+   "desvio_normal_grados": 0.338,
+   "ik_error_mm": 0.057,
+   "ik_ang": 0.018,
+   "choques": 0
+  },
+  {
+   "rho": 1.0,
+   "alfa": 180,
+   "cpu_s": 0.034,
+   "distancia_hombro_m": 0.9755,
+   "error_final_m": 0.00478,
+   "angulo_final_grados": 0.33,
+   "holgura_m": 0.00197,
+   "desvio_normal_grados": 0.012,
+   "ik_error_mm": 0.035,
+   "ik_ang": 0.018,
+   "choques": 0
+  },
+  {
+   "rho": 0.5,
+   "alfa": 270,
+   "cpu_s": 0.034,
+   "distancia_hombro_m": 0.977,
+   "error_final_m": 0.00479,
+   "angulo_final_grados": 0.333,
+   "holgura_m": 0.002,
+   "desvio_normal_grados": 0.346,
+   "ik_error_mm": 0.049,
+   "ik_ang": 0.015,
+   "choques": 0
+  },
+  {
+   "rho": 1.0,
+   "alfa": 90,
+   "cpu_s": 0.034,
+   "distancia_hombro_m": 0.9732,
+   "error_final_m": 0.00475,
+   "angulo_final_grados": 0.34,
+   "holgura_m": 0.00197,
+   "desvio_normal_grados": 0.318,
+   "ik_error_mm": 0.081,
+   "ik_ang": 0.025,
+   "choques": 0
+  }
+ ],
+ "F5": [
+  {
+   "escenario": "nominal (PID + física)",
+   "metricas": {
+    "rms_seguimiento_m": 0.00098,
+    "max_seguimiento_m": 0.00171,
+    "Mp_pct": 0.0,
+    "ts_2mm_s": 3.764,
+    "error_final_m": 0.00043,
+    "saturacion_pct": 0.0,
+    "modos": [
+     "M0"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "escenario": "sin compensación física",
+   "metricas": {
+    "rms_seguimiento_m": 0.00984,
+    "max_seguimiento_m": 0.02201,
+    "Mp_pct": 0.0,
+    "ts_2mm_s": null,
+    "error_final_m": 0.45094,
+    "saturacion_pct": 0.0,
+    "modos": [
+     "M0",
+     "M3",
+     "M4"
+    ]
+   },
+   "eventos": [
+    [
+     0.182,
+     "M0 → M3: error 0.020 m > 0,02 m"
+    ],
+    [
+     2.184,
+     "M3 → M4: recuperación fallida: error 0.006 m después de 2 s"
+    ]
+   ]
+  },
+  {
+   "escenario": "carga 1 kg, PID",
+   "metricas": {
+    "rms_seguimiento_m": 0.00785,
+    "max_seguimiento_m": 0.01695,
+    "Mp_pct": 0.0,
+    "ts_2mm_s": 4.34,
+    "error_final_m": 0.0013,
+    "saturacion_pct": 0.0,
+    "modos": [
+     "M0"
+    ]
+   },
+   "eventos": [
+    [
+     0.0,
+     "carga 1.0 kg en la herramienta"
+    ]
+   ]
+  },
+  {
+   "escenario": "carga 1 kg, PD (Ki = 0)",
+   "metricas": {
+    "rms_seguimiento_m": 0.02044,
+    "max_seguimiento_m": 0.02899,
+    "Mp_pct": 0.0,
+    "ts_2mm_s": null,
+    "error_final_m": 0.29225,
+    "saturacion_pct": 0.0,
+    "modos": [
+     "M0",
+     "M3",
+     "M4"
+    ]
+   },
+   "eventos": [
+    [
+     0.0,
+     "carga 1.0 kg en la herramienta"
+    ],
+    [
+     1.024,
+     "M0 → M3: error 0.020 m > 0,02 m"
+    ],
+    [
+     3.026,
+     "M3 → M4: recuperación fallida: error 0.021 m después de 2 s"
+    ]
+   ]
+  },
+  {
+   "escenario": "ruido encoder 1 mrad",
+   "metricas": {
+    "rms_seguimiento_m": 0.00098,
+    "max_seguimiento_m": 0.00218,
+    "Mp_pct": 0.417,
+    "ts_2mm_s": 3.762,
+    "error_final_m": 0.00027,
+    "saturacion_pct": 0.0,
+    "modos": [
+     "M0"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "escenario": "empujón lateral 25 N · 0,3 s",
+   "metricas": {
+    "rms_seguimiento_m": 0.00774,
+    "max_seguimiento_m": 0.03941,
+    "Mp_pct": 10.044,
+    "ts_2mm_s": null,
+    "error_final_m": 0.00326,
+    "saturacion_pct": 0.0,
+    "modos": [
+     "M0",
+     "M3"
+    ]
+   },
+   "eventos": [
+    [
+     5.0,
+     "perturbación [0, 25, 0] N por 0.3 s"
+    ],
+    [
+     5.066,
+     "M0 → M3: error 0.021 m > 0,02 m"
+    ],
+    [
+     5.438,
+     "M3 → M0: error 0.0049 m < 0,005 m"
+    ]
+   ]
+  },
+  {
+   "escenario": "empujón hacia la mesa 60 N · 0,3 s",
+   "metricas": {
+    "rms_seguimiento_m": 0.00232,
+    "max_seguimiento_m": 0.03348,
+    "Mp_pct": 0.0,
+    "ts_2mm_s": null,
+    "error_final_m": 0.03252,
+    "saturacion_pct": 0.0,
+    "modos": [
+     "M0",
+     "M3",
+     "M4"
+    ]
+   },
+   "eventos": [
+    [
+     5.0,
+     "perturbación [0, 0, -60] N por 0.3 s"
+    ],
+    [
+     5.03,
+     "M0 → M3: error 0.020 m > 0,02 m"
+    ],
+    [
+     5.042,
+     "M3 → M4: choque"
+    ]
+   ]
+  },
+  {
+   "escenario": "pedir M1 y M2",
+   "aceptados": [
+    false,
+    false
+   ],
+   "eventos": [
+    [
+     0.0,
+     "M1 rechazado: neuronal — pendiente de F6"
+    ],
+    [
+     0.0,
+     "M2 rechazado: cooperativo (base + residual neuronal) — pendiente de F6"
+    ]
+   ]
+  }
+ ]
+}

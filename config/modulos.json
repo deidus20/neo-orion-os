@@ -56,7 +56,7 @@
     "origen": "Neo Orión (libre) · Biblia ACG 0.3",
     "nombre_visible": "acg",
     "mostrar_marca": true,
-    "descripcion_ia": "ACG, mundo matemático selectivo (Biblia ACG): MUT (sector corporal A–L + distancia + elevación → x, y, z), parches de superficie (plano, cilindro, esfera: punto, normal, curvatura), contratos de datos validados, laboratorio didáctico (distancias, SWE mínimo, eventos, MUT, PI, ondas, MuJoCo) y el experimento de tres salas (SWE selectivo contra todo activo). Todo en simulation_only: nunca activa motores.",
+    "descripcion_ia": "ACG, mundo matemático selectivo (Biblia ACG): escena de tres salas con mallas adheridas coloreadas por distancia, MUT (sector corporal A–L), parches con normal y curvatura, burbuja del SWE (activar/comprimir/purgar/reconstruir), anclas temporales; brazo virtual MuJoCo hacia un bloque de la taza (IK, límites, colisiones); control híbrido PID + física con supervisor M0–M4 y tres señales r, p, y; redes neuronales reales (residual acotado y política) con Scheduler y M4 físico con frenos; percepción con una cámara RGB (calibración, ArUco, procedencia observada/estimada/recordada/imaginada); imaginación matemática (Bézier, SVG, funciones, secuencias 3D) que simula y guarda experiencias candidatas sin tocar la biblioteca fundamental; ACG Studio. Todo en simulation_only: nunca activa motores.",
     "usar_cuando": [
       "ACG",
       "SWE",
@@ -71,7 +71,43 @@
       "evento temporal",
       "tres salas",
       "tres ondas",
-      "Biblia ACG"
+      "Biblia ACG",
+      "ACG Studio",
+      "brazo virtual",
+      "cinemática inversa",
+      "supervisor",
+      "tres señales",
+      "osciloscopio"
     ]
+  },
+  "aprendizaje": {
+    "tipo": "mcp",
+    "comando": [
+      "/opt/orion/venvs/aprendizaje/bin/python",
+      "/opt/orion/modulos/aprendizaje/servidor.py"
+    ],
+    "instalar": "orion/modulos/aprendizaje/instalar.sh",
+    "origen": "Neo Orión (libre)",
+    "nombre_visible": "aprendizaje",
+    "mostrar_marca": true,
+    "descripcion_ia": "Módulo de Machine Learning: lo educan las IAs de la persona (Ollama local, Claude, Gemini, Codex, OpenCode) con lecciones (procedimiento de pensamiento) y ejemplos por área (voz, audio, imagen, video, lenguaje, control, robótica, androides, ingeniería, medicina solo estudio, ciencia). Lo que escribe una IA queda sin validar hasta consenso de dos IAs y aprobación de la persona. Destila modelos propios, prepara especialistas de Ollama y datos para LoRA, responde con RAG citando lecciones. Incluye el curso base de ML (26 lecciones) y algoritmos en NumPy/PyTorch.",
+    "usar_cuando": [
+      "machine learning",
+      "aprendizaje automático",
+      "entrenar un modelo",
+      "red neuronal",
+      "clasificar",
+      "regresión",
+      "dataset",
+      "educar la IA",
+      "especialista",
+      "LoRA",
+      "RAG",
+      "embeddings",
+      "k-medias",
+      "PCA",
+      "árbol de decisión"
+    ],
+    "regla_ia": "Nunca marques algo como validado sin que la persona lo diga explícitamente. En medicina, solo apoyo educativo."
   }
 }

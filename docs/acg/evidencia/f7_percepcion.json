@@ -1,0 +1,198 @@
+{
+ "calibracion": {
+  "vistas": 13,
+  "rms_px": 0.49,
+  "K": [
+   [
+    416.6,
+    0.0,
+    317.66
+   ],
+   [
+    0.0,
+    414.11,
+    242.13
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "K_real": [
+   [
+    415.69,
+    0.0,
+    320.0
+   ],
+   [
+    0.0,
+    415.69,
+    240.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "dist": [
+   0.0059,
+   -0.0149,
+   0.0023,
+   0.0012,
+   -0.2696
+  ]
+ },
+ "casos": [
+  {
+   "caso": 0,
+   "marcadores": [
+    0,
+    3,
+    4,
+    5,
+    1
+   ],
+   "reproy_px": 0.426,
+   "err_camara_mm": 2.5,
+   "err_taza_mm": 3.1,
+   "err_R_mm": 2.9,
+   "err_alto_mm": -3.5,
+   "err_pelota_mm": 11.1,
+   "err_Rp_mm": -0.4,
+   "brazo_ok": true,
+   "holgura_real_mm": 1.9,
+   "choques": 0,
+   "base_ok": true,
+   "base_holgura_mm": 2.0,
+   "base_choques": 0
+  },
+  {
+   "caso": 1,
+   "marcadores": [
+    3,
+    0,
+    4,
+    2
+   ],
+   "reproy_px": 0.425,
+   "err_camara_mm": 4.5,
+   "err_taza_mm": 6.7,
+   "err_R_mm": 4.2,
+   "err_alto_mm": -4.5,
+   "err_pelota_mm": 10.1,
+   "err_Rp_mm": 0.3,
+   "brazo_ok": false,
+   "holgura_real_mm": null,
+   "choques": null,
+   "base_ok": false,
+   "base_holgura_mm": null,
+   "base_choques": null
+  },
+  {
+   "caso": 2,
+   "marcadores": [
+    0,
+    4,
+    5,
+    1,
+    2
+   ],
+   "reproy_px": 0.618,
+   "err_camara_mm": 7.7,
+   "err_taza_mm": 12.9,
+   "err_R_mm": 12.0,
+   "err_alto_mm": -16.9,
+   "err_pelota_mm": 14.8,
+   "err_Rp_mm": -1.4,
+   "brazo_ok": true,
+   "holgura_real_mm": 19.5,
+   "choques": 10,
+   "base_ok": true,
+   "base_holgura_mm": -89.0,
+   "base_choques": 10
+  },
+  {
+   "caso": 3,
+   "marcadores": [
+    3,
+    0,
+    4,
+    5,
+    2,
+    1
+   ],
+   "reproy_px": 0.606,
+   "err_camara_mm": 4.2,
+   "err_taza_mm": 0.7,
+   "err_R_mm": -0.3,
+   "err_alto_mm": 0.1,
+   "err_pelota_mm": 7.2,
+   "err_Rp_mm": -1.0,
+   "brazo_ok": true,
+   "holgura_real_mm": 67.9,
+   "choques": 10,
+   "base_ok": true,
+   "base_holgura_mm": -127.9,
+   "base_choques": 10
+  },
+  {
+   "caso": 4,
+   "marcadores": [
+    0,
+    3,
+    4,
+    1,
+    2
+   ],
+   "reproy_px": 0.428,
+   "err_camara_mm": 3.2,
+   "err_taza_mm": 7.6,
+   "err_R_mm": 4.4,
+   "err_alto_mm": -4.2,
+   "err_pelota_mm": 4.4,
+   "err_Rp_mm": -0.6,
+   "brazo_ok": false,
+   "holgura_real_mm": null,
+   "choques": null,
+   "base_ok": false,
+   "base_holgura_mm": null,
+   "base_choques": null
+  },
+  {
+   "caso": 5,
+   "marcadores": [
+    0,
+    3,
+    4,
+    2,
+    1
+   ],
+   "reproy_px": 0.514,
+   "err_camara_mm": 3.0,
+   "err_taza_mm": 0.8,
+   "err_R_mm": -0.4,
+   "err_alto_mm": 2.4,
+   "err_pelota_mm": 5.5,
+   "err_Rp_mm": -0.6,
+   "brazo_ok": true,
+   "holgura_real_mm": 74.6,
+   "choques": 10,
+   "base_ok": true,
+   "base_holgura_mm": -166.8,
+   "base_choques": 10
+  }
+ ],
+ "resumen_max_abs": {
+  "err_camara_mm": 7.7,
+  "err_taza_mm": 12.9,
+  "err_R_mm": 12.0,
+  "err_alto_mm": 16.9,
+  "err_pelota_mm": 14.8,
+  "err_Rp_mm": 1.4,
+  "holgura_real_mm": 74.6
+ },
+ "segundos": 9.4,
+ "nota": "Imágenes de una cámara virtual (MuJoCo) con ruido de sensor. La percepción recibe solo la imagen, la calibración y el mapa de marcadores; la verdad se usa solo para medir el error. Webcam real: pendiente de verificación local."
+}

@@ -12,7 +12,8 @@ AYUDA = """orion-acg pruebas                 corre las pruebas SWE-01/02/03, GEO
 orion-acg laboratorio [etapa]     etapas 1–7 de la Biblia (sin etapa: todas)
 orion-acg tres-salas              experimento F2: SWE selectivo contra todo activo (mide CPU, RAM, latencia)
 orion-acg proyecto [carpeta]      copia el laboratorio a ~/Orion/acg y lo abre en PyCharm
-orion-acg biblia                  abre la Biblia ACG (PDF)"""   # ayuda
+orion-acg biblia                  abre la Biblia ACG (PDF)
+orion-acg studio [puerto]         ACG Studio: escena 3D, mallas, MUT, brazo, osciloscopio y PID (http://127.0.0.1:7810)"""   # ayuda
 
 ETAPAS = ["distancia.py", "swe_min.py", "eventos.py", "mut.py", "parche.py", "control_pi.py", "ondas.py", "simulacion_mujoco.py"]   # orden
 
@@ -41,6 +42,9 @@ def main(a):                                                   # despacha el com
         except ImportError:                                    # sin el laboratorio
             print("Ábrela en PyCharm: File → Open →", dest)    # instrucción manual
         print("Proyecto ACG en", dest)                         # dónde quedó
+    elif c == "studio":                                        # ACG Studio
+        puerto = a[1] if len(a) > 1 else "7810"                # puerto local
+        os.execv(str(PY), [str(PY), "-c", f"import sys; sys.path.insert(0, {str(AQUI)!r}); from acg import studio; studio.servir({int(puerto)})"])   # reemplaza este proceso por el servidor
     elif c == "biblia":                                        # el PDF
         for p in (Path("/usr/share/doc/neo-orion/acg/Biblia_ACG.pdf"), AQUI.parents[2] / "docs/acg/Biblia_ACG.pdf"):   # ISO o repo
             if p.exists():                                     # lo encontró

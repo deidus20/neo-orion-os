@@ -30,3 +30,22 @@ Cada interfaz aparece solo cuando se pide y desaparece cuando ya no sirve.
 - **Etiqueta de objetivo**: recuadro lima + rótulo pegado (`ESTRUCTURA · 248 m`).
 - **Mira**: cruces `+` en las 4 esquinas del marco.
 - **Animación**: aparición en 4–6 pasos (scaleY + brillo), nunca transiciones suaves largas.
+
+## Actualización 2026: Graphic Realism de Marathon (temporadas y modo PvE «Symbiosis»)
+
+Bungie llama al estilo del Marathon de 2026 «Graphic Realism» o «graphic retro futurism»: lenguaje de diseño
+simplificado, afirmaciones fuertes de color y tipografía, pocos materiales, y detalles que vienen de la técnica
+digital (tramado o *dithering*, celosías). Su interfaz recibió críticas por recargada («fontslop»), así que de ahí
+tomamos el **ritmo y los flujos**, no el desorden. Nunca copiamos logos, letras ni imágenes del juego.
+
+| Pieza | Cómo se usa en Neo Orión | Dónde (marathon.js) |
+|---|---|---|
+| **Contrato / briefing** | Toda instrucción paso a paso entra como lista de objetivos numerados (01, 02…), uno tras otro, con su texto que se decodifica y un bloque de estado a la derecha (PENDIENTE → LISTO, o VIDEO / MÓDULO / PROGRAMA). | `MX.briefing(caja, objetivos, {titulo, etiqueta})` → `marcar(i)` |
+| **Bloque de color** | Rótulo corto en mayúsculas sobre color sólido para categorías o avisos («color statement»). Un solo color fuerte por pantalla más el neutro. | `MX.bloque(texto, color)` |
+| **Cinta** | Franja diagonal de dos colores sobre la cabecera de un panel de trabajo o peligro. | `.mx-cinta` |
+| **Tramado** | Fondo de puntos 1 px a 7 % de blanco en paneles grandes: textura sin distraer. | `.mx-tramado` |
+| **Celosía** | Líneas diagonales cruzadas muy tenues para zonas vacías o de carga. | `.mx-celosia` |
+
+Reglas que siguen mandando sobre la estética: los datos críticos siempre legibles, una idea por fila, nada de
+texto decorativo que tape información, y `prefers-reduced-motion` apaga las animaciones.
+Primer uso: el panel **DOSSIER** del HUD (videos propios + «tengo una idea»).

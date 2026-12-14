@@ -1,0 +1,57 @@
+{
+ "fecha": "2026-12-08 14:35",
+ "ordenes": 900,
+ "vocabulario": 84,
+ "tfidf_logistica": {
+  "exactitud": 1.0,
+  "f1_macro": 1.0
+ },
+ "tfidf_k_vecinos": {
+  "exactitud": 1.0,
+  "f1_macro": 1.0
+ },
+ "palabras_que_mas_pesan": {
+  "electrica": [
+   "chispea",
+   "parpadea",
+   "mucho",
+   "tablero",
+   "tensión",
+   "da"
+  ],
+  "mecanica": [
+   "suelta",
+   "cadena",
+   "rodamiento",
+   "acoplamiento",
+   "fuerte",
+   "vibra"
+  ],
+  "climatizacion": [
+   "split",
+   "chiller",
+   "congela",
+   "compresor",
+   "filtro",
+   "fan"
+  ],
+  "sanitaria": [
+   "wc",
+   "rebalsa",
+   "desagüe",
+   "llave",
+   "estanque",
+   "lavamanos"
+  ]
+ },
+ "frases_nuevas": {
+  "el aire acondicionado del segundo piso gotea": "climatizacion",
+  "el motor del portón huele a quemado": "electrica",
+  "ruido raro en el reductor de la cinta": "mecanica"
+ },
+ "similitud_coseno": {
+  "split/equipo de aire": 0.506,
+  "split/disyuntor": 0.0
+ },
+ "limite": "TF-IDF solo compara palabras exactas: «aire acondicionado» no se parece a «split» si nunca aparecieron juntas; los embeddings de un modelo local resuelven eso"
+}

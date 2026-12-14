@@ -75,14 +75,14 @@ def ficha(robot):                                              # radiografía de
 
 
 ESTANDAR = [                                                   # el «estándar Unitree»: lo que todo robot de Davis debe tener
-    ("piezas separadas", "Cada eslabón es su propia pieza (malla STL/OBJ por pieza: tronco, cadera, muslo, pantorrilla)."),
-    ("carcasa y choque", "Cada pieza tiene una geometría visual (la malla, la carcasa) y otra simple para choques (cápsulas, cilindros)."),
-    ("masas reales", "Toda pieza tiene masa e inercia (de CAD o medidas), nunca cero."),
-    ("articulaciones completas", "Cada articulación trae eje, rango, amortiguación (damping), armadura (inercia del rotor) y roce."),
-    ("un motor por articulación", "Cada articulación movida tiene su motor con torque máximo (forcerange), rango de orden y ganancia."),
-    ("sensores", "Al menos una IMU en el tronco (gyro + acelerómetro) y lectura de posición/velocidad de las articulaciones."),
-    ("escena aparte", "scene.xml incluye el robot y agrega piso, luz y cámara; el robot no sabe del escenario."),
-    ("licencia y origen", "Carpeta con LICENSE, README y CHANGELOG: de dónde salió cada malla y cada dato."),
+    ("piezas separadas", "Cada eslabón es su propia pieza (malla STL/OBJ por pieza: tronco, cadera, muslo, pantorrilla)."),   # punto del estándar: nombre y qué exige
+    ("carcasa y choque", "Cada pieza tiene una geometría visual (la malla, la carcasa) y otra simple para choques (cápsulas, cilindros)."),   # punto del estándar: nombre y qué exige
+    ("masas reales", "Toda pieza tiene masa e inercia (de CAD o medidas), nunca cero."),   # punto del estándar: nombre y qué exige
+    ("articulaciones completas", "Cada articulación trae eje, rango, amortiguación (damping), armadura (inercia del rotor) y roce."),   # punto del estándar: nombre y qué exige
+    ("un motor por articulación", "Cada articulación movida tiene su motor con torque máximo (forcerange), rango de orden y ganancia."),   # punto del estándar: nombre y qué exige
+    ("sensores", "Al menos una IMU en el tronco (gyro + acelerómetro) y lectura de posición/velocidad de las articulaciones."),   # punto del estándar: nombre y qué exige
+    ("escena aparte", "scene.xml incluye el robot y agrega piso, luz y cámara; el robot no sabe del escenario."),   # punto del estándar: nombre y qué exige
+    ("licencia y origen", "Carpeta con LICENSE, README y CHANGELOG: de dónde salió cada malla y cada dato."),   # punto del estándar: nombre y qué exige
 ]
 
 

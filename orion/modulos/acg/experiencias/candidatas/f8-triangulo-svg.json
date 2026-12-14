@@ -1,0 +1,187 @@
+{
+ "id": "f8-triangulo-svg",
+ "fecha": "2026-12-03 23:53",
+ "tarea": {
+  "tipo": "dibujar",
+  "figura": "svg",
+  "svg": "M 0 0 L 60 0 L 30 52 Z",
+  "unidad_m": 0.001,
+  "escala_m": 0.06,
+  "centro_w": [
+   2.25,
+   2.4,
+   0.75
+  ]
+ },
+ "novedad": 0.6,
+ "basada_en": [
+  "trazar_segmento"
+ ],
+ "candidatos": [
+  {
+   "parametros": {
+    "inclinacion_grados": 0.0,
+    "horario": false,
+    "inicio_grados": 180.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.001
+   },
+   "viable": true,
+   "motivos": [],
+   "metricas": {
+    "puntos": 16,
+    "ik_max_mm": 0.1,
+    "trazo_rms_mm": 1.09,
+    "contacto_pct": 99.2,
+    "fuerza_max_N": 16.34,
+    "fuerza_media_N": 2.23,
+    "torque_max_Nm": 20.8,
+    "energia_J": 15.53,
+    "tiempo_s": 6.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 45.0,
+    "horario": true,
+    "inicio_grados": 180.0,
+    "duracion_s": 3.0,
+    "presion_m": 0.0
+   },
+   "viable": false,
+   "motivos": [
+    "IK no alcanza (91.2 mm)",
+    "demasiado rápido para los motores"
+   ],
+   "metricas": {
+    "puntos": 16,
+    "ik_max_mm": 91.223,
+    "etapa": "cinemática",
+    "trazo_rms_mm": null,
+    "contacto_pct": 0.0,
+    "fuerza_max_N": 0.0,
+    "fuerza_media_N": 0.0,
+    "torque_max_Nm": null,
+    "energia_J": 0.0,
+    "tiempo_s": 0.0,
+    "modos": []
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 0.0,
+    "horario": false,
+    "inicio_grados": 0.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.002
+   },
+   "viable": true,
+   "motivos": [],
+   "metricas": {
+    "puntos": 16,
+    "ik_max_mm": 0.094,
+    "trazo_rms_mm": 2.12,
+    "contacto_pct": 99.6,
+    "fuerza_max_N": 16.47,
+    "fuerza_media_N": 4.3,
+    "torque_max_Nm": 18.7,
+    "energia_J": 14.66,
+    "tiempo_s": 6.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 30.0,
+    "horario": false,
+    "inicio_grados": 180.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.001
+   },
+   "viable": false,
+   "motivos": [
+    "IK no alcanza (36.0 mm)"
+   ],
+   "metricas": {
+    "puntos": 16,
+    "ik_max_mm": 35.957,
+    "etapa": "cinemática",
+    "trazo_rms_mm": null,
+    "contacto_pct": 0.0,
+    "fuerza_max_N": 0.0,
+    "fuerza_media_N": 0.0,
+    "torque_max_Nm": null,
+    "energia_J": 0.0,
+    "tiempo_s": 0.0,
+    "modos": []
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 30.0,
+    "horario": false,
+    "inicio_grados": 270.0,
+    "duracion_s": 4.0,
+    "presion_m": 0.0
+   },
+   "viable": false,
+   "motivos": [
+    "IK no alcanza (35.3 mm)"
+   ],
+   "metricas": {
+    "puntos": 16,
+    "ik_max_mm": 35.317,
+    "etapa": "cinemática",
+    "trazo_rms_mm": null,
+    "contacto_pct": 0.0,
+    "fuerza_max_N": 0.0,
+    "fuerza_media_N": 0.0,
+    "torque_max_Nm": null,
+    "energia_J": 0.0,
+    "tiempo_s": 0.0,
+    "modos": []
+   }
+  },
+  {
+   "parametros": {
+    "inclinacion_grados": 15.0,
+    "horario": true,
+    "inicio_grados": 270.0,
+    "duracion_s": 6.0,
+    "presion_m": 0.002
+   },
+   "viable": false,
+   "motivos": [
+    "fuerza excesiva (28.38 N)",
+    "trazo impreciso (3.02 mm)"
+   ],
+   "metricas": {
+    "puntos": 16,
+    "ik_max_mm": 0.094,
+    "trazo_rms_mm": 3.02,
+    "contacto_pct": 99.3,
+    "fuerza_max_N": 28.38,
+    "fuerza_media_N": 4.53,
+    "torque_max_Nm": 21.0,
+    "energia_J": 17.49,
+    "tiempo_s": 8.9,
+    "modos": [
+     "M0"
+    ]
+   }
+  }
+ ],
+ "elegido": 0,
+ "estado": "simulada-viable",
+ "procedencia": "imaginada → simulada (nunca probada en hardware)",
+ "maquina": [
+  1.5,
+  2.5
+ ],
+ "cpu_s": 1.83
+}
