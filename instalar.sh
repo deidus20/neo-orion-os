@@ -109,7 +109,7 @@ cp -a "$SRC/overlay/usr/." /usr/
 cp -a "$SRC/overlay/etc/systemd/." /etc/systemd/
 for f in "$SRC"/overlay/etc/orion/*; do [ -e "/etc/orion/$(basename "$f")" ] || cp -a "$f" /etc/orion/; done
 [ -f /etc/orion/identidad.yaml ] || cp "$SRC/config/identidad.yaml" /etc/orion/identidad.yaml
-cp "$SRC"/hud/index.html "$SRC"/hud/marathon.js "$SRC"/hud/realismo.css /usr/share/orion/hud/
+cp "$SRC"/hud/index.html "$SRC"/hud/marathon.js "$SRC"/hud/realismo.css "$SRC"/hud/ascii.js /usr/share/orion/hud/
 cp "$SRC"/hud/instalar.html "$SRC"/hud/marathon.js /usr/share/orion/instalador/
 [ -d "$SRC/hud/lib" ] && cp -a "$SRC/hud/lib" /usr/share/orion/hud/
 cp -a "$SRC/config/robots" /usr/share/orion/
@@ -132,6 +132,12 @@ elif curl -fsSL "$NUCLEO_URL" -o /tmp/orion-nucleo 2>/dev/null && chmod +x /tmp/
 elif command -v cargo >/dev/null 2>&1; then
   ( cd "$SRC/nucleo" && cargo build --release --locked -q ) && install -m755 "$SRC/nucleo/target/release/orion-nucleo" /usr/local/bin/orion-nucleo
 fi
+# Neo Orión Plus: la interfaz en la terminal (letras de colores), para placas de bajo consumo y SSH
+if [ -x "$SRC/nucleo/target/release/neo-orion-plus" ]; then          # ya compilado
+  install -m755 "$SRC/nucleo/target/release/neo-orion-plus" /usr/local/bin/neo-orion-plus   # se instala
+elif command -v cargo >/dev/null 2>&1; then                             # hay Rust: se compila solo este programa
+  ( cd "$SRC/nucleo" && cargo build --release --locked -q -p orion-plus ) && install -m755 "$SRC/nucleo/target/release/neo-orion-plus" /usr/local/bin/neo-orion-plus   # compila e instala
+fi                                                                      # fin de Neo Orión Plus
 # la ventana del HUD (WebKit, Rust): la de la versión, o se compila si hay Rust y WebKit para compilar
 PANTALLA_URL="https://github.com/deidus20/neo-orion-os/releases/latest/download/orion-pantalla-x86_64-linux"
 if [ -x "$SRC/nucleo/target/release/orion-pantalla" ]; then

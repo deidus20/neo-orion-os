@@ -1,0 +1,18 @@
+# Neo Orión Plus · la interfaz entera en una terminal, con letras de colores (para placas Linux de bajo consumo)
+[package]
+name = "orion-plus"
+description = "Neo Orión Plus: HUD en terminal (3D, LiDAR, Emily y módulos del núcleo) para equipos de bajo consumo"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "neo-orion-plus"
+path = "src/main.rs"
+
+[dependencies]
+crossterm = "0.28"
+serde_json = { version = "1", features = ["preserve_order"] }
+orion-nucleo = { path = "../orion-nucleo", default-features = false }
+

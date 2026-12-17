@@ -275,6 +275,7 @@ body.chat #chattab{display:none}
 .nvcur{position:absolute;width:14px;height:14px;background:var(--lime);left:50%;top:50%;transition:left .4s steps(6),top .4s steps(6);z-index:2;pointer-events:none}
 </style>
 <link rel="stylesheet" href="realismo.css">
+<script src="ascii.js"></script>
 <script>try { if (localStorage.getItem('orion-estilo') === 'clasico') document.documentElement.classList.add('clasico'); } catch (e) {}   // estilo elegido</script>
 </head>
 <body>
@@ -1527,7 +1528,7 @@ function lidarScan(x, y, th) {
 function cargarThree() {   // three.js solo se descarga cuando se abre el CAD (ahorra ~600 KB y memoria)
   return window.THREE ? Promise.resolve() : new Promise((ok, mal) => { const sc = document.createElement('script');
     // primero la copia local (equipo sin internet); si no está (vista previa en la web), el CDN
-    sc.src = 'lib/three.min.js'; sc.onload = ok;
+    sc.src = 'lib/three.min.js'; sc.onload = () => { if (window.ASCII) ASCII.envolverThree(); ok(); };   // modo ASCII también en el 3D
     sc.onerror = () => { const c = document.createElement('script'); c.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; c.onload = ok; c.onerror = mal; document.head.appendChild(c); };
     document.head.appendChild(sc); });
 }
@@ -2260,6 +2261,8 @@ function handle(raw) {
     if (/(grosor|espesor|pared|largo|ancho|alto|tornillo|perforacion|agujero)\D*?\d/.test(t) && cadEdit(t)) return;
     if (/(telefono|celular|movil|iphone|android).*(microfono|mic\b)|(microfono|mic) (del|con el) (telefono|celular)/.test(t)) { micTelPanel(); say('Escanea el código con el teléfono: será el micrófono del PC mientras la página esté abierta.'); return; }
     if (/\bacg\b|mundo selectivo|acg studio/.test(t)) { acgPanel(); return; }   // seguimiento de ACG
+    if (/estilo (ascii|letras)|modo ascii/.test(t)) { ASCII.activar(true); say('Modo ASCII: todo con letras de colores.'); return; }   // todo el HUD con letras
+    if (/(quita|sin|apaga).*(ascii|letras)|estilo normal/.test(t)) { ASCII.activar(false); say('Modo ASCII apagado.'); return; }   // vuelve a los píxeles
     if (/estilo (clasico|realismo|graphic realism)|realismo grafico/.test(t)) { const cl = /clasico/.test(t); document.documentElement.classList.toggle('clasico', cl); try { localStorage.setItem('orion-estilo', cl ? 'clasico' : 'realismo'); } catch (e) {} say(cl ? 'Estilo clásico.' : 'Estilo Graphic Realism.'); return; }   // cambia de estilo y lo recuerda
     if (/dossier|tengo una idea|que tengo (guardado )?sobre|mis videos/.test(t)) { dossierPanel(t.replace(/^.*?(tengo una idea|sobre)\s*/, '')); return; }   // dossier y coincidencias
     if (/^(secciones|menu|bloques|ordenado|todo ordenado|que hay)$/.test(t) || /(abre|muestra|ve a|anda a) (las )?secciones/.test(t)) { secPanel(); say('Todo ordenado por bloques.'); return; }
